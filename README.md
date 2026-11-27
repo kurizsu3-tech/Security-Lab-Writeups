@@ -4,18 +4,23 @@
 
 在本地 DVWA、Pikachu 靶场和 PortSwigger Web Security Academy 上逐个复现漏洞，每篇都按 **源码定位 → 手工复现 → 绕过对比 → 成因分析 → 修复建议** 五步写，不贴完 payload 就结束。
 
-- **25 篇文档**：DVWA 14 篇、Pikachu 2 篇、PortSwigger 25 个 Lab 的 9 篇复盘
+- **25 篇靶场文档**：DVWA 14 篇、Pikachu 2 篇、PortSwigger 25 个 Lab 的 9 篇复盘
 - **全程手工**：Burp Suite 拦截改包，payload 自己构造，不用 sqlmap 一键出结果
 - **对照 Low / Medium**：同一漏洞的两个难度并排放，说明"过滤做了什么、为什么能被绕过"
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
+- **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
+
+> 最近更新：2026-11-27 · 新增 `ops/linux-incident-response.md`（Linux 主机入侵排查 SOP）与 `code-audit/` 目录
 
 ## 内容概览
 
-| 靶场 | 主题 | 文档 | 关卡 |
+| 目录 | 主题 | 文档 | 关卡 / 说明 |
 |------|------|------|------|
 | [DVWA](dvwa/) | SQL 注入 / XSS / CSRF / 文件包含 / 文件上传 / 命令注入 / 暴力破解 | 14 | 16 |
 | [Pikachu](pikachu/) | SSRF / PHP 反序列化 / 文件包含 | 2 | — |
 | [PortSwigger](portswigger/) | CSRF 8 个 + SQL 注入 17 个 Lab 的通关复盘 | 9 | 25 |
+| [ops](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 | 命令清单可直接照做 |
+| [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复 diff | — | 首篇报告整理中 |
 
 ## 目录结构
 
@@ -24,6 +29,8 @@
 ├── dvwa/                    # DVWA 靶场，按漏洞类型命名
 ├── pikachu/                 # Pikachu 靶场
 ├── portswigger/             # PortSwigger Academy 7 天通关复盘 + 速查表
+├── ops/                     # 应急响应排查 SOP（Linux 主机）
+├── code-audit/              # 代码审计流程与报告模板
 └── README.md
 ```
 
@@ -71,6 +78,31 @@
 
 另外还有一份跨 DBMS 的语法速查表（MySQL / MSSQL / Oracle / PostgreSQL 的注释、版本、拼接、延迟、报错注入写法对照）：[cheatsheet.md](portswigger/cheatsheet.md)。总目录见 [portswigger/README.md](portswigger/README.md)。
 
+## 应急响应（ops）
+
+[linux-incident-response.md](ops/linux-incident-response.md)：按 **发现 → 隔离 → 取证 → 清除 → 加固** 排的排查手册，附可直接照抄的命令清单。
+
+覆盖这些位置和判断依据：
+
+- 进程：父子关系异常（`nginx → sh`）、`/proc/<pid>/exe` 真实路径、`cmdline` 里的矿池地址
+- 网络：`ss` 看外联，非预期端口与长期 ESTABLISHED
+- 持久化：用户级 / 系统级 crontab、systemd timer、`rc.local`、`profile.d`
+- 账号与登录：UID 0 异常账号、`last`/`lastb`、`/var/log/secure`
+- 文件：`find -mtime` 落地文件、`stat` 的 **ctime 改不掉**（攻击者常改 mtime）
+- 特征速查：webshell（冰蝎 / 哥斯拉 / 一句话）、挖矿、勒索的动作与判断特征
+
+> 定位是流程与命令清单，不是案例复盘；每条命令都在本地虚拟机上跑过。
+
+## 代码审计（code-audit）
+
+[README.md](code-audit/README.md)：**sink → source** 的审计流程、常见 PHP sink 对照表、五段式报告模板、按漏洞类型的「错误写法 vs 正确写法」diff 对照。
+
+三条结论写在这里，面试也常问：
+
+1. 从 sink 倒着读，不从第一行读。
+2. 工具只负责缩小范围（Semgrep 规则粗筛），能不能利用、怎么绕过必须人看。
+3. 修复要落到「哪一行改成什么」，`str_replace` 白名单不全、只过滤 `<script>`、`in_array` 但取 `$_FILES['name']` 这些典型失效写法都有对照。
+
 ## 单篇文档的写法
 
 每个漏洞固定五段，方便当 checklist 复用：
@@ -90,12 +122,11 @@
 
 ## 进度
 
-- [x] DVWA：SQL 注入 / XSS / CSRF / 文件包含 / 文件上传 / 命令注入 / 暴力破解（Low、Medium）
-- [x] Pikachu：SSRF、反序列化、文件包含
-- [x] PortSwigger：CSRF + SQL 注入 25 个 Lab
+- [ ] 一篇完整的渗透测试报告样例（发现 → 验证 → 影响 → 修复 → 复测）
+- [x] 应急响应排查 SOP：Linux 主机从发现到加固的命令清单
+- [ ] 代码审计：开源 PHP 项目白盒报告 1 篇（模板已就位）
 - [ ] DVWA High 与 Impossible 级别对照（重点补 SQL 注入与 XSS 的防御代码）
 - [ ] 内网渗透：VulnHub 靶机、域内信息收集与横向
-- [ ] 一篇完整的渗透测试报告样例（发现 → 验证 → 影响 → 修复 → 复测）
 
 ## 免责声明
 
