@@ -1,0 +1,23 @@
+# 镜像 / 大文件：不进仓库
+*.iso
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.zip
+*.7z
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 注意：vulhub/ 是本仓库的自写靶场笔记目录，必须入库。
+# Vulhub 工具本体在 D:\Dev\vulhub（已 git clone），不要克隆进本仓库。
