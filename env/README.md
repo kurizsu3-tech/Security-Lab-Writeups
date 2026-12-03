@@ -44,8 +44,8 @@
 
 | 名称 | 系统 | 规格 | 网卡 | 账号 | 快照 | 用途 |
 |---|---|---|---|---|---|---|
-| kali-linux-2026.3-virtualbox-amd64 | Kali 2026.3 | 8 GB / 4C | NAT + Host-Only | kali/kali | `clean-install` | 攻击机，主力终端 |
-| dvwa | Debian 13 | 3 GB / 2C | NAT + Host-Only | dvwa/dvwa1234（root 同密码） | `dvwa-ready` | DVWA 漏洞练习 |
+| kali-linux-2026.3-virtualbox-amd64 | Kali 2026.3 | 8 GB / 4C | NAT + Host-Only | kali/kali | `lab-ready` | 攻击机，主力终端 |
+| dvwa | Debian 13 | 3 GB / 2C | NAT + Host-Only | dvwa/dvwa1234（root 同密码） | `lab-ready` | DVWA 漏洞练习 |
 | DC-1 | VulnHub DC-1 | 1 GB / 1C | 仅 Host-Only | 无（黑盒） | `dc1-clean` | 完整渗透流程练习 |
 
 ## 5. 端口转发（宿主 → 靶场）
@@ -82,9 +82,11 @@ sudo netdiscover -r 192.168.56.0/24
 ## 7. 已知限制（踩过，别再踩）
 
 - **Host-Only 没有 DHCP**（`VBoxManage list hostonlyifs` 里 `DHCP: Disabled`）。所有机器必须静态配 IP。
-- **NetworkManager 的 `ipv6.method=auto` 会让连接卡在 `connecting (getting IP configuration)`**——隔离网段上没有 IPv6 可等。两个 profile 都已改成 `ipv6.method link-local`。
-- **NM 会把连接标成 `active` 但根本不加地址**，此时 `nmcli con up` 是空操作。修法：`con down` 再 `con up`；兜底 `ip addr add`。**判断网络状态永远以 `ip -4 addr` 为准**，别信 `nmcli device status` 的 "connected"。
-- dvwa 已做开机自愈：`lab-nics.service`（`/usr/local/bin/lab-nics-up.sh`），等 35 秒检查、必要时 down/up、最后 `ip addr` 兜底。
+- **NetworkManager 的 `ipv6.method=auto` 会让连接卡在 `connecting (getting IP configuration)`**——隔离网段上没有 IPv6 可等。Kali 和 dvwa 的 profile 都已改成 `ipv6.method link-local`，**这是根治项**。
+- **NM 还会把连接标成 `active` 却根本不加地址**，此时 `nmcli con up` 是空操作。修法：`con down` 再 `con up`；兜底 `ip addr add`。**判断网络状态永远以 `ip -4 addr` 为准**，别信 `nmcli device status` 的 "connected"。
+- **dvwa 已做开机自愈**：`lab-nics.service`（`/usr/local/bin/lab-nics-up.sh`），等 35 秒检查、必要时 down/up、最后 `ip addr` 兜底。断电重启验证过零干预。
+- **Kali 没有保留兜底单元**：同样的单元在 Kali 上开机时文件会被清成 0 字节（systemd 因此报 masked），原因未查明；Kali 靠 `ipv6.method=link-local` 根治，已连续 3 次重启验证网卡自动就位。
+- **360 的信任区读不出来**（存加密库）。EICAR 行为测试无结论——它的实时监控不是"写即查"模式，对照组也没被拦。信任区是否生效只能在 360 界面里确认。真正要防的是**主动防御**对 lsass 读取这类行为的拦截，W4 那两天建议临时退出。
 - **网卡命名两套**：Kali 是 `eth0/eth1`（内核参数 `net.ifnames=0`），dvwa 是 `enp0s3/enp0s8`（可预测命名）。写脚本时 `ifname` 别照抄，抄错就是"脚本跑了但没生效"。
 - **图形界面在 vt7**。X 启动带 `-novtswitch`，一旦被留在 tty1，控制台里 `sudo chvt 7`（或点一下 VM 窗口再按 `Ctrl+Alt+F7`）就回来。
 - `journalctl` 里的 `vmwgfx ... unsupported hypervisor` 是 Hyper-V 共存导致的告警，DRM 照样能用，**可以忽略**；真黑屏了再把显示控制器换成 VBoxSVGA。
@@ -140,3 +142,22 @@ sudo netdiscover -r 192.168.56.0/24
 **校验三件套**：① 字节数与服务器 `Content-Length` 完全一致；② 偏移 `0x8001` 读到 ISO9660 魔数 `CD001`；③ 上表 SHA256。
 
 **评估期**：Server 2022 = 180 天，Win10 21H2 = 90 天。8 周（56 天）都在期内。
+
+## 12. 快照
+
+| 机器 | 快照 | 含义 |
+|---|---|---|
+| Kali | `clean-install` | 官方镜像原样，网卡未配 |
+| Kali | **`lab-ready`** | **D1 起点**：eth0 `10.0.2.15` + eth1 `192.168.56.103` |
+| dvwa | `dvwa-ready` | 刚装好 DVWA 时的状态 |
+| dvwa | **`lab-ready`** | **D1 起点**：`.101` 静态 + 开机自愈单元 + Apache/MariaDB |
+| DC-1 | `dc1-clean` | 黑盒初始态 |
+
+练废了就地回滚：
+
+```powershell
+$vb = 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe'
+& $vb snapshot 'kali-linux-2026.3-virtualbox-amd64' restore lab-ready
+& $vb snapshot dvwa restore lab-ready
+& $vb snapshot DC-1 restore dc1-clean
+```
