@@ -55,6 +55,7 @@
 | 127.0.0.1:8080 | dvwa:80 | 宿主浏览器直接开 DVWA |
 | 127.0.0.1:2222 | dvwa:22 | `ssh -i D:\Dev\Labs\ssh\lab_key -p 2222 dvwa@127.0.0.1` |
 | 127.0.0.1:2223 | kali:22 | 目前 `kex_exchange_identification` 会断，见 §7；改用 guestcontrol |
+| 0.0.0.0:8082 | pikachu-web（Docker） | Kali 里用 `http://192.168.56.1:8082/` |
 
 ## 6. 日常命令
 
@@ -104,7 +105,19 @@ sudo netdiscover -r 192.168.56.0/24
 
 ## 9. 待办
 
-- [ ] Windows Server 2022 评估版 ISO（W4 前）
-- [ ] Windows 11 企业版评估版 ISO（W6 前）
-- [ ] 用 Docker 起 DVWA / Pikachu / Shiro 三个环境（D1 B 块）
+- [x] Pikachu（Docker，`D:\Dev\pikachu`，端口 8082）—— 2026-12-03 建好
+- [ ] Windows Server 2022 评估版 ISO —— 下载中，`D:\Dev\Labs\iso\SERVER2022_EVAL_zh-cn.iso`（5.41 GB）
+- [ ] Windows 10 21H2 评估版 ISO —— 下载中，`D:\Dev\Labs\iso\WIN10_21H2_EVAL_zh-cn.iso`（约 4.4 GB）
+- [ ] Shiro 环境（`vulhub/shiro/CVE-2016-4437`，D1 B 块）
 - [ ] 把 `D:\Dev` 加进 360 白名单
+
+## 10. 靶场清单
+
+| 靶场 | 形态 | 地址 | 状态 |
+|---|---|---|---|
+| DVWA | VirtualBox VM（Debian 13） | `http://192.168.56.101/dvwa` / `http://127.0.0.1:8080/dvwa` | ✅ 可打 |
+| Pikachu | Docker Compose（`D:\Dev\pikachu`） | `http://127.0.0.1:8082/`，Kali 用 `http://192.168.56.1:8082/` | ✅ 可打 |
+| DC-1 | VulnHub 黑盒 VM | `http://192.168.56.102` | ✅ 可打（黑盒，无账号） |
+| Vulhub | Docker（155 个 CVE 环境） | 按需 `docker compose up -d` | ✅ 待逐个起（W3 用 6 个） |
+
+**分工记忆**：要「一个端口」的靶场用 Docker，要「一台完整机器」的靶场用 VM。
