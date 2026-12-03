@@ -98,16 +98,16 @@ sudo netdiscover -r 192.168.56.0/24
 |---|---|---|
 | VMware Workstation / VirtualBox | 只用 VirtualBox | 已装且三台机都建好了；Hyper-V 在跑，不必再引入 VMware |
 | Kali Linux | 已导入 2026.3 | 省掉一天装系统时间 |
-| Windows Server 2019/2022 评估版 | **待下载** | W4（12-28）用 |
-| Windows 10/11 评估版 | **待下载**（用 Win11 企业版） | W6（01-11）用；Win10 评估版已随 EOL 下架 |
+| Windows Server 2019/2022 评估版 | 已下 2022 评估版（5.41 GB） | W4（12-28）搭域控用 |
+| Windows 10/11 评估版 | 已下 Win10 21H2 评估版（5.19 GB） | W6（01-11）应急用；Win11 企业版直链未取到 |
 | Vulhub | 已 clone 到 `D:\Dev\vulhub` | 工具本体不进本仓库；本仓库 `vulhub/` 放自写笔记 |
 | JDK 8/11、Go | 暂不装 | W3 做 ysoserial 时在 Kali 里装 openjdk-8 即可 |
 
 ## 9. 待办
 
 - [x] Pikachu（Docker，`D:\Dev\pikachu`，端口 8082）—— 2026-12-03 建好
-- [ ] Windows Server 2022 评估版 ISO —— 下载中，`D:\Dev\Labs\iso\SERVER2022_EVAL_zh-cn.iso`（5.41 GB）
-- [ ] Windows 10 21H2 评估版 ISO —— 下载中，`D:\Dev\Labs\iso\WIN10_21H2_EVAL_zh-cn.iso`（约 4.4 GB）
+- [x] Windows Server 2022 评估版 ISO —— 5.41 GB，已校验（§11）
+- [x] Windows 10 21H2 评估版 ISO —— 5.19 GB，已校验（§11）
 - [ ] Shiro 环境（`vulhub/shiro/CVE-2016-4437`，D1 B 块）
 - [ ] 把 `D:\Dev` 加进 360 白名单
 
@@ -121,3 +121,16 @@ sudo netdiscover -r 192.168.56.0/24
 | Vulhub | Docker（155 个 CVE 环境） | 按需 `docker compose up -d` | ✅ 待逐个起（W3 用 6 个） |
 
 **分工记忆**：要「一个端口」的靶场用 Docker，要「一台完整机器」的靶场用 VM。
+
+## 11. 系统镜像归档（`D:\Dev\Labs\iso\`）
+
+| 文件 | 字节数 | 大小 | SHA256 |
+|---|---|---|---|
+| `SERVER2022_EVAL_zh-cn.iso` | 5,807,689,728 | 5.41 GB | `e8964c25d7b8766ef973787479c1cc55378bfe4f1acb7b0233713a4a52b3a736` |
+| `WIN10_21H2_EVAL_zh-cn.iso` | 5,577,336,832 | 5.19 GB | `73b9c6dc045a75bda16b786819eecc390a405bbb447f9d3c2984853bebfb410c` |
+
+**来源**：微软 Evaluation Center 官方直链（`software-download.microsoft.com`）。没有用 MSDN/itellyou——那站只给 ed2k 链接，需要电驴/迅雷客户端；官方直链是同一份原版镜像，支持断点续传。
+
+**校验三件套**：① 字节数与服务器 `Content-Length` 完全一致；② 偏移 `0x8001` 读到 ISO9660 魔数 `CD001`；③ 上表 SHA256。
+
+**评估期**：Server 2022 = 180 天，Win10 21H2 = 90 天。8 周（56 天）都在期内。
