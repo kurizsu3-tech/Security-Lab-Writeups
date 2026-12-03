@@ -31,6 +31,8 @@
 
 `192.168.56.0/24` — VirtualBox Host-Only，仅主机内部可达。
 
+> ⚠️ 这个网段的 **DHCP 服务器是关闭的**，四台机器全部手工静态配 IP。任何一台设成"自动获取"都会永远卡在 `connecting (getting IP configuration)`。
+
 | IP | 机器 | 说明 |
 |---|---|---|
 | .1 | 宿主 | VirtualBox Host-Only Ethernet Adapter |
@@ -52,6 +54,7 @@
 |---|---|---|
 | 127.0.0.1:8080 | dvwa:80 | 宿主浏览器直接开 DVWA |
 | 127.0.0.1:2222 | dvwa:22 | `ssh -i D:\Dev\Labs\ssh\lab_key -p 2222 dvwa@127.0.0.1` |
+| 127.0.0.1:2223 | kali:22 | 目前 `kex_exchange_identification` 会断，见 §7；改用 guestcontrol |
 
 ## 6. 日常命令
 
@@ -77,8 +80,13 @@ sudo netdiscover -r 192.168.56.0/24
 
 ## 7. 已知限制（踩过，别再踩）
 
-- Kali 官方镜像**没装 Guest Additions**，`VBoxManage guestcontrol` 用不了，命令只能在控制台里敲。
-- dvwa 的 `.101` 是 NetworkManager 里 `lab-hostonly` 的静态配置；哪天没了，进机器跑 `bash /tmp/fix-nics.sh`。
+- **Host-Only 没有 DHCP**（`VBoxManage list hostonlyifs` 里 `DHCP: Disabled`）。所有机器必须静态配 IP。
+- **网卡命名两套**：Kali 是 `eth0/eth1`（内核参数 `net.ifnames=0`），dvwa 是 `enp0s3/enp0s8`（可预测命名）。写脚本时 `ifname` 别照抄，抄错就是"脚本跑了但没生效"。
+- **图形界面在 vt7**。X 启动带 `-novtswitch`，一旦被留在 tty1，控制台里 `sudo chvt 7`（或点一下 VM 窗口再按 `Ctrl+Alt+F7`）就回来。
+- `journalctl` 里的 `vmwgfx ... unsupported hypervisor` 是 Hyper-V 共存导致的告警，DRM 照样能用，**可以忽略**；真黑屏了再把显示控制器换成 VBoxSVGA。
+- Guest Additions **是装了的**（7.2.16），`VBoxManage guestcontrol` 能免 SSH 直接跑命令——这是目前最稳的通道。
+- Kali 走 NAT 转发 `127.0.0.1:2223` 时 SSH 会 `kex_exchange_identification` 断开，别指望它。
+- dvwa 的 `.101` 丢了：`sudo nmcli con mod lab-hostonly ipv4.method manual ipv4.addresses 192.168.56.101/24` 然后 `con up`。
 - 靶机拿到 `10.0.2.x` 而不是 `192.168.56.x` → 网卡被设成 NAT 了，改回 host-only。
 - **360 安全卫士 + 主动防御在跑，Defender 已被顶掉。** 打 Web、导 lsass 前把 `D:\Dev` 和 Docker 数据目录加白名单，W4 那两天退出 360。
 - Docker 默认吃 15.2 GB；W4 要同时开三台 VM 时先关 Docker，或写 `%UserProfile%\.wslconfig` 限到 8 GB。
