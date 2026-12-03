@@ -82,6 +82,9 @@ sudo netdiscover -r 192.168.56.0/24
 ## 7. 已知限制（踩过，别再踩）
 
 - **Host-Only 没有 DHCP**（`VBoxManage list hostonlyifs` 里 `DHCP: Disabled`）。所有机器必须静态配 IP。
+- **NetworkManager 的 `ipv6.method=auto` 会让连接卡在 `connecting (getting IP configuration)`**——隔离网段上没有 IPv6 可等。两个 profile 都已改成 `ipv6.method link-local`。
+- **NM 会把连接标成 `active` 但根本不加地址**，此时 `nmcli con up` 是空操作。修法：`con down` 再 `con up`；兜底 `ip addr add`。**判断网络状态永远以 `ip -4 addr` 为准**，别信 `nmcli device status` 的 "connected"。
+- dvwa 已做开机自愈：`lab-nics.service`（`/usr/local/bin/lab-nics-up.sh`），等 35 秒检查、必要时 down/up、最后 `ip addr` 兜底。
 - **网卡命名两套**：Kali 是 `eth0/eth1`（内核参数 `net.ifnames=0`），dvwa 是 `enp0s3/enp0s8`（可预测命名）。写脚本时 `ifname` 别照抄，抄错就是"脚本跑了但没生效"。
 - **图形界面在 vt7**。X 启动带 `-novtswitch`，一旦被留在 tty1，控制台里 `sudo chvt 7`（或点一下 VM 窗口再按 `Ctrl+Alt+F7`）就回来。
 - `journalctl` 里的 `vmwgfx ... unsupported hypervisor` 是 Hyper-V 共存导致的告警，DRM 照样能用，**可以忽略**；真黑屏了再把显示控制器换成 VBoxSVGA。
@@ -118,7 +121,10 @@ sudo netdiscover -r 192.168.56.0/24
 | DVWA | VirtualBox VM（Debian 13） | `http://192.168.56.101/dvwa` / `http://127.0.0.1:8080/dvwa` | ✅ 可打 |
 | Pikachu | Docker Compose（`D:\Dev\pikachu`） | `http://127.0.0.1:8082/`，Kali 用 `http://192.168.56.1:8082/` | ✅ 可打 |
 | DC-1 | VulnHub 黑盒 VM | `http://192.168.56.102` | ✅ 可打（黑盒，无账号） |
+| Shiro-550 | Vulhub 容器（`vulhub/shiro/CVE-2016-4437`） | `http://127.0.0.1:8081/` | ✅ `deleteMe` 指纹命中 |
 | Vulhub | Docker（155 个 CVE 环境） | 按需 `docker compose up -d` | ✅ 待逐个起（W3 用 6 个） |
+
+> Shiro 用 8081 而不是默认的 8080：dvwa 虚拟机的 NAT 转发占了宿主 `127.0.0.1:8080`。覆盖写在 `vulhub/shiro/CVE-2016-4437/docker-compose.override.yml`，用 `ports: !override` 才能真的替换（默认是追加合并）。
 
 **分工记忆**：要「一个端口」的靶场用 Docker，要「一台完整机器」的靶场用 VM。
 
