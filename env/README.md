@@ -48,6 +48,8 @@
 | dvwa | Debian 13 | 3 GB / 2C | NAT + Host-Only | dvwa/dvwa1234（root 同密码） | `lab-ready` | DVWA 漏洞练习 |
 | DC-1 | VulnHub DC-1 | 1 GB / 1C | 仅 Host-Only | 无（黑盒） | `dc1-clean` | 完整渗透流程练习 |
 
+> Kali 的 VM 目录不在 `D:\Dev\Labs\VMs`，而是 `D:\Dev\Kali\kali-linux-2026.3-virtualbox-amd64`（导入早于“默认机器目录改到 D:\Dev\Labs\VMs”）。找不到 Kali 的 `.vbox` 就去这个路径，别以为虚拟机丢了。
+
 ## 5. 端口转发（宿主 → 靶场）
 
 | 宿主 | 目标 | 用途 |
@@ -83,9 +85,14 @@ sudo netdiscover -r 192.168.56.0/24
 
 - **Host-Only 没有 DHCP**（`VBoxManage list hostonlyifs` 里 `DHCP: Disabled`）。所有机器必须静态配 IP。
 - **NetworkManager 的 `ipv6.method=auto` 会让连接卡在 `connecting (getting IP configuration)`**——隔离网段上没有 IPv6 可等。Kali 和 dvwa 的 profile 都已改成 `ipv6.method link-local`，**这是根治项**。
-- **NM 还会把连接标成 `active` 却根本不加地址**，此时 `nmcli con up` 是空操作。修法：`con down` 再 `con up`；兜底 `ip addr add`。**判断网络状态永远以 `ip -4 addr` 为准**，别信 `nmcli device status` 的 "connected"。
+- **NM 还会把连接标成 `active` 却根本不加地址**——2026-12-05 查清根因，不是 profile 丢、也不是网卡坏：**NetworkManager 1.58 的 IPv4 ACD（地址冲突检测）会永久挂在 `acd pending`，地址永远不写进内核**，而激活流程照样一路走到 `activated`。`nmcli con up` 是空操作，`con down/up` 也救不回来。**根治：两个 profile 都设 `ipv4.dad-timeout=0`（已设，重启验证通过）**；兜底才是 `ip addr add`。
+  - 命中特征：`nmcli device status` 显示 connected，但 `ip -4 addr` 是空的
+  - 确认命令：`journalctl -u NetworkManager | grep acd` —— 只有 `acd pending`、后面没有 `success`，就是这个病
+  - 另一条旁证：`journalctl -u NetworkManager` 里 l3cfg 只登记 `ip6-address`，**一个 `ip4-address` 对象都没有**，说明 NM 压根没打算加
+- **判断网络状态永远以 `ip -4 addr` 为准**，别信 `nmcli device status` 的 "connected"。
+- **Kali ping 不通宿主 `.1`** 是 Windows 防火墙拦入站 ICMP，不是故障（DVWA 的 `.101` 能通才说明网段没问题）。要验证宿主可达性用 TCP：`curl http://192.168.56.101`。真要打通 ICMP 得在宿主加防火墙规则，W4 做域渗透前再处理。
 - **dvwa 已做开机自愈**：`lab-nics.service`（`/usr/local/bin/lab-nics-up.sh`），等 35 秒检查、必要时 down/up、最后 `ip addr` 兜底。断电重启验证过零干预。
-- **Kali 没有保留兜底单元**：同样的单元在 Kali 上开机时文件会被清成 0 字节（systemd 因此报 masked），原因未查明；Kali 靠 `ipv6.method=link-local` 根治，已连续 3 次重启验证网卡自动就位。
+- **Kali 没有保留兜底单元**：同样的单元在 Kali 上开机时文件会被清成 0 字节（systemd 因此报 masked），原因未查明。**别再用“兜底单元 + 定时 `ip addr add`”这条路**——2026-12-05 把根因坐实成 ACD 卡死后，靠 `ipv4.dad-timeout=0` 根治，重启验证通过（见上一条）。文件被清成 0 字节这个现象本身仍未解释，同一个目录下的 `/etc/NetworkManager/conf.d/99-lab-unmanaged.conf` 也是 0 字节。
 - **360 的信任区读不出来**（存加密库）。EICAR 行为测试无结论——它的实时监控不是"写即查"模式，对照组也没被拦。信任区是否生效只能在 360 界面里确认。真正要防的是**主动防御**对 lsass 读取这类行为的拦截，W4 那两天建议临时退出。
 - **网卡命名两套**：Kali 是 `eth0/eth1`（内核参数 `net.ifnames=0`），dvwa 是 `enp0s3/enp0s8`（可预测命名）。写脚本时 `ifname` 别照抄，抄错就是"脚本跑了但没生效"。
 - **图形界面在 vt7**。X 启动带 `-novtswitch`，一旦被留在 tty1，控制台里 `sudo chvt 7`（或点一下 VM 窗口再按 `Ctrl+Alt+F7`）就回来。
@@ -115,6 +122,7 @@ sudo netdiscover -r 192.168.56.0/24
 - [x] Windows 10 21H2 评估版 ISO —— 5.19 GB，已校验（§11）
 - [ ] Shiro 环境（`vulhub/shiro/CVE-2016-4437`，D1 B 块）
 - [ ] 把 `D:\Dev` 加进 360 白名单
+- [x] Kali 两个 profile 设 `ipv4.dad-timeout=0` —— 2026-12-05 修 NM 1.58 的 ACD 卡死，重启验证通过
 
 ## 10. 靶场清单
 
@@ -149,6 +157,8 @@ sudo netdiscover -r 192.168.56.0/24
 |---|---|---|
 | Kali | `clean-install` | 官方镜像原样，网卡未配 |
 | Kali | **`lab-ready`** | **D1 起点**：eth0 `10.0.2.15` + eth1 `192.168.56.103` |
+
+> ⚠️ Kali 的 `lab-ready` 快照打在 2026-12-03，**早于 `ipv4.dad-timeout=0` 这次修复**。现在回滚快照等于把 NM 的 ACD 毛病一起回滚，所以下次开 Kali 第一件事：确认 `ip -4 addr` 有两个地址，没有就重新打一个 `lab-ready-2` 快照。
 | dvwa | `dvwa-ready` | 刚装好 DVWA 时的状态 |
 | dvwa | **`lab-ready`** | **D1 起点**：`.101` 静态 + 开机自愈单元 + Apache/MariaDB |
 | DC-1 | `dc1-clean` | 黑盒初始态 |
