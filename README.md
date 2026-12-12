@@ -10,7 +10,7 @@
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
 - **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
 
-> 最近更新：2026-11-27 · 新增 `ops/linux-incident-response.md`（Linux 主机入侵排查 SOP）与 `code-audit/` 目录
+> 最近更新：2026-12-12 · 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码
 
 ## 内容概览
 
@@ -20,7 +20,7 @@
 | [Pikachu](pikachu/) | SSRF / PHP 反序列化 / 文件包含 | 2 | — |
 | [PortSwigger](portswigger/) | CSRF 8 个 + SQL 注入 17 个 Lab 的通关复盘 | 9 | 25 |
 | [ops](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 | 命令清单可直接照做 |
-| [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复 diff | — | 首篇报告整理中 |
+| [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复代码对比 | 2 | 11 类漏洞 before/after |
 
 ## 目录结构
 
@@ -97,6 +97,8 @@
 
 [README.md](code-audit/README.md)：**sink → source** 的审计流程、常见 PHP sink 对照表、五段式报告模板、按漏洞类型的「错误写法 vs 正确写法」diff 对照。
 
+[fix-diff.md](code-audit/fix-diff.md)：**11 类漏洞的修复代码对照表**——错误写法、正确写法、为什么够、常见"假修复"一张表看完。代码直接抄自靶机 `vulnerabilities/*/source/{low,impossible}.php`，不是网上搜的模板。
+
 三条结论写在这里，面试也常问：
 
 1. 从 sink 倒着读，不从第一行读。
@@ -125,6 +127,7 @@
 - [ ] 一篇完整的渗透测试报告样例（发现 → 验证 → 影响 → 修复 → 复测）
 - [x] 应急响应排查 SOP：Linux 主机从发现到加固的命令清单
 - [ ] 代码审计：开源 PHP 项目白盒报告 1 篇（模板已就位）
+- [x] 修复代码对比：11 类漏洞的 Low vs Impossible 对照（[code-audit/fix-diff.md](code-audit/fix-diff.md)）
 - [ ] DVWA High 与 Impossible 级别对照（重点补 SQL 注入与 XSS 的防御代码）
 - [ ] 内网渗透：VulnHub 靶机、域内信息收集与横向
 

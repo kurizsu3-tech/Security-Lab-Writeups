@@ -181,6 +181,36 @@ http://127.0.0.1/dvwa/vulnerabilities/xss_d/?default=<script>new Image().src='ht
 5. **服务端与客户端双重校验**  
    服务端过滤可以作为纵深防御，但不能替代客户端的正确编码。对于 DOM 型 XSS，客户端才是主战场。
 
+### 附：DOM 型 XSS 的正确写法
+
+DOM 型的数据流是 `location.href → document.write`，**全程在浏览器里，PHP 端没有任何介入点**。所以修复只能落在两处：
+
+```javascript
+// ── Low：直接从 URL 取，document.write 会解析 HTML ──────────
+var lang = document.location.href.substring(document.location.href.indexOf("default=") + 8);
+document.write("<option value='" + lang + "'>" + decodeURI(lang) + "</option>");
+
+// ── 正确：① 白名单收口 ② DOM API 写文本 ──────────────────
+var ALLOWED = ['English', 'French', 'German', 'Spanish'];
+var raw  = new URLSearchParams(location.search).get('default') || 'English';
+var lang = ALLOWED.includes(raw) ? raw : 'English';       // 不在表里就回默认值
+
+var opt = document.createElement('option');
+opt.value       = lang;
+opt.textContent = lang;                                    // 关键：写文本节点，不解析标签
+document.getElementById('langSelect').appendChild(opt);
+```
+
+三个必须记住的点：
+
+1. **`textContent` ≠ `innerHTML`**。`innerHTML` 会把字符串当 HTML 解析，`textContent` 只当文本。凡是"用户可控 → 写进页面"，默认用后者；确实要拼 HTML 就用 `htmlEncode()` 先编码。
+2. **`decodeURI` / `decodeURIComponent` 不是过滤**，它只还原百分号编码；`decodeURI('<img src=x onerror=alert(1)>')` 返回的还是原样的标签。
+3. **白名单比黑名单可靠**：语言名本来就只有 4 个合法值，直接枚举，而不是去过滤 `<`、`>`、`script`。
+
+服务端仍然可以做一层纵深防御（DVWA 的 Impossible 就是这么干的：PHP 端用 `switch` 只放行几个合法值），但那只是"帮客户端挡一下"——**真正的防线在 sink 那一步**。
+
+> 完整对照见 [`code-audit/fix-diff.md`](../code-audit/fix-diff.md)。
+
 ## 七、总结
 
 Low 级别完全无过滤，直接通过 URL 的 `default` 参数注入 `<script>alert(1)</script>` 即可触发弹窗。利用方式包括窃取 Cookie、页面跳转、键盘记录等。防御核心是在客户端对输出进行编码，或使用安全的 DOM API。

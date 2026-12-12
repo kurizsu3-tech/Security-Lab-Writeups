@@ -233,6 +233,56 @@ print("[-] 未找到有效凭证")
 
 ---
 
+### 附：对照 Impossible 的具体改法
+
+只加验证码不算修——它挡人，不挡脚本。真正的修复是**"让爆破变慢 + 让爆破无收益"**：
+
+```php
+// ── Low：一次查询、无计数、无延迟 ────────────────────────
+$query  = "SELECT * FROM `users` WHERE user = '$user' AND password = '$pass';";
+$result = mysqli_query($GLOBALS["___mysqli_ston"], $query);
+
+// ── Impossible：三个机制叠在一起 ─────────────────────────
+$total_failed_login = 3;
+$lockout_time       = 15;        // 分钟
+
+$data = $db->prepare( 'SELECT failed_login, last_login FROM users WHERE user = (:user) LIMIT 1;' );
+$data->bindParam( ':user', $user, PDO::PARAM_STR );
+$data->execute();
+$row = $data->fetch();
+
+// ① 账号锁定：失败 3 次后 15 分钟内不放行
+if( ( $data->rowCount() == 1 ) && ( $row['failed_login'] >= $total_failed_login ) ) {
+    $timeout = strtotime( $row['last_login'] ) + ($lockout_time * 60);
+    if( time() < $timeout ) { $account_locked = true; }
+}
+
+// ② 查库用预处理，账号密码都当值传进去
+$data = $db->prepare( 'SELECT * FROM users WHERE user = (:user) AND password = (:password) LIMIT 1;' );
+$data->bindParam( ':user',     $user, PDO::PARAM_STR );
+$data->bindParam( ':password', $pass, PDO::PARAM_STR );
+$data->execute();
+
+if( ( $data->rowCount() == 1 ) && ( $account_locked == false ) ) {
+    // 登录成功 → failed_login 归零
+    $db->prepare( 'UPDATE users SET failed_login = "0" WHERE user = (:user) LIMIT 1;' )->execute();
+} else {
+    // ③ 固定随机延迟，把"每秒 50 次"压到"每秒 0.3 次"
+    sleep( rand( 2, 4 ) );
+    $db->prepare( 'UPDATE users SET failed_login = (failed_login + 1) WHERE user = (:user) LIMIT 1;' )->execute();
+}
+```
+
+**还有三件事代码里看不出来，但必须做**：
+
+| 措施 | 为什么 |
+|---|---|
+| 密码从 `md5()` 换 `password_hash(PASSWORD_ARGON2ID)` | 数据库一泄露，md5 裸哈希 3 秒出原文，爆破等于白防 |
+| 失败提示统一成"用户名或密码错误" | 区分"用户不存在/密码错误"= 用户名枚举 |
+| 锁定要按 **账号 + IP** 双维度 | 只锁账号 → 攻击者拿 1000 个用户名各试 2 次，永远不触发阈值 |
+
+> 完整对照见 [`code-audit/fix-diff.md`](../code-audit/fix-diff.md)。
+
 ## 七、总结
 
 - DVWA Brute Force Low 没有任何防护，可以直接用 Burp Suite Intruder 进行爆破。

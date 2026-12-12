@@ -154,6 +154,48 @@ Medium 是一个典型的“防御错位”案例：开发者在服务器端做�
 5. **服务端与客户端双重校验**  
    服务端过滤可以作为纵深防御，但不能替代客户端的正确编码。对于 DOM 型 XSS，客户端才是主战场。
 
+### 附：为什么「在服务端过滤」注定失败
+
+Medium 的 `str_replace` 之所以形同虚设，不是过滤写得太弱，而是**数据流根本不经过它**：
+
+```text
+攻击者输入 → URL 的 default= 参数
+              ├──→ PHP 读取 $_GET['default']，str_replace 过滤  ← 被过滤了，但没人用
+              └──→ 浏览器 location.href → document.write         ← 真正进入 DOM 的路
+```
+
+所以修法只有一条：**在 sink 处改成安全的写入方式**。
+
+```javascript
+// ── Medium：过滤后仍走 document.write ───────────────────
+var lang = document.location.href.substring(document.location.href.indexOf("default=") + 8);
+document.write("<option value='" + lang + "'>" + decodeURI(lang) + "</option>");
+
+// ── 正确：白名单 + DOM API ─────────────────────────────
+var ALLOWED = ['English', 'French', 'German', 'Spanish'];
+var raw  = new URLSearchParams(location.search).get('default') || 'English';
+var lang = ALLOWED.includes(raw) ? raw : 'English';
+
+var opt = document.createElement('option');
+opt.value       = lang;
+opt.textContent = lang;                 // 标签变成纯文本，onerror 不会执行
+document.getElementById('langSelect').appendChild(opt);
+```
+
+如果因为业务原因必须保留 `document.write`（老代码重构成本高），最低限度也要先编码：
+
+```javascript
+function htmlEncode(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+}
+document.write("<option value='" + htmlEncode(lang) + "'>" + htmlEncode(decodeURI(lang)) + "</option>");
+```
+
+**注意这里要编码两次**：`value='...'` 是属性上下文、`>...</option>` 是文本上下文，两者编码集不同。这正是"输出编码要按上下文选"的具体例子——也是最容易漏的地方。
+
+> 完整对照见 [`code-audit/fix-diff.md`](../code-audit/fix-diff.md)。
+
 ## 八、总结
 
 Medium 级别虽然引入了 `str_replace` 过滤，但由于前端 JavaScript 直接从 URL 读取数据，PHP 端的过滤并未生效。直接使用 `<script>` 或改用 `<img src=x onerror=alert(1)>` 均可成功绕过。核心教训是：DOM 型 XSS 的防御必须在客户端进行输出编码，服务端过滤无法覆盖客户端的数据流。

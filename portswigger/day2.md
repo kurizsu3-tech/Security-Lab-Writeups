@@ -244,6 +244,24 @@ Referer 校验的正确写法只有一种：**解析成 URL → 取 host → 与
 
 ---
 
+## 卡点与失败记录
+
+> 只记真卡住的。格式：卡在哪 / 具体现象 / 耗时 / 怎么出来。
+
+| # | 卡在什么 | 具体现象 | 耗时 | 怎么出来 |
+|--:|---|---|--:|---|
+| 1 | Lab 5 cookie 注入压根没落地 | `document.cookie` 里没有 `csrfKey`，却一直在调时序 | 25′ | 先写一行 `alert(document.cookie)` 自测，确认写进去了再谈下一步 |
+| 2 | Lab 5 的 `KEY_A` 复制成了 URL 编码后的值 | token 校验失败，且看不出是编码问题 | 5′ | 从 DevTools 复制原始值，别经过地址栏 |
+| 3 | Lab 5 cookie 名写错 | 写成 `csrf_key`，服务端读的是 `csrfKey` | 5′ | 以抓到的请求头为准，别凭记忆 |
+| 4 | Lab 6 双提交两边的值不一致 | 大小写/长度差一位就 403 | 8′ | 两边都用 `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`（32 位） |
+| 5 | Lab 6 注入了 `csrfKey` | 该 lab 服务端比对的是 `csrf`，不是 `csrfKey` | 6′ | 看服务端读哪个 cookie 名 |
+| 6 | Lab 7 的 `<meta name="referrer">` 放在 body 末尾 | 表单提交时还没解析到，Referer 照发 | 15′ | 必须放 `<head>` 里 |
+| 7 | Lab 8 只写了 `unsafe-url` 没改 URL | Referer 是 `https://exploit-xxx/`，不含靶场域名 | 20′ | `history.pushState` 改 URL + `unsafe-url`，**两个一起做** |
+| 8 | Lab 8 只 `pushState` 没写 `unsafe-url` | Referer 被裁成 origin，query 丢了 | 10′ | 同上，缺一不可 |
+| 9 | Lab 8 邮箱填了刚改过的 | lab 不允许重复邮箱，报错被误判成 Referer 的问题 | 8′ | 每次换新邮箱，把两个错误源分开 |
+
+**这天真正的教训**：CSRF 的绕过本质只有两类——**"校验分支漏了"**（Lab 5/6 的绑定错位、Lab 6 的双提交）和**"头/参数缺失即放行"**（Lab 7）。第二类最好打：把所有校验头逐个删掉重放，30 秒就能判死。
+
 ## 当日复盘
 
 ### 8 个 lab 的 bypass 矩阵（这张表就是 CSRF 的全部考点）

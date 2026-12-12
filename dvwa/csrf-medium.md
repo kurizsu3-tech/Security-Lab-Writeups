@@ -229,6 +229,47 @@ Medium 的 Referer 检查存在两个问题：
 5. **要求输入原密码**  
    修改密码时要求用户提供当前密码，增加攻击难度。
 
+### 附：对照 Impossible 的具体改法
+
+Medium 的 Referer 判断错在**用子串包含**，而不是"校验得太严"：
+
+```php
+// ── Medium：子串包含（可绕过）──────────────────────────
+if( stripos( $_SERVER[ 'HTTP_REFERER' ] , $_SERVER[ 'SERVER_NAME' ]) !== false ) {
+    // 攻击者把 SERVER_NAME 塞进自己 URL 的 query 里就通过
+    //    Referer: https://evil.com/?127.0.0.1
+    //    Referer: http://127.0.0.1.evil.com/
+}
+
+// ── Impossible：直接不要拿 Referer 当主防线 ────────────
+checkToken( $_REQUEST[ 'user_token' ], $_SESSION[ 'session_token' ], 'index.php' );
+
+$pass_curr = md5( $_GET[ 'password_current' ] );
+$data = $db->prepare( 'SELECT password FROM users WHERE user = (:user) AND password = (:password) LIMIT 1;' );
+$data->bindParam( ':user',     dvwaCurrentUser(), PDO::PARAM_STR );
+$data->bindParam( ':password', $pass_curr,        PDO::PARAM_STR );
+$data->execute();
+
+if( ( $pass_new == $pass_conf ) && ( $data->rowCount() == 1 ) ) {
+    // 只有 token 通过 + 原密码正确，才允许改
+}
+generateSessionToken();
+```
+
+如果非要用 Referer 做辅助校验，正确写法是**严格前缀匹配 + 缺失即拒绝**：
+
+```php
+$allowed = 'http://127.0.0.1/dvwa/';
+$ref = $_SERVER['HTTP_REFERER'] ?? '';
+if ( $ref === '' || strpos( $ref, $allowed ) !== 0 ) {
+    die( 'Invalid referer' );
+}
+```
+
+两处区别：`strpos(...) === 0` 要求从头匹配（挡 `?` 注入和 `127.0.0.1.evil.com`），`$ref === ''` 挡"头缺失即放行"。**但即便这样写，它也只是辅助**——Referer 在 HTTPS→HTTP 降级、`Referrer-Policy: no-referrer` 下都会缺失，拿它当唯一防线等于自断。
+
+> 完整对照见 [`code-audit/fix-diff.md`](../code-audit/fix-diff.md)。
+
 ## 八、总结
 
 CSRF Medium 级别增加了 Referer 检查，但检查逻辑不严谨，仅判断 Referer 是否包含 `SERVER_NAME`。攻击者只需将恶意页面命名为靶机 IP（如 `127.0.0.1.html`），即可让 Referer 包含服务器名称，从而绕过校验。根本防御仍然是使用 CSRF Token，并配合 POST 提交、SameSite Cookie 和严格来源校验。
