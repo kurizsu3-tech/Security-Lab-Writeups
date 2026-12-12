@@ -10,7 +10,13 @@
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
 - **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
 
-> 最近更新：2026-12-12 · 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码
+> 最近更新：2026-12-12 · 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
+
+## 能力快照
+
+- **能独立做**：DVWA / Pikachu / PortSwigger 上的 SQL 注入（含布尔、时间、带外盲注）、XSS（反射 / 存储 / DOM）、CSRF（含 token 绑定缺陷）、文件包含、文件上传、命令注入、SSRF、PHP 反序列化——全部手工复现，不靠 sqlmap 一键出结果。
+- **能写**：布尔盲注二分提取脚本（32 字符 242 请求）、纯 Python murmur3 的指纹脚本（免第三方库）；能按 Low / Impossible 对照写出具体修复代码。
+- **能讲**：每篇都有「卡点与失败记录」，能说清当时卡在哪、报错长什么样、最后怎么出来的。
 
 ## 内容概览
 
@@ -30,7 +36,11 @@
 ├── pikachu/                 # Pikachu 靶场
 ├── portswigger/             # PortSwigger Academy 7 天通关复盘 + 速查表
 ├── ops/                     # 应急响应排查 SOP（Linux 主机）
-├── code-audit/              # 代码审计流程与报告模板
+├── code-audit/              # 代码审计流程 + 修复代码对比表
+├── scripts/                 # 可直接运行的小工具（盲注提取、指纹识别）
+├── matrix/                  # 25 篇库盘点与取舍
+├── env/                     # 靶场环境清单与踩坑
+├── baseline/ reports/ log/  # 基线核查、报告、每日记录
 └── README.md
 ```
 
