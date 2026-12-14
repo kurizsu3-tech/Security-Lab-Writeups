@@ -40,6 +40,7 @@
 ├── scripts/                 # 可直接运行的小工具（盲注提取、指纹识别）
 ├── matrix/                  # 25 篇库盘点与取舍
 ├── env/                     # 靶场环境清单与踩坑
+├── plan/                    # 8 周执行表、每日开工提示词、AI 教练规则、skill 原文
 ├── baseline/ reports/ log/  # 基线核查、报告、每日记录
 └── README.md
 ```
