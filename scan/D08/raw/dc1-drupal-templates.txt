@@ -1,0 +1,12 @@
+http/exposed-panels/drupal-login.yaml
+http/exposures/apis/drupal-jsonapi-user-listing.yaml
+http/misconfiguration/drupal-directory-listing.yaml
+http/misconfiguration/drupal/drupal-jsonapi-file-enum.yaml
+http/misconfiguration/drupal/drupal-source-code-disclosure.yaml
+http/misconfiguration/drupal/drupal-user-enum-ajax.yaml
+http/misconfiguration/drupal/drupal-user-enum-redirect.yaml
+http/misconfiguration/installer/drupal-install.yaml
+http/technologies/drupal-detect.yaml
+http/technologies/eol/drupal-eol.yaml
+http/vulnerabilities/drupal/drupal-avatar-xss.yaml
+http/vulnerabilities/drupal/drupal7-elfinder-rce.yaml

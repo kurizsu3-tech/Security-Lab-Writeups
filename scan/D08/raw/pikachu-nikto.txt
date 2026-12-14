@@ -1,0 +1,17 @@
+- Nikto v2.6.1/
++ Target Host: 192.168.56.1
++ Target Port: 8082
++ GET /: Retrieved x-powered-by header: PHP/7.4.33.
++ WPESNPFM /: Web Server returns a valid response with junk HTTP methods which may cause false positives.
++ GET /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP: 
++ GET /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy: 
++ GET /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy: 
++ GET /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security: 
++ GET /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options: 
++ HEAD PHP/7.4.33 appears to be outdated (current is at least 8.5.8).
++ HEAD Apache/2.4.54 appears to be outdated (current is at least 2.4.68).
++ GET /.DS_Store: A .DS_Store file is available which may contain sensitive information. See: CVE-2001-1446: 
++ GET /install.php: install.php file found.
++ GET /README.md: Readme Found.
++ GET /: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options: 
++ GET /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/: 

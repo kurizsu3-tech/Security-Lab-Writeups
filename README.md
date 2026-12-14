@@ -10,7 +10,7 @@
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
 - **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
 
-> 最近更新：2026-12-12 · 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
+> 最近更新：2026-12-14 · 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
 
 ## 能力快照
 
@@ -41,6 +41,7 @@
 ├── matrix/                  # 25 篇库盘点与取舍
 ├── env/                     # 靶场环境清单与踩坑
 ├── plan/                    # 8 周执行表、每日开工提示词、AI 教练规则、skill 原文
+├── scan/                    # 扫描原始结果归档（D08 起：DVWA / DC-1 / Pikachu）
 ├── baseline/ reports/ log/  # 基线核查、报告、每日记录
 └── README.md
 ```

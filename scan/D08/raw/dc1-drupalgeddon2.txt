@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML+RDFa 1.0//EN"
+  "http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" version="XHTML+RDFa 1.0" dir="ltr"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dc="http://purl.org/dc/terms/"
+  xmlns:foaf="http://xmlns.com/foaf/0.1/"
+  xmlns:og="http://ogp.me/ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:sioc="http://rdfs.org/sioc/ns#"
+  xmlns:sioct="http://rdfs.org/sioc/types#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+<head profile="http://www.w3.org/1999/xhtml/vocab">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="shortcut icon" href="http://192.168.56.102/misc/favicon.ico" type="image/vnd.microsoft.icon" />
+<meta name="Generator" content="Drupal 7 (http://drupal.org)" />
+  <title>User account | Drupal Site</title>
+  <style type="text/css" media="all">@import url("http://192.168.56.102/modules/system/system.base.css?pn6csl");
+@import url("http://192.168.56.102/modules/system/system.menus.css?pn6csl");
+@import url("http://192.168.56.102/modules/system/system.messages.css?pn6csl");
+@import url("http://192.168.56.102/modules/system/system.theme.css?pn6csl");</style>
+<style type="text/css" media="all">@import url("http://192.168.56.102/modules/field/theme/field.css?pn6csl");
+@import url("http://192.168.56.102/modules/node/node.css?pn6csl");
+@import url("http://192.168.56.102/modules/search/search.css?pn6csl");
+@import url("http://192.168.56.102/modules/user/user.css?pn6csl");
+@import url("http://192.168.56.102/sites/all/modules/views/css/views.css?pn6csl");</style>
+<style type="text/css" media="all">@import url("http://192.168.56.102/sites/all/modules/ctools/css/ctools.css?pn6csl");</style>
+<style type="text/css" media="all">@import url("http://192.168.56.102/themes/bartik/css/layout.css?pn6csl");
+@import url("http://192.168.56.102/themes/bartik/css/style.css?pn6csl");
+@import url("http://192.168.56.102/themes/bartik/css/colors.css?pn6csl");</style>
+<style type="text/css" media="print">@import url("http://192.168.56.102/themes/bartik/css/print.css?pn6csl");</style>
+
+<!--[if lte IE 7]>
+<link type="text/css" rel="stylesheet" href="http://192.168.56.102/themes/bartik/css/ie.css?pn6csl" media="all" />
+<![endif]-->
+
+<!--[if IE 6]>
+<link type="text/css" rel="stylesheet" href="http://192.168.56.102/themes/bartik/css/ie6.css?pn6csl" media="all" />
+<![endif]-->
+  <script type="text/javascript" src="http://192.168.56.102/misc/jquery.js?v=1.4.4"></script>
+<script type="text/javascript" src="http://192.168.56.102/misc/jquery.once.js?v=1.2"></script>
+<script type="text/javascript" src="http://192.168.56.102/misc/drupal.js?pn6csl"></script>
+<script type="text/javascript" src="http://192.168.56.102/misc/jquery.cookie.js?v=1.0"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery.extend(Drupal.settings, {"basePath":"\/","pathPrefix":"","ajaxPageState":{"theme":"bartik","theme_token":"VKyZYP2ldzUEeB6ixSjF6PH0NVOit8a6OH2ify01wF4","js":{"misc\/jquery.js":1,"misc\/jquery.once.js":1,"misc\/drupal.js":1,"misc\/jquery.cookie.js":1},"css":{"modules\/system\/system.base.css":1,"modules\/system\/system.menus.css":1,"modules\/system\/system.messages.css":1,"modules\/system\/system.theme.css":1,"modules\/field\/theme\/field.css":1,"modules\/node\/node.css":1,"modules\/search\/search.css":1,"modules\/user\/user.css":1,"sites\/all\/modules\/views\/css\/views.css":1,"sites\/all\/modules\/ctools\/css\/ctools.css":1,"themes\/bartik\/css\/layout.css":1,"themes\/bartik\/css\/style.css":1,"themes\/bartik\/css\/colors.css":1,"themes\/bartik\/css\/print.css":1,"themes\/bartik\/css\/ie.css":1,"themes\/bartik\/css\/ie6.css":1}}});
+//--><!]]>
+</script>
+</head>
+<body class="html not-front not-logged-in no-sidebars page-user page-user-register" >
+  <div id="skip-link">
+    <a href="#main-content" class="element-invisible element-focusable">Skip to main content</a>
+  </div>
+    <div id="page-wrapper"><div id="page">
+
+  <div id="header" class="without-secondary-menu"><div class="section clearfix">
+
+          <a href="/" title="Home" rel="home" id="logo">
+        <img src="http://192.168.56.102/themes/bartik/logo.png" alt="Home" />
+      </a>
+    
+          <div id="name-and-slogan">
+
+                              <div id="site-name">
+              <strong>
+                <a href="/" title="Home" rel="home"><span>Drupal Site</span></a>
+              </strong>
+            </div>
+                  
+        
+      </div> <!-- /#name-and-slogan -->
+    
+    
+          <div id="main-menu" class="navigation">
+        <h2 class="element-invisible">Main menu</h2><ul id="main-menu-links" class="links clearfix"><li class="menu-218 first last"><a href="/">Home</a></li>
+</ul>      </div> <!-- /#main-menu -->
+    
+    
+  </div></div> <!-- /.section, /#header -->
+
+      <div id="messages"><div class="section clearfix">
+      <div class="messages error">
+<h2 class="element-invisible">Error message</h2>
+ <ul>
+  <li>Username field is required.</li>
+  <li><em class="placeholder">Warning</em>: mb_strlen() expects parameter 1 to be string, array given in <em class="placeholder">drupal_strlen()</em> (line <em class="placeholder">478</em> of <em class="placeholder">/var/www/includes/unicode.inc</em>).</li>
+  <li><em class="placeholder">Warning</em>: trim() expects parameter 1 to be string, array given in <em class="placeholder">user_account_form_validate()</em> (line <em class="placeholder">1238</em> of <em class="placeholder">/var/www/modules/user/user.module</em>).</li>
+  <li>You must enter an e-mail address.</li>
+ </ul>
+</div>
+    </div></div> <!-- /.section, /#messages -->
+  
+  
+  <div id="main-wrapper" class="clearfix"><div id="main" class="clearfix">
+
+          <div id="breadcrumb"><h2 class="element-invisible">You are here</h2><div class="breadcrumb"><a href="/">Home</a> » <a href="/user">User account</a></div></div>
+    
+    
+    <div id="content" class="column"><div class="section">
+            <a id="main-content"></a>
+                    <h1 class="title" id="page-title">
+          User account        </h1>
+                          <div class="tabs">
+          <h2 class="element-invisible">Primary tabs</h2><ul class="tabs primary"><li class="active"><a href="/user/register" class="active">Create new account<span class="element-invisible">(active tab)</span></a></li>
+<li><a href="/user">Log in</a></li>
+<li><a href="/user/password">Request new password</a></li>
+</ul>        </div>
+                          <div class="region region-content">
+    <div id="block-system-main" class="block block-system">
+
+    
+  <div class="content">
+    <form class="user-info-from-cookie" enctype="multipart/form-data" action="/user/register?element_parents=account/mail/%23value&amp;ajax_form=1&amp;_wrapper_format=drupal_ajax" method="post" id="user-register-form" accept-charset="UTF-8"><div><div id="edit-account" class="form-wrapper"><div class="form-item form-type-textfield form-item-name">
+  <label for="edit-name">Username <span class="form-required" title="This field is required.">*</span></label>
+ <input class="username form-text required error" type="text" id="edit-name" name="name" value="" size="60" maxlength="60" />
+<div class="description">Spaces are allowed; punctuation is not allowed except for periods, hyphens, apostrophes, and underscores.</div>
+</div>
+<div class="form-item form-type-textfield form-item-mail">
+  <label for="edit-mail">E-mail address <span class="form-required" title="This field is required.">*</span></label>
+ <input type="text" id="edit-mail" name="mail" value="Array markup id" size="60" maxlength="254" class="form-text required error" />
+<div class="description">A valid e-mail address. All e-mails from the system will be sent to this address. The e-mail address is not made public and will only be used if you wish to receive a new password or wish to receive certain news or notifications by e-mail.</div>
+</div>
+<input type="hidden" name="timezone" value="Australia/Melbourne" />
+</div><input type="hidden" name="form_build_id" value="form-z909URYtSbZ80_UwtMSf53XMlJByVVTlYRzCXa1ld9I" />
+<input type="hidden" name="form_id" value="user_register_form" />
+<div class="form-actions form-wrapper" id="edit-actions"><input type="submit" id="edit-submit" name="op" value="Create new account" class="form-submit" /></div></div></form>  </div>
+</div>
+  </div>
+      
+    </div></div> <!-- /.section, /#content -->
+
+    
+  </div></div> <!-- /#main, /#main-wrapper -->
+
+  
+  <div id="footer-wrapper"><div class="section">
+
+    
+          <div id="footer" class="clearfix">
+          <div class="region region-footer">
+    <div id="block-system-powered-by" class="block block-system">
+
+    
+  <div class="content">
+    <span>Powered by <a href="http://drupal.org">Drupal</a></span>  </div>
+</div>
+  </div>
+      </div> <!-- /#footer -->
+    
+  </div></div> <!-- /.section, /#footer-wrapper -->
+
+</div></div> <!-- /#page, /#page-wrapper -->
+  </body>
+</html>

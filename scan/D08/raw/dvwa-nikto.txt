@@ -1,0 +1,19 @@
+- Nikto v2.6.1/
++ Target Host: 192.168.56.101
++ Target Port: 80
++ GET /dvwa/: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options: 
++ GET /dvwa/: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security: 
++ GET /dvwa/: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy: 
++ GET /dvwa/: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy: 
++ GET /dvwa/: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP: 
++ GET /dvwa/config/: Directory indexing found. See: CWE-548: 
++ GET /dvwa/config/: Configuration information may be available remotely.
++ GET /dvwa/tests/: Directory indexing found. See: CWE-548: 
++ GET /dvwa/tests/: This might be interesting.
++ GET /dvwa/database/: Directory indexing found. See: CWE-548: 
++ GET /dvwa/database/: Database directory found.
++ GET /dvwa/docs/: Directory indexing found. See: CWE-548: 
++ GET /dvwa/login.php: Admin login page/section found.
++ GET /dvwa/.dockerignore: .dockerignore file found. It may be possible to grasp the directory structure and learn more about the site.
++ GET /dvwa/: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options: 
++ GET /dvwa/: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/: 
