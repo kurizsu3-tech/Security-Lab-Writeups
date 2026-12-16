@@ -1,0 +1,10 @@
+# 时间：2026-12-16T15:40:26Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -I 'http://192.168.56.1:8082/.DS_Store'
+HTTP/1.1 200 OK
+Date: Wed, 16 Dec 2026 15:40:28 GMT
+Server: Apache/2.4.54 (Debian)
+Last-Modified: Fri, 05 Jun 2026 16:41:02 GMT
+ETag: "2004-653845380c380"
+Accept-Ranges: bytes
+Content-Length: 8196
+

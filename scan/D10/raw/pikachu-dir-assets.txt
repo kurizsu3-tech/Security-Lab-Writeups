@@ -1,0 +1,30 @@
+# 时间：2026-12-16T15:43:14Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v 'http://192.168.56.1:8082/assets/'
+*   Trying 192.168.56.1:8082...
+* Established connection to 192.168.56.1 (192.168.56.1 port 8082) from 192.168.56.103 port 59712 
+* using HTTP/1.x
+> GET /assets/ HTTP/1.1
+> Host: 192.168.56.1:8082
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 403 Forbidden
+< Date: Wed, 16 Dec 2026 15:43:17 GMT
+< Server: Apache/2.4.54 (Debian)
+< Content-Length: 279
+< Content-Type: text/html; charset=iso-8859-1
+< 
+{ [279 bytes data]
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>403 Forbidden</title>
+</head><body>
+<h1>Forbidden</h1>
+<p>You don't have permission to access this resource.</p>
+<hr>
+<address>Apache/2.4.54 (Debian) Server at 192.168.56.1 Port 8082</address>
+</body></html>
+* Connection #0 to host 192.168.56.1:8082 left intact
+
+# curl 退出码：0

@@ -1,0 +1,51 @@
+# 时间：2026-12-16T15:40:26Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v 'http://192.168.56.101/dvwa/database/create_sqlite_db.sql'
+*   Trying 192.168.56.101:80...
+* Established connection to 192.168.56.101 (192.168.56.101 port 80) from 192.168.56.103 port 47888 
+* using HTTP/1.x
+> GET /dvwa/database/create_sqlite_db.sql HTTP/1.1
+> Host: 192.168.56.101
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Wed, 16 Dec 2026 15:40:28 GMT
+< Server: Apache/2.4.71 (Debian)
+< Last-Modified: Tue, 17 Nov 2026 09:29:18 GMT
+< ETag: "3b1-660758751f780"
+< Accept-Ranges: bytes
+< Content-Length: 945
+< Content-Type: application/sql
+< 
+{ [945 bytes data]
+CREATE TABLE `users` (
+`user_id` int NOT NULL,
+`first_name` text DEFAULT NULL,
+`last_name` text DEFAULT NULL,
+`user` text DEFAULT NULL,
+`password` text DEFAULT NULL,
+`avatar` text DEFAULT NULL,
+`last_login` datetime,
+`failed_login` int,
+PRIMARY KEY (`user_id`)
+);
+
+CREATE TABLE `guestbook` (
+`comment_id` int,
+`comment` text default null,
+`name` text DEFAULT NULL,
+PRIMARY KEY (`comment_id`)
+);
+
+
+insert into users values ('1','admin','admin','admin',('password'),'admin.jpg', DATE(), '0');
+insert into users values ('2','Gordon','Brown','gordonb',('abc123'),'gordonb.jpg', DATE(), '0');
+insert into users values ('3','Hack','Me','1337',('charley'),'1337.jpg', DATE(), '0');
+insert into users values ('4','Pablo','Picasso','pablo',('letmein'),'pablo.jpg', DATE(), '0');
+insert into users values ('5','Bob','Smith','smithy',('password'),'smithy.jpg', DATE(), '0');;
+
+insert into guestbook values ('1', 'What a brilliant app!', 'Marcel Marceau');
+* Connection #0 to host 192.168.56.101:80 left intact
+
+# curl 退出码：0

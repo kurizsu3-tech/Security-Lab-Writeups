@@ -1,0 +1,20 @@
+# 来源：宿主机文件系统。时间 2026-12-16T15:40:30Z（UTC）
+# md5sum D:/Dev/pikachu/Dockerfile D:/Dev/pikachu/src/Dockerfile
+8ec70e679fc07879407f2c36b3cc02d0  /d/Dev/pikachu/Dockerfile
+a0f390733524881a0f711d0de4b68434  /d/Dev/pikachu/src/Dockerfile
+# head -n 1 D:/Dev/pikachu/Dockerfile
+FROM php:7.4-apache
+# head -n 1 D:/Dev/pikachu/src/Dockerfile
+FROM mattrayner/lamp:latest-2004-php7
+# wc -c（字节）
+ 752 /d/Dev/pikachu/Dockerfile
+1365 /d/Dev/pikachu/src/Dockerfile
+2117 total
+# grep -n "COPY src/" D:/Dev/pikachu/Dockerfile
+9:COPY src/ /var/www/html/
+# install.php 里触发清库的那几行（D:/Dev/pikachu/src/install.php 第 17、25、30 行）
+if(isset($_POST['submit'])){
+    $drop_db="drop database if exists $dbname";
+    $create_db="CREATE DATABASE $dbname";
+# md5sum D:/Dev/pikachu/src/install.php
+e003a2ae439e110ec2c425346be9b431  /d/Dev/pikachu/src/install.php

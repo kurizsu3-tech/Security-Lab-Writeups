@@ -1,0 +1,30 @@
+# 时间：2026-12-16T15:35:49Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v 'http://192.168.56.101/dvwa/d10-no-such-file.txt'
+*   Trying 192.168.56.101:80...
+* Established connection to 192.168.56.101 (192.168.56.101 port 80) from 192.168.56.103 port 33258 
+* using HTTP/1.x
+> GET /dvwa/d10-no-such-file.txt HTTP/1.1
+> Host: 192.168.56.101
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 404 Not Found
+< Date: Wed, 16 Dec 2026 15:35:52 GMT
+< Server: Apache/2.4.71 (Debian)
+< Content-Length: 316
+< Content-Type: text/html; charset=iso-8859-1
+< 
+{ [316 bytes data]
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+<hr>
+<address>Apache/2.4.71 (Debian) Server at 192.168.56.101 Port 80</address>
+</body></html>
+* Connection #0 to host 192.168.56.101:80 left intact
+
+# curl 退出码：0

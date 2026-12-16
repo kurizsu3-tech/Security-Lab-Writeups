@@ -1,0 +1,49 @@
+# 命令 1：nikto -Help 2>&1 | grep -n -i -A 16 'Tuning'
+76:       -Tuning+           Scan tuning:
+77-                               1     Interesting File / Seen in logs
+78-                               2     Misconfiguration / Default File
+79-                               3     Information Disclosure
+80-                               4     Injection (XSS/Script/HTML)
+81-                               5     Remote File Retrieval - Inside Web Root
+82-                               6     Denial of Service
+83-                               7     Remote File Retrieval - Server Wide
+84-                               8     Command Execution / Remote Shell
+85-                               9     SQL Injection
+86-                               0     File Upload
+87-                               a     Authentication Bypass
+88-                               b     Software Identification
+89-                               c     Remote Source Inclusion
+90-                               d     WebService
+91-                               e     Administrative Console
+92:                               x     Reverse Tuning Options (i.e., include all except specified)
+93-       -timeout+          Timeout for requests (default 10 seconds)
+94-       -Userdbs           Load only user databases, not the standard databases
+95-                               all   Disable standard dbs and load only user dbs
+96-                               tests Disable only db_tests and load udb_tests
+97-       -useragent         Force User-Agent instead of pulling from database
+98-       -url+              Target host/URL (alias of -host)
+99-       -useproxy          Use the proxy defined in nikto.conf, or argument http://server:port
+100-       -Version           Print plugin and database versions
+101-       -vhost+            Virtual host (for Host header)
+102-       -404code           Ignore these HTTP codes as negative responses (always). Format is "302,301".
+103-       -404string         Ignore this string in response body content as negative response (always). Can be a regular expression.
+104-   		+ requires a value
+105-
+
+# 命令 2：grep -rn -i 'Suggested security header' /usr/share/nikto/plugins/ | cut -c1-300
+/usr/share/nikto/plugins/nikto_headers.plugin:640:                   $request->{'whisker'}{'uri'} . ": Suggested security header missing: " . $header,
+
+# 命令 3：ls /usr/share/nikto/databases/
+db_404_strings
+db_content_search
+db_favicon
+db_headers_common
+db_headers_suggested
+db_multiple_index
+db_options
+db_outdated
+db_realms
+db_server_msgs
+db_tests
+db_useragents
+db_variables

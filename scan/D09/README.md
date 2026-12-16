@@ -28,4 +28,4 @@
 
 1. **`pikachu-DS_Store.bin` 是二进制文件。** 终端直接看只有十几个字符，那是空字节画不出来。用 `xxd` 看字节，用 `strings -e b -n 3` 抽名字。
 2. **两个 `clickjack*.html` 是本地演示页**，要用 `firefox` 打开，地址是 `file:///home/kali/pt/D9/clickjack.html` 这种形式。第二个要配合「同一浏览器里已登录 DVWA」才有意义。
-3. **没有入库的输出：** 规则原文那一行（`grep` 的结果）、`xxd` 前 4 行、`file` 的输出、`strings` 的 18 行、DVWA `login.php` 的响应头、Pikachu `install.php` 和 `Dockerfile` 的响应。都在 `scan/误报分析.md` §5 里抄录了关键字段。
+3. **没有入库的输出：** 规则原文那一行（`grep` 的结果）、`xxd` 前 4 行、`file` 的输出、`strings` 的 18 行、DVWA `login.php` 的响应头、Pikachu `install.php` 和 `Dockerfile` 的响应。都在 `scan/误报分析.md` §5 里抄录了关键字段。**12-16 已补进 `scan/D10/raw/`**（索引见 `scan/D10/README.md`）；其中 `.DS_Store` 的 `Content-Type` 那一行抄错了，更正见 `scan/误报分析.md` §9.1。

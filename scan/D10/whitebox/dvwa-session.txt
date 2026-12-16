@@ -1,0 +1,26 @@
+# 来源：VBoxManage guestcontrol run，dvwa 虚拟机，只读命令（账号密码见 env/README.md）。时间 2026-12-16T15:40:30Z（UTC）
+# 目的：① login.php 为什么一次响应发两个 PHPSESSID；② SameSite 是在哪设的；③ Apache 有没有配 X-Frame-Options
+--- ls /var/www/html
+dvwa
+index.html
+--- grep -rn -i session_ login.php includes/dvwaPage.inc.php includes/dvwaPHP.inc.php
+login.php:12:	if (array_key_exists ("session_token", $_SESSION)) {
+login.php:13:		$session_token = $_SESSION[ 'session_token' ];
+login.php:15:		$session_token = "";
+login.php:18:	checkToken( $_REQUEST[ 'user_token' ], $session_token, 'login.php' );
+grep: includes/dvwaPage.inc.php: No such file or directory
+grep: includes/dvwaPHP.inc.php: No such file or directory
+--- grep -rn -i samesite / cookie_ (php 文件)
+/var/www/html/dvwa/vulnerabilities/csrf/index.php:77:		<p>Note: Browsers are starting to default to setting the <a href='https://web.dev/samesite-cookies-explained/'>SameSite cookie</a> flag to Lax, and in doing so are k
+/var/www/html/dvwa/vulnerabilities/csrf/index.php:82:			<li><a href='https://hacks.mozilla.org/2020/08/changes-to-samesite-cookie-behavior/'>Firefox</a></li>
+/var/www/html/dvwa/dvwa/includes/dvwaPage.inc.php:35: * It gets the security level and sets the httponly and samesite cookie flags
+/var/www/html/dvwa/dvwa/includes/dvwaPage.inc.php:52:		$samesite = "Strict";
+/var/www/html/dvwa/dvwa/includes/dvwaPage.inc.php:56:		$samesite = "";
+/var/www/html/dvwa/dvwa/includes/dvwaPage.inc.php:78:		'samesite' => $samesite
+--- php.ini 里的 session.cookie
+1329:session.cookie_lifetime = 0
+1342:session.cookie_httponly =
+1348:session.cookie_samesite =
+--- apache: frame 相关配置
+/etc/apache2/conf-available/security.conf:58:#Header set Content-Security-Policy "frame-ancestors 'self';"
+(end)

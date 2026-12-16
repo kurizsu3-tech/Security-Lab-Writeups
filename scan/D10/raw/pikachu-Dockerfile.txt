@@ -1,0 +1,46 @@
+# 时间：2026-12-16T15:35:49Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v 'http://192.168.56.1:8082/Dockerfile'
+*   Trying 192.168.56.1:8082...
+* Established connection to 192.168.56.1 (192.168.56.1 port 8082) from 192.168.56.103 port 58936 
+* using HTTP/1.x
+> GET /Dockerfile HTTP/1.1
+> Host: 192.168.56.1:8082
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Wed, 16 Dec 2026 15:35:51 GMT
+< Server: Apache/2.4.54 (Debian)
+< Last-Modified: Fri, 05 Jun 2026 16:41:02 GMT
+< ETag: "555-653845380c380"
+< Accept-Ranges: bytes
+< Content-Length: 1365
+< 
+{ [1365 bytes data]
+FROM mattrayner/lamp:latest-2004-php7
+LABEL maintainer="8023 - i@8023.moe"
+LABEL description="pikachu on php7 with expect @230613"
+COPY . /app/
+RUN apt-get update -y &&\
+    apt-get install -y php7.4-dev php-pear expect tcl-dev tcl-expect-dev &&\
+    ln -s /usr/include/tcl8.6/tcl.h /usr/include/tcl.h &&\
+    ln -s /usr/include/tcl8.6/tclDecls.h /usr/include/tclDecls.h &&\
+    ln -s /usr/include/tcl8.6/expect_tcl.h /usr/include/expect_tcl.h &&\
+    ln -s /usr/include/tcl8.6/tclPlatDecls.h /usr/include/tclPlatDecls.h &&\
+    pecl channel-update pecl.php.net && pecl install expect &&\
+    sed -i '/AllowNoPassword/s/false/true/g' /var/www/phpMyAdmin-5.1.1-all-languages/config.inc.php ;\
+    sed -i '/display_startup_errors/s/Off/On/g' /etc/php/7.4/apache2/php.ini ;\
+    sed -i '/allow_url_include/s/Off/On/g' /etc/php/7.4/apache2/php.ini ;\
+    sed -i '/allow_url_fopen/s/Off/On/g' /etc/php/7.4/apache2/php.ini ;\
+    sed -i '/display_errors/s/Off/On/g' /etc/php/7.4/apache2/php.ini ;\
+    sed -i '$a extension=expect.so' /etc/php/7.4/apache2/php.ini ;\
+    sed -i '/DBPW/s/root//g' /app/pkxss/inc/config.inc.php ;\
+    sed -i '/DBPW/s/root//g' /app/inc/config.inc.php ;\
+    phpenmod expect && \
+    apt-get remove -y php7.4-dev tcl-dev tcl-expect-dev &&\
+    apt-get autoremove -y && apt-get clean -y && rm -rf /var/lib/apt/lists/*
+EXPOSE 80
+CMD ["/run.sh"]* Connection #0 to host 192.168.56.1:8082 left intact
+
+# curl 退出码：0

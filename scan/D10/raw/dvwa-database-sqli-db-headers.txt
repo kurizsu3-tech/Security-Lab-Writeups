@@ -1,0 +1,23 @@
+# 时间：2026-12-16T15:40:26Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v -o /dev/null 'http://192.168.56.101/dvwa/database/sqli.db'
+*   Trying 192.168.56.101:80...
+* Established connection to 192.168.56.101 (192.168.56.101 port 80) from 192.168.56.103 port 47882 
+* using HTTP/1.x
+> GET /dvwa/database/sqli.db HTTP/1.1
+> Host: 192.168.56.101
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Wed, 16 Dec 2026 15:40:28 GMT
+< Server: Apache/2.4.71 (Debian)
+< Last-Modified: Tue, 17 Nov 2026 09:29:18 GMT
+< ETag: "5000-660758751f780"
+< Accept-Ranges: bytes
+< Content-Length: 20480
+< 
+{ [20480 bytes data]
+* Connection #0 to host 192.168.56.101:80 left intact
+
+# curl 退出码：0

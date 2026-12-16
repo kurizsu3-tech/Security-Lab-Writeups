@@ -1,0 +1,45 @@
+# 时间：2026-12-16T15:43:14Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v 'http://192.168.56.1:8082/pkxss/'
+*   Trying 192.168.56.1:8082...
+* Established connection to 192.168.56.1 (192.168.56.1 port 8082) from 192.168.56.103 port 59732 
+* using HTTP/1.x
+> GET /pkxss/ HTTP/1.1
+> Host: 192.168.56.1:8082
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Wed, 16 Dec 2026 15:43:17 GMT
+< Server: Apache/2.4.54 (Debian)
+< X-Powered-By: PHP/7.4.33
+< Set-Cookie: PHPSESSID=3914607b4798225a299bfabb9dda88ba; path=/
+< Expires: Thu, 19 Nov 1981 08:52:00 GMT
+< Cache-Control: no-store, no-cache, must-revalidate
+< Pragma: no-cache
+< Vary: Accept-Encoding
+< Content-Length: 562
+< Content-Type: text/html;charset=utf-8
+< 
+{ [562 bytes data]
+<br />
+<b>Warning</b>:  mysqli_connect(): (HY000/1049): Unknown database 'pkxss' in <b>/var/www/html/pkxss/index.php</b> on line <b>10</b><br />
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>pikachu Xss 后台</title>
+    <link rel="stylesheet" type="text/css" href="pkxss.css"/>
+</head>
+<body>
+<div id="title">
+    <h1>欢迎使用 pikachu Xss 后台</h1>
+    </div>
+</body>
+</html>* Connection #0 to host 192.168.56.1:8082 left intact
+
+# curl 退出码：0

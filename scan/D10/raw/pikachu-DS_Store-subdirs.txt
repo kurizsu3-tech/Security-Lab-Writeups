@@ -1,0 +1,35 @@
+# 时间：2026-12-16T15:43:14Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+--- GET /assets/.DS_Store -> HTTP 404
+--- GET /inc/.DS_Store -> HTTP 404
+--- GET /pkxss/.DS_Store -> HTTP 404
+--- GET /test/.DS_Store -> HTTP 200
+-rw-rw---- 1 kali kali 6148 Dec 16  2026 /home/kali/pt/D10/raw/pikachu-DS_Store-test.bin
+strings -e b -n 3 | sort -u
+nfo.tx
+phpinfo.txt
+ser.php
+test.php
+yijuhua.txt
+--- GET /vul/.DS_Store -> HTTP 200
+-rw-rw---- 1 kali kali 6148 Dec 16  2026 /home/kali/pt/D10/raw/pikachu-DS_Store-vul.bin
+strings -e b -n 3 | sort -u
+burteforce
+csrf
+dir
+eforce
+fileinclude
+infoleak
+overpermission
+rce
+sqli
+ssrf
+unsafedownload
+unsafeupload
+unserilization
+urlredirect
+xss
+xxe
+--- GET /wiki/.DS_Store -> HTTP 200
+-rw-rw---- 1 kali kali 6148 Dec 16  2026 /home/kali/pt/D10/raw/pikachu-DS_Store-wiki.bin
+strings -e b -n 3 | sort -u
+image

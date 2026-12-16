@@ -1,0 +1,108 @@
+# 来源：宿主机 docker exec，只读命令。Pikachu 容器 pikachu-web。时间 2026-12-16T15:41:47Z（UTC）
+# 命令：docker exec pikachu-web sh -c '<下面每条 --- 之后的那一串>'
+--- head -n 4 /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 11 (bullseye)"
+NAME="Debian GNU/Linux"
+VERSION_ID="11"
+VERSION="11 (bullseye)"
+--- dpkg -l apache2 | tail -n 1
+ii  apache2        2.4.54-1~deb11u1 amd64        Apache HTTP Server
+--- apache2 -v
+Server version: Apache/2.4.54 (Debian)
+Server built:   2022-06-09T04:26:43
+--- php -r "echo PHP_VERSION, PHP_EOL;"
+7.4.33
+--- php -i | grep -i -E "^expose_php"
+expose_php => On => On
+--- ls /etc/apache2/mods-enabled/ | grep -v "\.conf" | tr "\n" " "; echo
+access_compat.load alias.load auth_basic.load authn_core.load authn_file.load authz_core.load authz_host.load authz_user.load autoindex.load deflate.load dir.load env.load filter.load mime.load mpm_prefork.load negotiation.load php7.load reqtimeout.load setenvif.load status.load 
+--- ls /etc/apache2/mods-enabled/ | grep -i -E "proxy|headers"; echo "(上面为空 = proxy、headers 两个模块都没启用)"
+(上面为空 = proxy、headers 两个模块都没启用)
+--- grep -n -i -E "^(DefaultType|TypesConfig)|MIMEMappingFile" /etc/apache2/apache2.conf /etc/apache2/mods-enabled/mime.conf /etc/apache2/conf-enabled/* 2>/dev/null; echo "(以上为空 = 两项都是默认值：DefaultType None，TypesConfig /etc/mime.types)"
+(以上为空 = 两项都是默认值：DefaultType None，TypesConfig /etc/mime.types)
+--- wc -l /etc/mime.types
+2187 /etc/mime.types
+--- grep -n -i -E "^(IndexOptions|ServerTokens|ServerSignature)|Options .*Indexes" /etc/apache2/apache2.conf /etc/apache2/conf-enabled/* /etc/apache2/mods-enabled/autoindex.conf 2>/dev/null | head -n 10
+/etc/apache2/apache2.conf:171:	Options Indexes FollowSymLinks
+/etc/apache2/apache2.conf:177:#	Options Indexes FollowSymLinks
+/etc/apache2/conf-enabled/docker-php.conf:9:	Options -Indexes
+/etc/apache2/conf-enabled/security.conf:25:ServerTokens OS
+/etc/apache2/conf-enabled/security.conf:36:ServerSignature On
+--- grep -n -i -E "Require|Location" /etc/apache2/mods-enabled/status.conf
+6:	<Location /server-status>
+8:		Require local
+9:		#Require ip 192.0.2.0/24
+10:	</Location>
+--- md5sum /var/www/html/Dockerfile /var/www/html/.DS_Store /var/www/html/install.php
+a0f390733524881a0f711d0de4b68434  /var/www/html/Dockerfile
+24c8f93f6eac671145d48c7056da5bda  /var/www/html/.DS_Store
+e003a2ae439e110ec2c425346be9b431  /var/www/html/install.php
+--- ls -la /var/www/html
+total 120
+drwxrwxrwx  1 www-data www-data  4096 Dec  3 09:26 .
+drwxr-xr-x  1 root     root      4096 Nov 15  2022 ..
+-rwxr-xr-x  1 root     root      8196 Jun  5  2026 .DS_Store
+-rwxr-xr-x  1 root     root        66 Jun  5  2026 .gitattributes
+-rwxr-xr-x  1 root     root      1365 Jun  5  2026 Dockerfile
+-rwxr-xr-x  1 root     root     11357 Jun  5  2026 LICENSE
+-rwxr-xr-x  1 root     root      3723 Jun  5  2026 README.md
+drwxr-xr-x  8 root     root      4096 Dec  3 09:26 assets
+-rwxr-xr-x  1 root     root      2050 Jun  5  2026 footer.php
+-rwxr-xr-x  1 root     root     35471 Jun  5  2026 header.php
+drwxr-xr-x  1 root     root      4096 Dec  3 09:28 inc
+-rwxr-xr-x  1 root     root      3955 Jun  5  2026 index.php
+-rwxr-xr-x  1 root     root      6608 Jun  5  2026 install.php
+drwxr-xr-x  1 root     root      4096 Dec  3 09:26 pkxss
+drwxr-xr-x  2 root     root      4096 Dec  3 09:26 test
+drwxr-xr-x 17 root     root      4096 Dec  3 09:26 vul
+drwxr-xr-x  3 root     root      4096 Dec  3 09:26 wiki
+--- ls /var/www/html/assets /var/www/html/inc /var/www/html/pkxss /var/www/html/test /var/www/html/vul /var/www/html/wiki | head -n 80
+/var/www/html/assets:
+css
+font-awesome
+fonts
+images
+js
+swf
+
+/var/www/html/inc:
+config.inc.php
+function.php
+mysql.inc.php
+showvcode.php
+uploadfunction.php
+
+/var/www/html/pkxss:
+inc
+index.php
+pkxss.css
+pkxss_install.php
+pkxss_login.php
+rkeypress
+xcookie
+xfish
+xssmanager.php
+
+/var/www/html/test:
+phpinfo.txt
+yijuhua.txt
+
+/var/www/html/vul:
+burteforce
+csrf
+dir
+fileinclude
+infoleak
+overpermission
+rce
+sqli
+ssrf
+unsafedownload
+unsafeupload
+unserilization
+urlredirect
+xss
+xxe
+
+/var/www/html/wiki:
+image

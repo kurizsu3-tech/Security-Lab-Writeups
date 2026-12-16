@@ -1,0 +1,42 @@
+# 输入：~/pt/D9/raw/pikachu-DS_Store.bin
+# md5sum
+24c8f93f6eac671145d48c7056da5bda  /home/kali/pt/D9/raw/pikachu-DS_Store.bin
+# file
+/home/kali/pt/D9/raw/pikachu-DS_Store.bin: Apple Desktop Services Store
+# wc -c
+8196
+# xxd | head -n 4
+00000000: 0000 0001 4275 6431 0000 1800 0000 0800  ....Bud1........
+00000010: 0000 1800 0000 100b 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0800  ................
+00000030: 0000 0800 0000 0000 0000 0000 0000 0000  ................
+xxd: Broken pipe
+# strings -e b -n 3
+assets
+Dockerfile
+footer.php
+header.php
+inc
+	index.php
+install.php
+LICENSE
+pkxss
+	README.md
+test
+test
+test
+vul
+vul
+vul
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki
+wiki

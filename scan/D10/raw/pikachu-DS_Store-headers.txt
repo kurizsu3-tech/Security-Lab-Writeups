@@ -1,0 +1,23 @@
+# 时间：2026-12-16T15:35:49Z（UTC。本机时钟是美东时间，别拿它对目标日志）
+# 命令：curl -sS -N -v -o /dev/null 'http://192.168.56.1:8082/.DS_Store'
+*   Trying 192.168.56.1:8082...
+* Established connection to 192.168.56.1 (192.168.56.1 port 8082) from 192.168.56.103 port 58976 
+* using HTTP/1.x
+> GET /.DS_Store HTTP/1.1
+> Host: 192.168.56.1:8082
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Wed, 16 Dec 2026 15:35:51 GMT
+< Server: Apache/2.4.54 (Debian)
+< Last-Modified: Fri, 05 Jun 2026 16:41:02 GMT
+< ETag: "2004-653845380c380"
+< Accept-Ranges: bytes
+< Content-Length: 8196
+< 
+{ [8196 bytes data]
+* Connection #0 to host 192.168.56.1:8082 left intact
+
+# curl 退出码：0
