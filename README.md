@@ -10,7 +10,7 @@
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
 - **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
 
-> 最近更新：2026-12-14 · 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
+> 最近更新：2026-12-16 · 新增 `reports/扫描报告-v1.md`（靶场扫描报告 v1，10 条详情 + 误报剔除；陪练起草，未审）和 `scan/D10/`（报告引用的原始证据）；12-14 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
 
 ## 能力快照
 
@@ -27,6 +27,7 @@
 | [PortSwigger](portswigger/) | CSRF 8 个 + SQL 注入 17 个 Lab 的通关复盘 | 9 | 25 |
 | [ops](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 | 命令清单可直接照做 |
 | [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复代码对比 | 2 | 11 类漏洞 before/after |
+| [reports](reports/) | 靶场扫描报告：范围 / 方法 / 统计 / 详情 / 修复 | 1 | 10 条详情 + 误报剔除表 |
 
 ## 目录结构
 
