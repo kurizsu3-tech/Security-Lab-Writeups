@@ -1,0 +1,48 @@
+# dvwa · 启动后拿不到 IPv4 地址的诊断
+# 取证时间：2026-12-19 22:08:24；方式：陪练经 VBoxManage guestcontrol 以 root 在 dvwa 虚拟机内执行，全部是只读命令
+
+---uptime-s
+2026-12-19 20:01:51
+---boots
+ -2 60dae27f78bf429595ab13a2fab2e4d7 Sat 2026-12-12 18:55:43 CST Sat 2026-12-12 19:18:34 CST
+ -1 345fb44cbb5848c29557a8ace7d34f58 Tue 2026-12-15 14:56:09 CST Tue 2026-12-15 22:15:00 CST
+  0 95d2eee8a3514cb89ad97e8ca1baf650 Wed 2026-12-16 22:52:19 CST Sat 2026-12-19 22:08:01 CST
+---lab-nics
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-16 22:52:23 CST
+ActiveState=active
+SubState=exited
+-- Boot 345fb44cbb5848c29557a8ace7d34f58 --
+Dec 15 14:56:12 dvwa systemd[1]: Starting lab-nics.service - Lab: ensure lab NICs have IPv4 after boot...
+Dec 15 14:57:30 dvwa systemd[1]: Finished lab-nics.service - Lab: ensure lab NICs have IPv4 after boot.
+-- Boot 95d2eee8a3514cb89ad97e8ca1baf650 --
+Dec 16 22:52:23 dvwa systemd[1]: Starting lab-nics.service - Lab: ensure lab NICs have IPv4 after boot...
+Dec 16 22:52:58 dvwa systemd[1]: Finished lab-nics.service - Lab: ensure lab NICs have IPv4 after boot.
+---profiles
+Error: invalid field 'ipv4.method'; allowed fields: NAME,UUID,TYPE,TIMESTAMP,TIMESTAMP-REAL,AUTOCONNECT,AUTOCONNECT-PRIORITY,READONLY,DBUS-PATH,ACTIVE,DEVICE,STATE,ACTIVE-PATH,SLAVE,FILENAME.
+---nm-today
+Dec 19 21:53:16 dvwa NetworkManager[775]: <info>  [1797688396.4489] dhcp4 (enp0s3): activation: beginning transaction (timeout in 45 seconds)
+Dec 19 21:53:16 dvwa NetworkManager[775]: <info>  [1797688396.4489] device (enp0s8): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 19 21:53:16 dvwa NetworkManager[775]: <info>  [1797688396.5049] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+Dec 19 21:53:17 dvwa NetworkManager[775]: <info>  [1797688397.7049] device (enp0s8): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 19 21:53:17 dvwa NetworkManager[775]: <info>  [1797688397.7049] device (enp0s8): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 19 21:53:17 dvwa NetworkManager[775]: <info>  [1797688397.7049] device (enp0s8): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 19 21:53:17 dvwa NetworkManager[775]: <info>  [1797688397.7049] device (enp0s8): Activation: successful, device activated.
+Dec 19 21:53:18 dvwa NetworkManager[775]: <info>  [1797688398.3969] policy: set 'lab-nat' (enp0s3) as default for IPv6 routing and DNS
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] device (enp0s3): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] device (enp0s3): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] device (enp0s3): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] manager: NetworkManager state is now CONNECTED_SITE
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] device (enp0s3): Activation: successful, device activated.
+Dec 19 21:53:20 dvwa NetworkManager[775]: <info>  [1797688400.0809] manager: NetworkManager state is now CONNECTED_GLOBAL
+
+---profiles 补跑 · 2026-12-19 22:09:40
+---profiles（上一条命令字段名写错了，重跑）
+connection.id:                          lab-hostonly
+ipv4.method:                            manual
+ipv4.addresses:                         192.168.56.101/24
+ipv4.dad-timeout:                       -1 (default)
+connection.id:                          lab-nat
+ipv4.method:                            auto
+ipv4.addresses:                         --
+ipv4.dad-timeout:                       -1 (default)

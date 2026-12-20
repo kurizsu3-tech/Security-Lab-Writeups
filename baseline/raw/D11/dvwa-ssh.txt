@@ -1,0 +1,44 @@
+# dvwa · SSH 项（L11–L15）原始输出
+# 取证时间：2026-12-19 22:07:16；方式：陪练经 VBoxManage guestcontrol 以 root 在 dvwa 虚拟机内执行，全部是只读命令
+# 每段开头的 ---XX 是 os.md 的编号，段名后面跟的就是跑的命令的结果
+
+---os
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+6.12.117+deb13-amd64
+---net
+enp0s3:ethernet:connected:lab-nat
+enp0s8:ethernet:connected:lab-hostonly
+lo:loopback:connected (externally):lo
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:7f:c9:53 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s8           UP             08:00:27:73:70:09 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Dec 15 14:56:59 dvwa NetworkManager[2225]: <info>  [1797317819.7681] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+Dec 15 14:57:20 dvwa NetworkManager[2225]: <info>  [1797317840.9815] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+Dec 15 14:57:21 dvwa NetworkManager[2225]: <info>  [1797317841.4693] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+Dec 15 14:57:23 dvwa NetworkManager[2225]: <info>  [1797317842.9845] dhcp4 (enp0s8): state changed new lease, address=192.168.56.101, acd pending
+Dec 16 22:52:22 dvwa NetworkManager[775]: <info>  [1797432742.8074] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+Dec 19 21:53:16 dvwa NetworkManager[775]: <info>  [1797688396.5049] dhcp4 (enp0s3): state changed new lease, address=10.0.2.15, acd pending
+---sshver
+openssh-server	1:10.0p1-7+deb13u4
+---sshsvc
+active
+enabled
+---L11
+permitrootlogin without-password
+---L12
+passwordauthentication yes
+kbdinteractiveauthentication no
+permitemptypasswords no
+---L13
+maxauthtries 6
+---L14
+x11forwarding yes
+allowtcpforwarding yes
+allowagentforwarding yes
+permittunnel no
+---L15
+clientaliveinterval 0
+clientalivecountmax 3
+loglevel INFO

@@ -1,0 +1,68 @@
+# dvwa · MariaDB 项（M01–M05）原始输出
+# 取证时间：2026-12-19 22:08:24；方式：陪练经 VBoxManage guestcontrol 以 root 在 dvwa 虚拟机内执行，全部是只读查询（SELECT / SHOW）
+# M01 只取「口令是否为空」这一列，没有导出任何口令哈希
+
+---maria-ver
+mariadb from 11.8.9-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+---M01
+User	Host	plugin	empty_pwd
+mariadb.sys	localhost	mysql_native_password	1
+root	localhost	mysql_native_password	0
+mysql	localhost	mysql_native_password	0
+dvwa	localhost	mysql_native_password	0
+---M02
+User	Host
+root	localhost
+---M03
+Database
+dvwa
+information_schema
+mysql
+performance_schema
+sys
+User	Host
+dvwa	localhost
+mariadb.sys	localhost
+mysql	localhost
+root	localhost
+---M04
+plugin_name	plugin_status
+mysql_native_password	ACTIVE
+mysql_old_password	ACTIVE
+---M05
+Variable_name	Value
+local_infile	ON
+secure_file_priv	
+---bind
+/etc/mysql/mariadb.conf.d/50-server.cnf:27:bind-address            = 127.0.0.1
+LISTEN 0      80         127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=961,fd=32))                                                                                                                                 
+
+---补跑 · 2026-12-19 22:09:40
+---M01b（加上锁定状态，确认 mariadb.sys 是不是锁定的系统账号）
+--------------
+SELECT user,host,plugin,account_locked,password_expired FROM mysql.user
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'account_locked' in 'SELECT'
+---M05b（只读验证 secure_file_priv 为空时 LOAD_FILE 读不读得到；读的是谁都能读的 /etc/hostname）
+secure_file_priv	local_infile	load_file_result
+NULL	1	dvwa\n
+
+---补跑2 · 2026-12-19 22:10:45
+---M01c（MariaDB 的锁定状态不在 mysql.user 里，在 mysql.global_priv 的 JSON 里）
+*************************** 1. row ***************************
+user: mariadb.sys
+host: localhost
+priv: {"access":0,"plugin":"mysql_native_password","authentication_string":"","account_locked":true,"password_last_changed":0}
+---M01d
+Grants for mariadb.sys@localhost
+GRANT USAGE ON *.* TO `mariadb.sys`@`localhost`
+GRANT SELECT, DELETE ON `mysql`.`global_priv` TO `mariadb.sys`@`localhost`
+
+---补跑3 · 2026-12-19 22:12:51
+---M01e（最终命令：连锁定状态一起看）
+User	Host	plugin	locked
+mariadb.sys	localhost	mysql_native_password	1
+---M05c（最终命令）
+@@local_infile	@@secure_file_priv
+1	NULL

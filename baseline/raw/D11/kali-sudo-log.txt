@@ -1,0 +1,20 @@
+# Kali 的 sudo 日志（用户亲手跑的 sudo 命令，带时间戳）
+# 取证时间：2026-12-20 23:10:30；方式：陪练经 VBoxManage guestcontrol 以 kali 账号执行 journalctl，只读
+# Kali 的时钟比宿主机慢 13 小时，日志里的时间要加 13 小时才是北京时间
+
+Dec 19 09:06:08 kali sudo[2817]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/awk -F: '($2==""){print $1}' /etc/shadow
+Dec 19 09:06:08 kali sudo[2817]: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+Dec 19 09:06:08 kali sudo[2817]: pam_unix(sudo:session): session closed for user root
+Dec 19 09:46:36 kali sudo[22138]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/id
+Dec 19 09:46:36 kali sudo[22138]: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+Dec 19 09:46:36 kali sudo[22138]: pam_unix(sudo:session): session closed for user root
+-- Boot f291f9ce0a33451d9f927277dca1b80b --
+Dec 20 09:34:02 kali sudo[109440]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/find / -xdev -type f ( -perm -4000 -o -perm -2000 ) -ls
+Dec 20 09:34:02 kali sudo[109440]: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+Dec 20 09:34:13 kali sudo[109440]: pam_unix(sudo:session): session closed for user root
+Dec 20 09:34:18 kali sudo[109690]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/find / -xdev -type f ( -perm -4000 -o -perm -2000 ) -ls
+Dec 20 09:34:18 kali sudo[109690]: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+Dec 20 09:34:22 kali sudo[109690]: pam_unix(sudo:session): session closed for user root
+Dec 20 09:34:34 kali sudo[109888]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/find / -xdev -type f ( -perm -4000 -o -perm -2000 ) -ls
+Dec 20 09:34:34 kali sudo[109888]: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+Dec 20 09:34:59 kali sudo[109888]: pam_unix(sudo:session): session closed for user root

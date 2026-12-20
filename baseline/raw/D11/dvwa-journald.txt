@@ -1,0 +1,41 @@
+# dvwa · 日志项（L16–L19）和时间同步（L22）原始输出
+# 取证时间：2026-12-19 22:07:16；方式：陪练经 VBoxManage guestcontrol 以 root 在 dvwa 虚拟机内执行，全部是只读命令
+
+---L16
+drwxr-sr-x+ 2 root systemd-journal   40 Dec 16 22:52 /run/log/journal
+drwxr-sr-x+ 3 root systemd-journal 4096 Nov 22 19:59 /var/log/journal
+---L17
+/bin/sh: 2: auditctl: not found
+---L18
+/etc/systemd/journald.conf:[Journal]
+[grep exit=2]
+---L19
+2755 root:systemd-journal /var/log/journal
+2755 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396
+---L22
+               Local time: Sat 2026-12-19 22:06:54 CST
+           Universal time: Sat 2026-12-19 14:06:54 UTC
+                 RTC time: Wed 2026-12-16 15:50:54
+                Time zone: Asia/Shanghai (CST, +0800)
+System clock synchronized: no
+              NTP service: inactive
+          RTC in local TZ: no
+
+---L19 补跑 · 2026-12-19 22:08:24
+---L19（命令改成 /var/log/journal/*/* 之后重跑）
+2755 root:systemd-journal /var/log/journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system.journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000661b7e742acf8-ea10f22b998d371c.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000661b7efca5957-53f22602a46981ea.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000662442f8de39e-848af518e978d0ec.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000662a8c51383e1-81b1ff4d06f1966f.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000662aa6eca08ff-8d80a6bb430bf0b9.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000662acbe19d5c5-4fedbd3377f2f202.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@000662c16bf5c6ad-0b1544a59add5d94.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@4772e8363f384359a425cadf7dba34d7-0000000000000001-000660dc36b5386d.journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@4772e8363f384359a425cadf7dba34d7-0000000000001132-000660dc66c0bf99.journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/system@4772e8363f384359a425cadf7dba34d7-0000000000001790-000660dc69f14e5a.journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/user-1000.journal
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/user-1000@000661b7e770d1a7-42438107a1fbb1a1.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/user-1000@000661b7f02c50ec-002337beec7d8f59.journal~
+640 root:systemd-journal /var/log/journal/d70f9f32964a4434802a9a6387daf396/user-1000@4772e8363f384359a425cadf7dba34d7-00000000000006a5-000660dc3cdb7b6f.journal
