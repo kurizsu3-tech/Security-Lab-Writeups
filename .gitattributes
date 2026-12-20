@@ -1,6 +1,7 @@
-# 扫描原始结果按字节原样保存：不做换行符转换，归档索引里的 MD5 才对得上
+# 扫描和基线核查的原始结果按字节原样保存：不做换行符转换，归档索引里的 MD5 才对得上
 scan/**/raw/** -text
 scan/**/whitebox/** -text
+baseline/raw/** -text
 
 # 抓取脚本要拷进 Kali 里跑，换行符必须是 LF
 *.sh text eol=lf
