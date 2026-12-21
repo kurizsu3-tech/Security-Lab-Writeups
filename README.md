@@ -10,7 +10,7 @@
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
 - **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
 
-> 最近更新：2026-12-16 · 新增 `reports/扫描报告-v1.md`（靶场扫描报告 v1，10 条详情 + 误报剔除；陪练起草，未审）和 `scan/D10/`（报告引用的原始证据）；12-14 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
+> 最近更新：2026-12-21 · 新增 `baseline/check.sh`（Linux 基线核查脚本 v1，15 项，彩色表 + JSON 导出；在 Kali、dvwa 两台机器上跑通）和 `baseline/raw/D13/`（两台机器的原始输出）；12-19 新增 `baseline/` 三份基线核查表（Linux 25 + Windows 10 + 中间件 15，共 50 项；陪练起草，未审）；12-16 新增 `reports/扫描报告-v1.md`（靶场扫描报告 v1，10 条详情 + 误报剔除；陪练起草，未审）和 `scan/D10/`（报告引用的原始证据）；12-14 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
 
 ## 能力快照
 
@@ -28,6 +28,7 @@
 | [ops](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 | 命令清单可直接照做 |
 | [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复代码对比 | 2 | 11 类漏洞 before/after |
 | [reports](reports/) | 靶场扫描报告：范围 / 方法 / 统计 / 详情 / 修复 | 1 | 10 条详情 + 误报剔除表 |
+| [baseline](baseline/) | 基线核查：Linux / Windows / 中间件 50 项核查表 + `check.sh` v1 | 3 份表 + 1 个脚本 | 15 项 Linux 检查在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10 |
 
 ## 目录结构
 
@@ -43,7 +44,8 @@
 ├── env/                     # 靶场环境清单与踩坑
 ├── plan/                    # 8 周执行表、每日开工提示词、AI 教练规则、skill 原文
 ├── scan/                    # 扫描原始结果归档（D08 起：DVWA / DC-1 / Pikachu）
-├── baseline/ reports/ log/  # 基线核查、报告、每日记录
+├── baseline/                # 基线核查：50 项核查表、check.sh v1、原始证据（D11 起）
+├── reports/ log/            # 扫描报告、每日记录
 └── README.md
 ```
 

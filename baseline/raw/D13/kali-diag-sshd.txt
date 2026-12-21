@@ -1,0 +1,33 @@
+== 身份和路径
+uid=0(root) gid=0(root) groups=0(root)
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+sshd is /usr/sbin/sshd
+sshd is /sbin/sshd
+-rwxr-xr-x 1 root root 633696 Aug 23 12:39 /usr/sbin/sshd
+== 版本
+OpenSSH_10.4p1 Debian-5, OpenSSL 3.6.3 9 Jun 2026
+== 这里的 stdin / stdout 是不是终端
+stdin: 终端   stdout: 不是终端
+== A. check.sh 里的写法：先整个存进变量
+rc=0
+行数=94
+port 22
+AddressFamily any
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+== B. 直接跑，只看前 3 行
+port 22
+AddressFamily any
+listenaddress [::]:22
+rc=141
+== C. 同 B，但 stdin 换成 /dev/null
+port 22
+AddressFamily any
+listenaddress [::]:22
+rc=141
+== D. 只取三个关键字
+PermitRootLogin prohibit-password
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+== 完成

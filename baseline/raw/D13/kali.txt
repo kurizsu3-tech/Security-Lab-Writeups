@@ -1,0 +1,19 @@
+编号 结果 说明
+L01   PASS  没有空口令账号
+L02   PASS  UID 0 的账号只有 root
+L04   FAIL  PASS_MAX_DAYS=99999，超过 90 天
+L05   FAIL  pam.d 里没有一行生效的 pam_faillock，同一个账号可以无限次试口令
+L06   FAIL  没有一行生效的 TMOUT=，终端不会自动退出
+L07   FAIL  su 里的 pam_wheel 共 3 行，全是注释，没生效
+L09   PASS  /etc/shadow 是 640
+L11   FAIL  permitrootlogin prohibit-password，root 还能直接 SSH 登录（要的是 no）
+L12   FAIL  passwordauthentication=yes kbdinteractiveauthentication=no permitemptypasswords=no
+L16   PASS  日志落在 /var/log/journal，重启不丢
+L17   FAIL  没装 auditd，找不到 auditctl
+L18   FAIL  没设 MaxRetentionSec，日志按容量淘汰，不按时间留
+L20   PASS  没有监听端口
+L24   FAIL  没开的：rp_filter=0
+L25   FAIL  没开的：kptr_restrict=0 dmesg_restrict=0
+----
+PASS 5 项，FAIL 10 项
+JSON 写到了 /home/kali/pt/D13/kali.json

@@ -1,0 +1,24 @@
+{
+  "host": "kali",
+  "time": "2026-12-21T08:55:21Z",
+  "os": "Kali GNU/Linux Rolling",
+  "kernel": "7.1.5+kali-amd64",
+  "summary": {"pass": 5, "fail": 10},
+  "results": [
+    {"id": "L01", "status": "PASS", "note": "没有空口令账号"},
+    {"id": "L02", "status": "PASS", "note": "UID 0 的账号只有 root"},
+    {"id": "L04", "status": "FAIL", "note": "PASS_MAX_DAYS=99999，超过 90 天"},
+    {"id": "L05", "status": "FAIL", "note": "pam.d 里没有一行生效的 pam_faillock，同一个账号可以无限次试口令"},
+    {"id": "L06", "status": "FAIL", "note": "没有一行生效的 TMOUT=，终端不会自动退出"},
+    {"id": "L07", "status": "FAIL", "note": "su 里的 pam_wheel 共 3 行，全是注释，没生效"},
+    {"id": "L09", "status": "PASS", "note": "/etc/shadow 是 640"},
+    {"id": "L11", "status": "FAIL", "note": "permitrootlogin prohibit-password，root 还能直接 SSH 登录（要的是 no）"},
+    {"id": "L12", "status": "FAIL", "note": "passwordauthentication=yes kbdinteractiveauthentication=no permitemptypasswords=no"},
+    {"id": "L16", "status": "PASS", "note": "日志落在 /var/log/journal，重启不丢"},
+    {"id": "L17", "status": "FAIL", "note": "没装 auditd，找不到 auditctl"},
+    {"id": "L18", "status": "FAIL", "note": "没设 MaxRetentionSec，日志按容量淘汰，不按时间留"},
+    {"id": "L20", "status": "PASS", "note": "没有监听端口"},
+    {"id": "L24", "status": "FAIL", "note": "没开的：rp_filter=0"},
+    {"id": "L25", "status": "FAIL", "note": "没开的：kptr_restrict=0 dmesg_restrict=0"}
+  ]
+}

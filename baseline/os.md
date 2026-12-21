@@ -1,7 +1,7 @@
 # 操作系统基线核查表（35 项）
 
 > 建立：2026-12-19（周六，补做 D11 · 原定 12-17）· Linux 25 项 + Windows 10 项
-> 状态：**陪练起草，用户还没逐条读**。每项的「验证」一行写着有没有在机器上跑过，没写「已验」的都是只写没跑
+> 状态：**陪练起草，用户还没逐条读**。每项的「验证」一行写着有没有在机器上跑过，没写「已验」的都是只写没跑。2026-12-21 用户读的是总表 `CHECKLIST.md` 的 Linux 部分，本文件的正文还没读
 > 取值：通过标准里的数字取国内等保测评的常见口径（口令 90 天更换、闲置 10 分钟退出、日志留存 6 个月——最后这条是《网络安全法》第二十一条的要求），再参考 CIS Benchmark 的常见项。都是建议值，不是唯一正确答案
 
 ## 0. 怎么读这张表
@@ -28,7 +28,7 @@ hostnamectl
 
 **被测机**：Kali 2026.3（内核 `7.1.5+kali-amd64`）、dvwa 虚拟机（Debian 13，内核 `6.12.117+deb13-amd64`）
 
-**谁跑的**：dvwa 上的各项是陪练经 guestcontrol 通道以 root 取的证，**用户还没读这些结果**；Kali 上的各项由用户在桌面终端里亲手跑，证据从会话里原样抄录。两种在 §3 里分开列。
+**谁跑的**：dvwa 上的各项是陪练经 guestcontrol 通道以 root 取的证，**用户还没读这些结果**；Kali 上的各项由用户在桌面终端里亲手跑，证据从会话里原样抄录。两种在 §3 里分开列。2026-12-21 起，下面 15 项改由 `check.sh` 跑：Kali 上用户在本机跑，dvwa 上用户从 Kali 经 ssh 跑，结果在 §3 的第三张表
 
 ---
 
@@ -42,7 +42,7 @@ hostnamectl
 - 通过：没有任何输出。有输出，每个名字都是一个口令字段为空的账号
 - 风险：口令字段为空、shell 又能用的账号，谁都不用口令就能登进来
 - 说明：第 2 列是 `!` 或 `*` 的算「锁定」，不算空。空口令账号能不能登还要看 shell（`/usr/sbin/nologin` 就登不了），所以这一条不过，下一步是看 shell
-- 验证：已验 · Kali · **PASS**。没有输出，也就是没有口令字段为空的账号。证据 `baseline/raw/D11/kali-用户终端.md`，sudo 日志里有这条命令为证
+- 验证：已验 · Kali、dvwa · 都是 **PASS**。12-19 用户在 Kali 上手验，没有输出（证据 `baseline/raw/D11/kali-用户终端.md`）；12-21 `check.sh` 在两台机器上都 PASS（证据 `baseline/raw/D13/kali.txt`、`dvwa-check.txt`）
 
 #### L02 · UID 为 0 的账号只有 root　【高】
 
@@ -50,7 +50,7 @@ hostnamectl
 - 通过：只输出一行 `root`
 - 风险：Linux 认权限看的是 UID，不是名字。多一个 UID 0 的账号，名字再不起眼也是 root。入侵者留后门爱用这招，因为看 `/home` 发现不了它
 - 说明：这条不要 sudo，`/etc/passwd` 本来就人人可读
-- 验证：已验 · Kali · **PASS**。只输出一行 `root`。证据同 L01
+- 验证：已验 · Kali、dvwa · 都是 **PASS**。只输出一行 `root`。12-19 Kali 手验证据同 L01；12-21 `check.sh` 两台都 PASS，证据 `baseline/raw/D13/`
 
 #### L03 · 口令复杂度　【中】
 
@@ -66,7 +66,7 @@ hostnamectl
 - 通过：值 ≤ 90
 - 风险：口令不强制更换，泄露一次就一直有效——被钓鱼走的那一组，三年后还能用
 - 说明：这只管以后新建的账号。已有账号看 `/etc/shadow` 第 5 列：空的就跟这个默认值走，有数字就以数字为准
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台都是 `PASS_MAX_DAYS 99999`。2026-12-21 由 `check.sh` 跑出，证据 `baseline/raw/D13/`
 
 #### L05 · 登录失败锁定　【中】
 
@@ -74,7 +74,7 @@ hostnamectl
 - 通过：至少一行不以 `#` 开头
 - 风险：不锁定，攻击者可以对同一个账号无限次试口令。放慢一点试，还能躲开「短时间大量失败」那类告警
 - 说明：老系统用 `pam_tally2`，新系统是 `pam_faillock`，锁几次、锁多久在 `/etc/security/faillock.conf`。两个都没配就是没锁定
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台都装了 `pam_faillock.so`，但 `/etc/pam.d` 里没有一行引用它。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L06 · 闲置自动退出　【低】
 
@@ -82,7 +82,7 @@ hostnamectl
 - 通过：有一行不带 `#` 的 `TMOUT=`，值 ≤ 600（秒）
 - 风险：人走了终端没锁，路过的人可以用他的身份敲命令。用的是他的账号，日志里也记成他
 - 说明：`TMOUT` 只对登录 shell 生效，用户自己 `unset` 就能去掉。它防的是忘了锁，不是蓄意
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台都没有一行生效的 `TMOUT=`。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 ### 1.2 权限（4 项）
 
@@ -92,7 +92,7 @@ hostnamectl
 - 通过：至少一行不以 `#` 开头
 - 风险：不限制的话，任何能登上机器的普通用户，只要知道 root 口令就能切成 root。限制之后，不在那个组的账号口令对了也没用
 - 说明：Debian 的模板里这几行前面都带 `#`，有这行不等于开了，要看行首
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台的 `/etc/pam.d/su` 里 `pam_wheel` 各有 3 行，全是注释。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L08 · sudo 授权最小化　【中】
 
@@ -108,7 +108,7 @@ hostnamectl
 - 通过：`passwd`、`group` 是 `644 root:root`；`shadow`、`gshadow` 是 `640 root:shadow` 或 `600 root:root`
 - 风险：`shadow` 要是人人都可读，口令哈希就能被拷走离线爆破。离线爆破在被测机上不留任何失败记录
 - 说明：`%a` 是八进制权限（644 = 属主读写，组和其他人只读），`%U:%G` 是属主和属组，`%n` 是文件名。`shadow` 的最后一位 ≥ 4 就是其他人可读，不过
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **PASS**。两台的 `shadow` 都是 `640 root:shadow`。`check.sh` 只判了 `shadow` 这一个文件，`passwd`、`group`、`gshadow` 没进脚本。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L10 · SUID / SGID 文件清单　【中】
 
@@ -127,8 +127,8 @@ hostnamectl
 - 命令：`sudo sshd -T | grep -i permitrootlogin`
 - 通过：`permitrootlogin no`
 - 风险：root 这个用户名不用猜。再开着口令登录的话，爆破只需要试口令，成功就是最高权限
-- 说明：Debian 系默认是 `prohibit-password`，root 还能用密钥登；`sshd -T` 把它打印成 `without-password`，两个词是同一个值。基线要的是 `no`：先用普通账号登进来，要 root 再 `sudo`，日志里才分得清是谁
-- 验证：已验 · dvwa（OpenSSH 10.0）· **FAIL**。`permitrootlogin without-password`。证据 `baseline/raw/D11/dvwa-ssh.txt`
+- 说明：Debian 系默认是 `prohibit-password`，root 还能用密钥登。`sshd -T` 在 OpenSSH 10.0（dvwa）把它打印成 `without-password`，在 10.4（Kali）打印成 `prohibit-password`，两个词是同一个值。**两个版本连关键字的大小写都不一样**：10.0 全小写（`permitrootlogin`），10.4 首字母大写（`PermitRootLogin`）。手看没影响；写脚本要先把两边都转成小写再比，`check.sh` 第一版就是在这里错的。基线要的是 `no`：先用普通账号登进来，要 root 再 `sudo`，日志里才分得清是谁
+- 验证：已验 · dvwa、Kali · 都是 **FAIL**。同一个值，两台写法不同：dvwa（OpenSSH 10.0）是 `without-password`，Kali（10.4）是 `prohibit-password`。12-19 dvwa 手验证据 `baseline/raw/D11/dvwa-ssh.txt`；12-21 `check.sh` 证据 `baseline/raw/D13/`
 
 #### L12 · 禁用口令认证　【高】
 
@@ -136,7 +136,7 @@ hostnamectl
 - 通过：三行都是 `no`
 - 风险：口令认证开着，22 端口就是一个永远在线的猜口令入口，撞库、喷洒都从这里进。密钥认证把「猜一个字符串」换成「持有私钥」，爆破在计算上不可行
 - 说明：只关 `passwordauthentication` 不够。`kbdinteractiveauthentication` 开着的话，PAM 的挑战-应答照样能走口令。Debian 系默认就是 `yes`，dvwa 实测如此
-- 验证：已验 · dvwa、Kali · 都是 **FAIL**。两台都是 `passwordauthentication yes`，另外两个是 `no`。Kali 的 sshd 服务没开也没自启，22 端口没有监听，所以是「配置不过，现在打不进来」。Kali 的证据 `baseline/raw/D11/kali-ssh-passwordauth.png`
+- 验证：已验 · dvwa、Kali · 都是 **FAIL**。两台都是 `passwordauthentication yes`，另外两个是 `no`。Kali 的 sshd 服务没开也没自启，22 端口没有监听，所以是「配置不过，现在打不进来」。12-20 Kali 手验证据 `baseline/raw/D11/kali-ssh-passwordauth.png`；12-21 `check.sh` 两台结果相同，证据 `baseline/raw/D13/`
 
 #### L13 · 限制单次连接的认证次数　【低】
 
@@ -172,7 +172,7 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 - 通过：`/var/log/journal` 存在
 - 风险：只有 `/run/log/journal` 的话，日志只在内存里，机器一重启就没了。攻击者得手后重启一下，自己的登录和操作记录全清空
 - 说明：`/etc/systemd/journald.conf` 里 `Storage=persistent` 才是持久化。老系统看 `systemctl is-active rsyslog`
-- 验证：已验 · dvwa（Debian 13）· **PASS**。`/var/log/journal` 存在。证据 `baseline/raw/D11/dvwa-journald.txt`
+- 验证：已验 · dvwa、Kali · 都是 **PASS**。`/var/log/journal` 存在。12-19 dvwa 手验证据 `baseline/raw/D11/dvwa-journald.txt`；12-21 `check.sh` 两台都 PASS，证据 `baseline/raw/D13/`
 
 #### L17 · 内核审计有规则　【中】
 
@@ -180,15 +180,15 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 - 通过：列出规则，且有对 `/etc/passwd`、`/etc/shadow`、`/etc/sudoers` 的 `-w` 监控
 - 风险：journald 只记谁登录过，不记谁改了 shadow。没有审计规则，加后门账号、改 sudoers 这些动作事后追不回来
 - 说明：`auditctl: command not found` 是没装，`No rules` 是装了没配。两种都不过
-- 验证：已验 · dvwa · **FAIL**。`auditctl: not found`，没装
+- 验证：已验 · dvwa、Kali · 都是 **FAIL**。两台都没装 auditd，`auditctl` 不存在。12-19 dvwa 手验证据 `baseline/raw/D11/dvwa-journald.txt`；12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L18 · 日志保留 ≥ 180 天　【中】
 
 - 命令：`grep -vE '^\s*(#|$)' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/* 2>/dev/null`
 - 通过：有 `MaxRetentionSec=180day` 或更长，且 `SystemMaxUse` 大到装得下 180 天的量
 - 风险：journald 默认按容量淘汰（文件系统的 10%，最多 4 GB），不按时间。日志量大的机器可能只留得下几周，出事后要查半年前的登录，查不到
-- 说明：只剩一行 `[Journal]` 或没输出，都是全走默认值，也就是没配时间保留。老系统看 `/etc/logrotate.d/rsyslog` 里 `rotate` 的数字乘周期
-- 验证：已验 · dvwa · **FAIL**。只打出一行 `[Journal]`，全走默认值
+- 说明：只剩一行 `[Journal]` 或没输出，都是全走默认值，也就是没配时间保留。老系统看 `/etc/logrotate.d/rsyslog` 里 `rotate` 的数字乘周期。`check.sh` 只判了 `MaxRetentionSec` 这一半，`SystemMaxUse` 要人看
+- 验证：已验 · dvwa、Kali · 都是 **FAIL**。两台都没有设 `MaxRetentionSec`，全走默认值。12-19 dvwa 手验证据 `baseline/raw/D11/dvwa-journald.txt`；12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L19 · 日志文件权限　【低】
 
@@ -206,7 +206,7 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 - 通过：每个监听端口都说得出它是哪个服务、为什么该开；没有 23（telnet）、512–514（rlogin / rsh）、2049（NFS）、111（rpcbind）
 - 风险：每个监听端口都是一个入口。开着没人管、没人更新的服务就是攻击面——dvwa 虚拟机那台 Apache 的旧版本告警，就是从 80 端口扫出来的
 - 说明：`-t` TCP、`-u` UDP、`-l` 只看监听、`-n` 不解析成域名、`-p` 显示是哪个进程。`0.0.0.0` 和 `*` 是所有网卡都听，`127.0.0.1` 是只有本机能连
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **PASS**。Kali 一个监听端口都没有。dvwa 监听着 tcp 的 22、80、3306、631 和 udp 的 5353、33194、59211，没有 telnet / rsh / NFS / rpcbind。其中 5353 是 avahi、631 是 cups，属于 L21 要看的「多余服务」，**还没对账**。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L21 · 多余服务关闭　【中】
 
@@ -241,8 +241,8 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 - 命令：`sysctl net.ipv4.tcp_syncookies net.ipv4.conf.all.rp_filter net.ipv4.icmp_echo_ignore_broadcasts`
 - 通过：`tcp_syncookies = 1`、`rp_filter` 不是 `0`、`icmp_echo_ignore_broadcasts = 1`
 - 风险：SYN flood 用假地址把半连接队列占满，机器就不再接受新连接，cookies 让内核不用为没完成的握手留状态。`rp_filter` 丢掉「来源地址不该从这个网卡来」的包，挡伪造源地址的反射攻击
-- 说明：`rp_filter` 现在多是 `2`（宽松模式），也算过，`0` 才是关
-- 验证：未验
+- 说明：`rp_filter` 是 `1`（严格）或 `2`（宽松）都算过，`0` 才是关。我原先写「现在多是 `2`」，实测不对：2026-12-21 Kali 和 dvwa 两台都是 `0`
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台都是 `tcp_syncookies=1`、`icmp_echo_ignore_broadcasts=1`、`rp_filter=0`，不过的是 `rp_filter`。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 #### L25 · 地址随机化、内核指针、dmesg　【中】
 
@@ -250,7 +250,7 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 - 通过：`randomize_va_space = 2`、`kptr_restrict` ≥ `1`、`dmesg_restrict = 1`
 - 风险：`randomize_va_space` 是 ASLR。关掉它内存布局固定，栈、堆、libc 的地址可预测，漏洞利用才好写——本地提权 exp 跑不起来时，第一件事就是看这个值。`kptr_restrict` 为 `0` 时普通用户能从 `/proc/kallsyms` 读到内核函数地址，`dmesg_restrict` 为 `0` 时普通用户能看内核日志，两个都是写 exploit 的原料
 - 说明：多数发行版默认 `kptr_restrict` 和 `dmesg_restrict` 都是 `0`。`kptr_restrict = 1` 只挡普通用户，`2` 连 root 也挡
-- 验证：未验
+- 验证：已验 · Kali、dvwa · 都是 **FAIL**。两台 `randomize_va_space` 都是 `2`、`kptr_restrict` 都是 `0`；`dmesg_restrict` Kali 是 `0`、dvwa 是 `1`。2026-12-21 `check.sh`，证据 `baseline/raw/D13/`
 
 ---
 
@@ -377,3 +377,27 @@ Debian 13 和 Kali 默认不装 rsyslog，日志只在 journald 里，没有 `/v
 | L02 | PASS | UID 为 0 的账号只有 root | 同上 |
 | L10 | PASS | 40 个带 SUID / SGID 的文件，全在系统目录下 | `baseline/raw/D11/kali-suid.txt`，文件原样 |
 | L12 | FAIL | 口令认证开着；sshd 没开，现在打不进来 | `baseline/raw/D11/kali-ssh-passwordauth.png` |
+
+**两台 · `check.sh` v1（2026-12-21，用户亲手跑）**
+
+Kali 上在本机跑。dvwa 上先用 `scp` 把脚本拷过去，再 `ssh -t dvwa@192.168.56.101 sudo bash check.sh --json d13.json`。两台都是 `PASS 5 项，FAIL 10 项`，PASS / FAIL 逐项相同，不同的只在说明里的实际值。证据在 `baseline/raw/D13/`：Kali 是 `kali.txt`、`kali.json`；dvwa 是 `dvwa.json`（用户那次的输出）和 `dvwa-check.txt`（陪练随后补的一份文字表，结果相同）。
+
+| 编号 | Kali | dvwa | 说明里不同的地方 |
+|---|---|---|---|
+| L01 | PASS | PASS | |
+| L02 | PASS | PASS | |
+| L04 | FAIL | FAIL | 都是 `99999` |
+| L05 | FAIL | FAIL | 都是装了模块、没有引用它的行 |
+| L06 | FAIL | FAIL | |
+| L07 | FAIL | FAIL | 都是 3 行注释 |
+| L09 | PASS | PASS | 都是 `640` |
+| L11 | FAIL | FAIL | Kali 写 `prohibit-password`，dvwa 写 `without-password` |
+| L12 | FAIL | FAIL | 都是 `passwordauthentication=yes` |
+| L16 | PASS | PASS | |
+| L17 | FAIL | FAIL | 都没装 |
+| L18 | FAIL | FAIL | 都没设 |
+| L20 | PASS | PASS | Kali 没有监听端口；dvwa 有 7 个 |
+| L24 | FAIL | FAIL | 都是 `rp_filter=0` |
+| L25 | FAIL | FAIL | Kali 两个不过，dvwa 一个 |
+
+`kali-run1.txt`、`kali-run1.json` 是修正前的第一次运行，L11、L12、L20 三行是错的，留着当证据；错在哪、怎么查出来的见 `log/D13.md`。
