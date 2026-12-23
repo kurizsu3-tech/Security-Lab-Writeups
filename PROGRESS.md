@@ -3,8 +3,8 @@
 > 起点：2026-12-03（D0 前置准备）· D1 = 2026-12-07（周一）· D56 = 2027-01-31（周日）
 > 每日记录在 `log/`，技术笔记在 `notes/`，环境基线在 `env/README.md`
 
-**当前进度：D0–D3 ✅、D4 ⏭（截图跳过）、D5 ✅、D6 ✅（12-12 一天内补完）、D8 ✅（12-14 收尾）、D9 ✅（12-15：手验 5 条，0 条假，`scan/误报分析.md`，见 `log/D09.md`）；D7 ⬜（欠，12-14 决定暂缓投递）；D10 ✅（12-16：扫描报告 v1，A–D 四块由陪练代做，用户还没读，见 `log/D10.md`）；D11 🟡（12-19、12-20 补做：`baseline/os.md` 35 项，Linux 25 项里已验 21 项；表是陪练起草，用户只读了总表的 Linux 部分，见 `log/D11.md`）；D12 🟡（12-19 补做：`baseline/middleware.md` 15 项 + `baseline/CHECKLIST.md` 50 项总表，dvwa 上 MySQL 5 项已验，见 `log/D12.md`）；D13 ✅（12-21：`baseline/check.sh` v1，15 项，在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10；骨架和前 3 项用户亲手写，其余 12 项陪练写、用户还没逐行读，见 `log/D13.md`）；D14 ⬜（12-20：周日四块都没做，只清了 D11 的两项欠账，见 `log/D14.md`）；D15–D56 未开始，W3 整体顺延一天**
-**下一个动作：12-22（周二）—— 做 D15：Log4j2。A 块：用 Vulhub 起环境，JNDI 注入打通；B 块：认特征（`${jndi:` 出现在 UA、参数、日志里）、学修复（升级 + `log4j2.formatMsgNoLookups`）；C 块：写 `vulhub/log4j2/README.md`、提交。要用 Docker（Vulhub）和 Kali。开工先读 `log/D13.md`（1 页）。旧账未清：`reports/扫描报告-v1.md`、`scan/误报分析.md` §9、`baseline/` 三份表和 dvwa 上的结果从 D10 起没读；`check.sh` 后 12 项的代码没逐行读；dvwa 上 avahi、cups 在监听，L21 没对账。欠账见 `log/D14.md`、`log/D11.md`、`log/D12.md`、`log/D13.md`**
+**当前进度：D0–D3 ✅、D4 ⏭（截图跳过）、D5 ✅、D6 ✅（12-12 一天内补完）、D8 ✅（12-14 收尾）、D9 ✅（12-15：手验 5 条，0 条假，`scan/误报分析.md`，见 `log/D09.md`）；D7 ⬜（欠，12-14 决定暂缓投递）；D10 ✅（12-16：扫描报告 v1，A–D 四块由陪练代做，用户还没读，见 `log/D10.md`）；D11 🟡（12-19、12-20 补做：`baseline/os.md` 35 项，Linux 25 项里已验 21 项；表是陪练起草，用户只读了总表的 Linux 部分，见 `log/D11.md`）；D12 🟡（12-19 补做：`baseline/middleware.md` 15 项 + `baseline/CHECKLIST.md` 50 项总表，dvwa 上 MySQL 5 项已验，见 `log/D12.md`）；D13 ✅（12-21：`baseline/check.sh` v1，15 项，在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10；骨架和前 3 项用户亲手写，其余 12 项陪练写、用户还没逐行读，见 `log/D13.md`）；D14 ⬜（12-20：周日四块都没做，只清了 D11 的两项欠账，见 `log/D14.md`）；D15 ✅（12-22~23：Log4j2 RCE 打通 + formatMsgNoLookups 修复验证，README 五段 + 证据归档，payload 全部用户亲手发，README 陪练起草用户已审，见 `log/D15.md`）；D16–D56 未开始，W3 整体顺延两天**
+**下一个动作：12-24（周三）—— 做 D16：Shiro-550。A 块：起 `vulhub/shiro/CVE-2016-4437`（镜像已在本地），`rememberMe` 反序列化 getshell；B 块：指纹（返回包 `deleteMe` + cookie base64 前 16 字节 = AES key）、修复（换 key + 升级）；C 块：写 `vulhub/shiro/`、提交。要用 Docker 和 Kali（Ysoserial 类工具）。开工先读 `log/D15.md`（1 页）。旧账未清：`reports/扫描报告-v1.md`、`scan/误报分析.md` §9、`baseline/` 三份表和 dvwa 上的结果从 D10 起没读；`check.sh` 后 12 项的代码没逐行读；dvwa 上 avahi、cups 在监听，L21 没对账。欠账见 `log/D15.md`、`log/D14.md`、`log/D11.md`、`log/D12.md`、`log/D13.md`**
 
 **12-20 的决定：不压缩计划。** 当时日历走到 25%（第 14 天 / 56 天），交付物完成约 17%，落后约 8 个百分点；没做的是 D4、D7、D13、D14，没收口的是 D11、D12。用户选择不按执行表 §14 砍范围，靠提高开工频率补上。
 
@@ -21,7 +21,7 @@
 | **W0** | 12-03 | 前置准备 | ✅ | | | | | | |
 | **W1** | 12-07 ~ 12-13 | 地基：仓库能看、环境能打、简历能投 | ✅ | ✅ | ✅ | ⏭ | ✅ | ✅ | ⬜ |
 | **W2** | 12-14 ~ 12-20 | 扫描与基线 | ✅ | ✅ | ✅ | 🟡 | 🟡 | ✅ | 🟡 |
-| **W3** | 12-21 ~ 12-27 | 中间件 6 个 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **W3** | 12-21 ~ 12-27 | 中间件 6 个 | ⬜ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W4** | 12-28 ~ 01-03 | 内网 A（域 + 横向） | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W5** | 01-04 ~ 01-10 | 内网 B + 应急 A | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W6** | 01-11 ~ 01-17 | 应急 B + 完整报告 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -32,7 +32,7 @@
 
 - [x] ① 库修补：卡点段 7 篇（PortSwigger；原计划"8 篇"按实际覆盖调整）· 2 个脚本（`blind_sqli.py` / `fingerprint.py`，均已实测）· README 能力快照
 - [x] ② 扫描报告 + 50 项基线核查表 + `check.sh`（D8–D14）—— 12-21 验收达成：扫描报告 v1（`reports/扫描报告-v1.md`，陪练起草，用户还没审）；50 项核查表（`baseline/CHECKLIST.md`，陪练起草，用户读了 Linux 那张表，已验 26 项）；`check.sh` v1（`baseline/check.sh`，15 项，在 Kali、dvwa 上跑通；前 3 项用户写，其余陪练写、用户还没逐行读）
-- [ ] ③ 中间件 6 个复现（D15–D21）
+- [ ] ③ 中间件 6 个复现（D15–D21）—— Log4j2（D15）已完成，5 个待做
 - [ ] ④ 内网最小闭环 + 拓扑图 + writeup（D22–D31）
 - [ ] ⑤ 应急 2 篇：Linux + Windows（D32–D38）
 - [ ] ⑥ 完整渗透报告 15 页（D39–D42）
@@ -57,6 +57,7 @@
 | D12 | 12-19 | 基线表·中间件：15 项起草 + 50 项总表；dvwa 上 MariaDB 5 项已验，M01 的 `mariadb.sys` 是误报 | [`log/D12.md`](log/D12.md) |
 | D14 | 12-20 | 周日：四块都没做，只清了 D11 的两项欠账（Kali 上 L10、L12）；dvwa 开机黑屏，复位后正常 | [`log/D14.md`](log/D14.md) |
 | D13 | 12-21 | check.sh v1：骨架和前 3 项用户亲手写，其余 12 项陪练补；两台机器各 PASS 5 / FAIL 10；三行错（`sshd -T` 大小写、空输出）上机跑出来、修掉 | [`log/D13.md`](log/D13.md) |
+| D15 | 12-22~23 | Log4j2（CVE-2021-44228）：RCE 打通（`/tmp/success` 落地），卡巴斯基拦 payload 封 IP 60 分钟（换 `.104` 绕过）；修复 formatMsgNoLookups 验证通过；发现 Log4j 括号非贪心解析规则；README 五段 + 证据归档 | [`log/D15.md`](log/D15.md) |
 
 每完成一天就加一行，链接指向 `log/Dxx.md`。
 
