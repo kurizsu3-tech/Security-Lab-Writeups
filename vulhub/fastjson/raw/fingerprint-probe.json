@@ -1,0 +1,7 @@
+{
+	"timestamp":1798093364091,
+	"status":500,
+	"error":"Internal Server Error",
+	"message":"type not match",
+	"path":"/"
+}

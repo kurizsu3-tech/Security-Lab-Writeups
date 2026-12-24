@@ -1,0 +1,7 @@
+{
+	"timestamp":1798094481418,
+	"status":500,
+	"error":"Internal Server Error",
+	"message":"set property error, autoCommit",
+	"path":"/"
+}
