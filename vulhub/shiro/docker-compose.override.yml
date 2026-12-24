@@ -1,0 +1,7 @@
+# 本地覆盖：把 Shiro 从 8080 挪到 8081
+# 原因：dvwa 虚拟机的 NAT 端口转发占了宿主 127.0.0.1:8080
+# !override 表示替换原文件里的 ports，而不是追加
+services:
+  web:
+    ports: !override
+      - "8081:8080"

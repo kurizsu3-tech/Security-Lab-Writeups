@@ -1,0 +1,7 @@
+HTTP/1.1 302 
+Set-Cookie: rememberMe=deleteMe; Path=/; Max-Age=0; Expires=Wed, 23-Dec-2026 05:23:37 GMT
+Set-Cookie: JSESSIONID=249B3A1A3212A69EBE1C2B367C83B972; Path=/; HttpOnly
+Location: http://192.168.56.1:8081/login;jsessionid=249B3A1A3212A69EBE1C2B367C83B972
+Content-Length: 0
+Date: Thu, 24 Dec 2026 05:23:37 GMT
+
