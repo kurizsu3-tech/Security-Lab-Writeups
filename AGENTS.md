@@ -52,3 +52,10 @@ ZCode 和 MiniMax Code 都会自动加载 `.agents/skills/` 下的 skill；MiniM
 - 本仓库没有构建/测试命令，不要 `npm install` / `pip install`，不要重组目录
 - 进度唯一真源是 `PROGRESS.md` + `log/`；换工具、换会话都从这里接上
 - 本机 git 配了本地代理 `127.0.0.1:7897`；代理没开时 push 会失败，可用 `git -c http.proxy= -c https.proxy= push` 直连，不要改用户的 git 配置
+
+## 模型分工（仅 ZCode）
+
+- 主会话：主线带练用 GLM-5.4（开工时在模型选择里确认一次），思考强度保持默认 max
+- 机械活：派给项目 subagent `flash-mech`（`.zcode/agents/flash-mech.md`，钉死 GLM-5.3-Flash + 思考强度 low）——起停环境、搬文件、git 收工、批量核对走它，主会话不用手动切模型
+- 闲时任务队列只有 GLM-5.3 / 5.3-Flash，不占套餐额度
+- MiniMax Code 没有 subagent 机制，本节不适用
