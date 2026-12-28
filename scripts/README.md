@@ -1,12 +1,15 @@
-# scripts —— 两个可跑的小工具
+# scripts —— 四个可跑的小工具
 
 > 都是**纯标准库**，不用 `pip install`。在 `D:\Dev\PT` 下直接 `python scripts\<脚本>` 即可。
 > 实测环境：Python 3.14.10 / Windows 11 / 靶机 `192.168.56.101`（DVWA，安全等级 low）。
+> 后两个不打靶，是收工时用的。
 
 | 脚本 | 干什么 | 实测结果 |
 |---|---|---|
 | [`blind_sqli.py`](blind_sqli.py) | 布尔盲注提取，二分 vs 线性 | 32 字符 242 请求 / 11 秒，取出 admin 的 md5 并与 `--expect` 比对通过 |
 | [`fingerprint.py`](fingerprint.py) | favicon mmh3 + 响应头 + body 关键字 | DVWA 识别 `Apache/2.4.71` + DVWA；本地 favicon 算出 `mmh3=796817183` |
+| [`check_tables.py`](check_tables.py) | 核对 Markdown 表格的列数 | 故意写坏一个表 → 报 `[2, 3, 3]`，返回码 1；D18 当天 16 个表格块全过 |
+| [`apply_replacements.py`](apply_replacements.py) | 按清单定点替换，每处必须恰好命中一次 | 命中 0 次、命中 2 次都被挡下，文件不动 |
 
 ---
 
@@ -111,7 +114,44 @@ Shodan 的 `http.favicon.hash` 用的是 **MurmurHash3 x86_32 + base64(带换行
 
 ---
 
-## 3. 下次可以加的（别现在加）
+## 3. check_tables.py
+
+### 用法
+
+```bash
+python scripts/check_tables.py PROGRESS.md log/D18.md vulhub/s2-045/README.md
+```
+
+收工前对当天写过的 Markdown 跑一遍。行内代码里的竖线不算分隔符，围栏代码块里的内容不检查；哪个表格的各行列数不一样就列出来，返回码 1。
+
+### 实测
+
+故意写一个两列的表、最后一行多一列 → `第 1 行起的表格列数不一致，各行列数 [2, 3, 3]`，返回码 1。D18 当天的 5 个文件 16 个表格块全部一致。
+
+---
+
+## 4. apply_replacements.py
+
+### 用法
+
+```bash
+python scripts/apply_replacements.py 清单.json
+```
+
+清单是 JSON 列表，每一项有 `file`、`old`、`new` 三个键。`old` 必须在文件里**恰好出现 1 次**；有一处不对，所有文件都不动，返回码 1。用来定点改 `PROGRESS.md` 里的一句话、README 里的一行。
+
+### 实测
+
+`old` 命中 0 次、命中 2 次两种情况都返回 1，目标文件原样未动；清单写成了对象而不是列表时返回 2 并提示；正常清单返回 0 并改写。
+
+### 已知限制
+
+- 计数都基于原文，先全部计数、再依次替换；两处 `old` 互相重叠时不要放进同一张清单。
+- 只按 UTF-8 读写，保留文件原有的换行。
+
+---
+
+## 5. 下次可以加的（别现在加）
 
 - `blind_sqli.py` 支持 POST / Cookie 注入点
 - `fingerprint.py` 支持从 favicon 哈希反查（需要一份离线 hash 库）
