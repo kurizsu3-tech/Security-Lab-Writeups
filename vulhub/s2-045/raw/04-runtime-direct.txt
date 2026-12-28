@@ -1,0 +1,36 @@
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 08:52:25 GMT
+Content-Type: text/html; charset=UTF-8
+Set-Cookie: JSESSIONID=1t6w04tolkm3z9p2o0puw343w;Path=/
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Length: 495
+Server: Jetty(9.2.11.v20150529)
+
+
+
+<html>
+<head>
+    <title>Struts2 Showcase - Fileupload sample</title>
+</head>
+
+<body>
+<div class="page-header">
+    <h1>Fileupload sample</h1>
+</div>
+
+<div class="container-fluid">
+    <div class="row-fluid">
+        <div class="span12">
+            <ul>
+                <li>ContentType: </li>
+                <li>FileName: </li>
+                <li>File: </li>
+                <li>Caption:</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

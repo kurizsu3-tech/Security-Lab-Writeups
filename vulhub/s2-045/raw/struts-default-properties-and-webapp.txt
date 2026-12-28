@@ -1,0 +1,16 @@
+=== 1. struts2-core-2.3.30.jar 里 default.properties 的框架默认值（和今天有关的几项）===
+69:struts.multipart.parser=jakarta
+71:struts.multipart.saveDir=
+85:struts.action.extension=action,,
+109:struts.enable.DynamicMethodInvocation = false
+140:struts.devMode = false
+205:struts.mapper.alwaysSelectFullNamespace=false
+208:struts.ognl.allowStaticMethodAccess=false
+=== 2. 容器里 webapp 的目录结构 ===
+./WEB-INF/web.xml
+./pages/upload-success.jsp
+./pages/upload.jsp
+---validation---
+---resources---
+/usr/src/src/main/resources/struts.xml
+/usr/src/src/main/resources/global.properties

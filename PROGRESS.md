@@ -3,14 +3,16 @@
 > 起点：2026-12-03（D0 前置准备）· D1 = 2026-12-07（周一）· D56 = 2027-01-31（周日）
 > 每日记录在 `log/`，技术笔记在 `notes/`，环境基线在 `env/README.md`
 
-**当前进度：D0–D3 ✅、D4 ⏭（截图跳过）、D5 ✅、D6 ✅（12-12 一天内补完）、D8 ✅（12-14 收尾）、D9 ✅（12-15：手验 5 条，0 条假，`scan/误报分析.md`，见 `log/D09.md`）；D7 ⬜（欠，12-14 决定暂缓投递）；D10 ✅（12-16：扫描报告 v1，A–D 四块由陪练代做，用户还没读，见 `log/D10.md`）；D11 🟡（12-19、12-20 补做：`baseline/os.md` 35 项，Linux 25 项里已验 21 项；表是陪练起草，用户只读了总表的 Linux 部分，见 `log/D11.md`）；D12 🟡（12-19 补做：`baseline/middleware.md` 15 项 + `baseline/CHECKLIST.md` 50 项总表，dvwa 上 MySQL 5 项已验，见 `log/D12.md`）；D13 ✅（12-21：`baseline/check.sh` v1，15 项，在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10；骨架和前 3 项用户亲手写，其余 12 项陪练写、用户还没逐行读，见 `log/D13.md`）；D14 ⬜（12-20：周日四块都没做，只清了 D11 的两项欠账，见 `log/D14.md`）；D15 ✅（12-22~23：Log4j2 RCE 打通 + formatMsgNoLookups 修复验证，README 五段 + 证据归档，payload 全部用户亲手发，README 陪练起草用户已审，见 `log/D15.md`）；D16 ✅（12-23~24：Shiro-550 RCE 打通（root）+ 密钥对照实验闭环（默认 key 落地 / 错 key 无落地+deleteMe），README 五段 + 10 份证据 + 问答笔记 7 条，payload 全部用户亲手发，README 陪练起草用户已读，见 `log/D16.md`）；D17 ✅（12-24：Fastjson 1.2.24 RCE 打通——根位置 `@type` 被 typed 入口 expectClass 拦死、字段位置（官方 `{"b":{...}}` 形状）打通，README 五段 + 6 份证据 + 问答笔记 2 问（辅助会话，含纠正陪练两处说法），payload 用户亲手发，见 `log/D17.md`）；D18–D56 未开始，W3 整体顺延两天**
-**下一个动作：12-25（周五）—— 做 D18：Struts2 S2-045。A 块：起 `vulhub/struts2`（s2-045），Content-Type OGNL 注入 RCE；B 块：指纹（`struts` 报错页 + `.action` 后缀）、修复（升级 2.5.x）；C 块：写 `vulhub/s2-045/`、提交。要用 Docker 和 Kali。开工先读 `log/D17.md`（1 页）。旧账未清：`reports/扫描报告-v1.md`、`scan/误报分析.md` §9、`baseline/` 三份表和 dvwa 上的结果从 D10 起没读；`check.sh` 后 12 项的代码没逐行读；dvwa 上 avahi、cups 在监听，L21 没对账。欠账见 `log/D17.md`、`log/D16.md`、`log/D15.md`、`log/D14.md`、`log/D11.md`、`log/D12.md`、`log/D13.md`**
+**当前进度：D0–D3 ✅、D4 ⏭（截图跳过）、D5 ✅、D6 ✅（12-12 一天内补完）、D8 ✅（12-14 收尾）、D9 ✅（12-15：手验 5 条，0 条假，`scan/误报分析.md`，见 `log/D09.md`）；D7 ⬜（欠，12-14 决定暂缓投递）；D10 ✅（12-16：扫描报告 v1，A–D 四块由陪练代做，用户还没读，见 `log/D10.md`）；D11 🟡（12-19、12-20 补做：`baseline/os.md` 35 项，Linux 25 项里已验 21 项；表是陪练起草，用户只读了总表的 Linux 部分，见 `log/D11.md`）；D12 🟡（12-19 补做：`baseline/middleware.md` 15 项 + `baseline/CHECKLIST.md` 50 项总表，dvwa 上 MySQL 5 项已验，见 `log/D12.md`）；D13 ✅（12-21：`baseline/check.sh` v1，15 项，在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10；骨架和前 3 项用户亲手写，其余 12 项陪练写、用户还没逐行读，见 `log/D13.md`）；D14 ⬜（12-20：周日四块都没做，只清了 D11 的两项欠账，见 `log/D14.md`）；D15 ✅（12-22~23：Log4j2 RCE 打通 + formatMsgNoLookups 修复验证，README 五段 + 证据归档，payload 全部用户亲手发，README 陪练起草用户已审，见 `log/D15.md`）；D16 ✅（12-23~24：Shiro-550 RCE 打通（root）+ 密钥对照实验闭环（默认 key 落地 / 错 key 无落地+deleteMe），README 五段 + 10 份证据 + 问答笔记 7 条，payload 全部用户亲手发，README 陪练起草用户已读，见 `log/D16.md`）；D17 ✅（12-24：Fastjson 1.2.24 RCE 打通——根位置 `@type` 被 typed 入口 expectClass 拦死、字段位置（官方 `{"b":{...}}` 形状）打通，README 五段 + 6 份证据 + 问答笔记 2 问（辅助会话，含纠正陪练两处说法），payload 用户亲手发，见 `log/D17.md`）；D18 ✅（12-28：Struts2 S2-045 RCE 打通（root，回显 + 落地）+ 访问检查机制白盒 + `.action` 指纹对照，README 五段 + 17 份证据 + 更正记录 3 条，payload 用户亲手发，README 陪练起草用户已读，见 `log/D18.md`）；D19–D56 未开始，W3 整体顺延 4 天**
+**下一个动作：D19：Weblogic（`vulhub/weblogic`，较吃内存，只开 1 台；开之前先关 s2-045 容器）。A 块：起环境，反序列化 RCE；B 块：指纹 `/console` + 7001 + `X-Powered-By`、修复打补丁 + 关 T3；C 块：写 `vulhub/weblogic/`、提交。要用 Docker 和 Kali。开工先读 `log/D18.md`；`vulhub/s2-045/README.md` 的 3.4 和第 5 节对应 D18 答错的两道题，先回看。旧账未清：`reports/扫描报告-v1.md`、`scan/误报分析.md` §9、`baseline/` 三份表和 dvwa 上的结果从 D10 起没读；`check.sh` 后 12 项的代码没逐行读；dvwa 上 avahi、cups 在监听，L21 没对账。欠账见 `log/D18.md`、`log/D17.md`、`log/D16.md`、`log/D15.md`、`log/D14.md`、`log/D11.md`、`log/D12.md`、`log/D13.md`**
 
 **12-20 的决定：不压缩计划。** 当时日历走到 25%（第 14 天 / 56 天），交付物完成约 17%，落后约 8 个百分点；没做的是 D4、D7、D13、D14，没收口的是 D11、D12。用户选择不按执行表 §14 砍范围，靠提高开工频率补上。
 
 **12-21：D13 补完，W2 的验收达成**——扫描报告、50 项核查表、`check.sh` 在两台机器跑通，三样都有了。两台都是用户亲手跑的。W3 从 12-22 起，整体晚一天。
 
-> 日历已对齐（D2/D3/D5/D6 在 12-12 一天补完，D8 提前做完、12-14 收尾；D9 在 12-15 当天完成；D10 在 12-16 当天完成，但四块都是陪练代做的；D11、D12 在 12-19 一天补做，12-20 续验；D13 在 12-21 补完）。仍欠：D7（暂缓投递）、D4（截图跳过）、D14（周日四块没做）；D11、D12 的表用户还没读完。**周几不错位**：周日固定复盘。
+**12-28：D18 完成，W3 还剩 D19、D20、D21 三天。**W3 整体比日历晚 4 天；12-25 到 12-27 三天仓库里没有记录。周历上 W3 的后三格空着，W4 周一那格打的是 D18 的勾。
+
+> 日历已对齐（D2/D3/D5/D6 在 12-12 一天补完，D8 提前做完、12-14 收尾；D9 在 12-15 当天完成；D10 在 12-16 当天完成，但四块都是陪练代做的；D11、D12 在 12-19 一天补做，12-20 续验；D13 在 12-21 补完；D18 在 12-28 周一做完，比原定晚 4 天）。仍欠：D7（暂缓投递）、D4（截图跳过）、D14（周日四块没做）；D11、D12 的表用户还没读完。**周几不错位**：周日固定复盘。
 
 状态标记：`✅` 完成 · `🟡` 部分/有欠账 · `⬜` 未开始
 
@@ -22,7 +24,7 @@
 | **W1** | 12-07 ~ 12-13 | 地基：仓库能看、环境能打、简历能投 | ✅ | ✅ | ✅ | ⏭ | ✅ | ✅ | ⬜ |
 | **W2** | 12-14 ~ 12-20 | 扫描与基线 | ✅ | ✅ | ✅ | 🟡 | 🟡 | ✅ | 🟡 |
 | **W3** | 12-21 ~ 12-27 | 中间件 6 个 | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ |
-| **W4** | 12-28 ~ 01-03 | 内网 A（域 + 横向） | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **W4** | 12-28 ~ 01-03 | 内网 A（域 + 横向） | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W5** | 01-04 ~ 01-10 | 内网 B + 应急 A | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W6** | 01-11 ~ 01-17 | 应急 B + 完整报告 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **W7** | 01-18 ~ 01-24 | 代码审计 + SRC | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -32,7 +34,7 @@
 
 - [x] ① 库修补：卡点段 7 篇（PortSwigger；原计划"8 篇"按实际覆盖调整）· 2 个脚本（`blind_sqli.py` / `fingerprint.py`，均已实测）· README 能力快照
 - [x] ② 扫描报告 + 50 项基线核查表 + `check.sh`（D8–D14）—— 12-21 验收达成：扫描报告 v1（`reports/扫描报告-v1.md`，陪练起草，用户还没审）；50 项核查表（`baseline/CHECKLIST.md`，陪练起草，用户读了 Linux 那张表，已验 26 项）；`check.sh` v1（`baseline/check.sh`，15 项，在 Kali、dvwa 上跑通；前 3 项用户写，其余陪练写、用户还没逐行读）
-- [ ] ③ 中间件 6 个复现（D15–D21）—— Log4j2（D15）、Shiro-550（D16）、Fastjson（D17）已完成，3 个待做
+- [ ] ③ 中间件 6 个复现（D15–D21）—— Log4j2（D15）、Shiro-550（D16）、Fastjson（D17）、Struts2 S2-045（D18）已完成，2 个待做（Weblogic、Spring Actuator）
 - [ ] ④ 内网最小闭环 + 拓扑图 + writeup（D22–D31）
 - [ ] ⑤ 应急 2 篇：Linux + Windows（D32–D38）
 - [ ] ⑥ 完整渗透报告 15 页（D39–D42）
@@ -60,6 +62,7 @@
 | D15 | 12-22~23 | Log4j2（CVE-2021-44228）：RCE 打通（`/tmp/success` 落地），卡巴斯基拦 payload 封 IP 60 分钟（换 `.104` 绕过）；修复 formatMsgNoLookups 验证通过；发现 Log4j 括号非贪心解析规则；README 五段 + 证据归档 | [`log/D15.md`](log/D15.md) |
 | D16 | 12-23~24 | Shiro-550（CVE-2016-4437）：A 块四步 RCE（root）；B 块密钥对照实验闭环（默认 key 落地 / 错 key 无落地+deleteMe）；ysoserial 在 JDK 21 要 `--add-opens`；原理问答笔记 7 条（辅助会话产出+漏存轮补录）；README 五段 + 10 份证据 | [`log/D16.md`](log/D16.md) |
 | D17 | 12-24 | Fastjson 1.2.24（CVE-2017-18349）：根位置 `@type` 被 typed 入口 expectClass 拦死（`type not match`），字段位置（官方 `{"b":{...}}` 形状）打通 RCE（root）；JNDI 下半场复用 D15 工具；问答笔记 2 问（辅助会话，纠正陪练两处说法）；README 五段 + 6 份证据 | [`log/D17.md`](log/D17.md) |
+| D18 | 12-28 | Struts2 S2-045（CVE-2017-5638）：Content-Type 里的 `%{}` 被求值（官方 PoC `vulhub: 54289`）；2.3.30 访问检查三条硬规则白盒核实（静态成员、`Class` 目标、包前缀名单）；清名单加 `setMemberAccess` 换门卫后 `ProcessBuilder` 回显 RCE（root）加落地；`.action` 后缀指纹唯一变量对照；陪练三处判断更正；README 五段 + 17 份证据 | [`log/D18.md`](log/D18.md) |
 
 每完成一天就加一行，链接指向 `log/Dxx.md`。
 

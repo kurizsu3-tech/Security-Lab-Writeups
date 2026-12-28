@@ -1,0 +1,25 @@
+=== docker exec s2-045-struts2-1 ===
+---ls---
+-rw-r--r-- 1 root root 39 2026-12-28 10:19:30.343767065 +0000 /tmp/d18-success
+---stat---
+  File: /tmp/d18-success
+  Size: 39        	Blocks: 8          IO Block: 4096   regular file
+Device: 57h/87d	Inode: 219716      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-28 10:19:30.343767065 +0000
+Modify: 2026-12-28 10:19:30.343767065 +0000
+Change: 2026-12-28 10:19:30.343767065 +0000
+ Birth: -
+---cat---
+uid=0(root) gid=0(root) groups=0(root)
+---id---
+uid=0(root) gid=0(root) groups=0(root)
+---date---
+Mon Dec 28 10:25:16 UTC 2026
+---pid1---
+Name:	java
+Umask:	0022
+State:	S (sleeping)
+Tgid:	1
+Ngid:	0
+Pid:	1
