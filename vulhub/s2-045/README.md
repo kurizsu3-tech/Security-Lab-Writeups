@@ -1,7 +1,7 @@
 # Struts2 S2-045 远程代码执行（CVE-2017-5638）
 
 > D18（2026-12-28）复现笔记，陪练起草，用户已读、无修改意见。状态：RCE 已打通（root，payload 用户亲手发）；Content-Type 里的 OGNL 注入验证；Struts 2.3.30 的访问检查机制白盒核实。
-> 原始证据在 [raw/](raw/)，索引见 [raw/evidence.md](raw/evidence.md)；陪练从宿主机发的探测和引用的源码见 [raw/coach-probes.md](raw/coach-probes.md)。
+> 原始证据在 [raw/](raw/)，索引见 [raw/evidence.md](raw/evidence.md)；陪练从宿主机发的探测和引用的源码见 [raw/coach-probes.md](raw/coach-probes.md)；原理问答见 [notes/2026-12-28-struts2-s2-045-问答.md](../../notes/2026-12-28-struts2-s2-045-问答.md)。
 
 ## 1. 环境
 
@@ -50,6 +50,8 @@ Vulhub README 原文：`POST /`，`Content-Type: %{#context['com.opensymphony.xw
 - 响应头多出 `vulhub: 54289`（233×233，服务器算的）
 - 状态码 200，响应体从表单页变成「上传结果」页（495 字节，四个字段为空）
 - 全程不报错
+- `vulhub: 54289` 不是回显：`vulhub` 是表达式里指定的头名，`54289` 是服务器算出来的值，请求原文里没有这个数。判据是「响应里出现了请求里没有的值」
+- 这一步只证明「表达式被求值」。`addHeader` 是响应对象上的无害方法，没有执行命令、没有落地，不算 RCE；RCE 的证据是 3.5 的回显和落地
 
 ### 3.2 根因链
 
@@ -72,7 +74,7 @@ Vulhub README 原文：`POST /`，`Content-Type: %{#context['com.opensymphony.xw
   1. 包检查：目标的包、或成员声明类的包，以名单里的前缀开头，拒。
   2. 类检查：目标是 `Object` 或 `Class`，拒；再查名单。
   3. 静态成员：`allowStaticMethodAccess` 为 false 时一律拒。框架默认就是 false，`default.properties` 第 208 行。
-- **读静态字段不经过门卫。**实测 `@ognl.OgnlContext@DEFAULT_MEMBER_ACCESS` 读到了，尽管 `ognl.OgnlContext` 在名单上；`@org.apache.commons.io.IOUtils@DIR_SEPARATOR` 也读到了。
+- **读静态字段不经过门卫。**实测 `@ognl.OgnlContext@DEFAULT_MEMBER_ACCESS` 读到了，尽管 `ognl.OgnlContext` 在名单上；`@org.apache.commons.io.IOUtils@DIR_SEPARATOR` 也读到了。判读依据：回显里的 `@79167e30` 是 JVM 给对象的身份哈希，不在请求原文里，只有真的读到对象才会出现。机制上是读静态字段走直接反射、不调门卫，调静态方法和构造器会调；这一层是从行为反推的，没读 OGNL 源码核对。
 - **日志文案 `Target class [X] is excluded!` 有误导性。**今天五条这种警告（`java.lang.Runtime`、`ProcessBuilder`、`java.beans.Statement` 两条、`java.lang.Integer`）的真实原因都是「访问目标是 `Class` 对象」这条硬规则，和名单无关。`java.beans.Statement` 根本不在名单上，照样被拦。
 
 ### 3.4 五次尝试对照
@@ -89,7 +91,7 @@ Vulhub README 原文：`POST /`，`Content-Type: %{#context['com.opensymphony.xw
 
 两个作用域不同：清掉的两份名单挂在单例 `OgnlUtil` 上，是全局的，之后复读仍是 0 和 0，到容器重启为止；换门卫是推断为请求级（`ValueStack` 每请求新建），没有单独验证。
 
-> **陪练的更正记录**：① 曾对用户说「黑名单拦住了 Runtime」，不准确，真实原因是「静态成员一律拒、`Class` 目标一律拒」两条硬规则；② 曾让用户「别跑流传版」，错误，读静态字段不经门卫；③ 第 5 步的修正版删掉了 `setMemberAccess` 一环，导致失败。根因都是没先读门卫源码就下判断。
+> **陪练的更正记录**：① 曾对用户说「黑名单拦住了 Runtime」，不准确，真实原因是「静态成员一律拒、`Class` 目标一律拒」两条硬规则；② 曾让用户「别跑流传版」，错误，读静态字段不经门卫；③ 第 5 步的修正版删掉了 `setMemberAccess` 一环，导致失败。根因都是没先读门卫源码就下判断。另外，说这些话的时候，黑盒证据只能支撑「被拦」这个结果，支撑不了「因为名单」这个原因；结果被当成原因说了出去。
 
 ### 3.5 打通的 payload（用户执行）
 
@@ -105,12 +107,14 @@ curl -sS -i --max-time 15 -X POST -H "Content-Type: %{(#dm=@ognl.OgnlContext@DEF
 4. `#context.setMemberAccess(#dm)`：换门卫。
 5. `/bin/sh -c 'id | tee /tmp/d18-success'`：`ProcessBuilder` 启动进程，输出经 `IOUtils.copy` 写进响应输出流，`flush()` 推出去。
 
+流的方向容易看反。Java 流的名字说的是对当前 JVM 而言是输入还是输出：`Process.getInputStream()` 是「流进我」，内容是子进程的标准输出，读它就是读命令打印的内容；`response.getOutputStream()` 是「流出我」，流向客户端。`copy(源, 目的地)` 从命令的输出读、往响应体写。
+
 结果（[raw/06-rce.txt](raw/06-rce.txt)、[raw/container-landing.txt](raw/container-landing.txt)）：
 
 - 响应体 `uid=0(root) gid=0(root) groups=0(root)`，`Date: … 10:19:30 GMT`
 - 容器内 `/tmp/d18-success`：39 字节，同样内容，属主 root，修改时间 `10:19:30.343767065 UTC`，和响应同一秒
 
-**副作用**（同时是检测线索）：响应头只剩 `Date`、`Server`、`Transfer-Encoding: chunked`，`Content-Type`、`Set-Cookie`、`Content-Length` 都没了；curl 报 `(18) transfer closed with outstanding read data remaining`。原因由日志坐实：`flush()` 把响应提前提交，之后 Struts 渲染结果页时抛 `IllegalStateException: Response is committed`，想返回 500 也发不出去，连接关闭，分块响应没收尾。客户端看到的是「200 加半截响应」，服务端日志里是 ERROR。
+**副作用**（同时是检测线索）：响应头只剩 `Date`、`Server`、`Transfer-Encoding: chunked`，`Content-Type`、`Set-Cookie`、`Content-Length` 都没了；curl 报 `(18) transfer closed with outstanding read data remaining`。原因由日志坐实：`flush()` 把响应提前提交，之后 Struts 渲染结果页时抛 `IllegalStateException: Response is committed`，想返回 500 也发不出去，连接关闭，分块响应没收尾。客户端看到的是「200 加半截响应」，服务端日志里是 ERROR。两个细节：`flush()` 之所以能把响应发出去，是因为 HTTP 必须先发头再发体，强制发体等于强制提交响应头；它之所以发生在命令执行完之后，是因为 `IOUtils.copy` 读到子进程的流结束才返回，流结束意味着进程已退出。
 
 ## 4. 修复
 
@@ -173,3 +177,5 @@ alert http any any -> $HOME_NET any (msg:"Struts2 S2-045 OGNL in Content-Type"; 
 - 升级后的修复验证。
 - 不回显、只落地的 RCE 版本（比如 `touch` 加 `addHeader` 标记），以及它和回显版在日志上的差别。
 - `#_memberAccess` 读不到的内部存储机制，只确认了现象。
+- 「`IOUtils.copy` 读到流结束才返回，所以命令不结束响应就不回」是库语义的推论，没在靶场上用 `sleep` 验证。
+- 「读静态字段走直接反射、不调门卫」是从行为反推的，没读 OGNL 3.0.19 的源码核对。
