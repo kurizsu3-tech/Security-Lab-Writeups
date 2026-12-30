@@ -43,13 +43,17 @@ ZCode 和 MiniMax Code 都会自动加载 `.agents/skills/` 下的 skill；MiniM
 - `plan/` — 8 周执行表、AI 教练规则、每日提示词、skill 原版
 - `log/` — 每日记录（最新一篇最重要）
 - `env/README.md` — 环境清单与踩坑
-- `dvwa/` `pikachu/` `portswigger/` `ops/` `code-audit/` `reports/` `baseline/` `scan/` — 交付物 + 原始证据
+- `dvwa/` `pikachu/` `portswigger/` `vulhub/` — 靶场 write-up；`vulhub/` 是中间件复现（每篇 README + `raw/` 证据），不是 `D:\Dev\vulhub` 工具本体
+- `ops/` `code-audit/` `reports/` `baseline/` `scan/` — 应急响应 / 代码审计 / 扫描报告 / 基线核查 / 扫描原始证据
+- `notes/` — 技术笔记与原理问答（`日期-主题.md`）
+- `matrix/` — 25 篇库盘点
+- `images/` — `dvwa/`、`pikachu/` 文档里的截图
 - `scripts/` — Python 小工具
 - `.agents/skills/src-pentest-coach/` — 陪练 skill（ZCode / MiniMax Code 共用）
 
 ## 环境与约定
 
-- 本仓库没有构建/测试命令，不要 `npm install` / `pip install`，不要重组目录
+- 本仓库没有构建/测试命令，不要 `npm install` / `pip install`，不要重组目录（15 个顶层目录保持平铺；2026-12-30 核过：路径引用 643 处、分布在 63 个文件，其中原始证据里的按字节保存、改了 MD5 对不上）
 - 进度唯一真源是 `PROGRESS.md` + `log/`；换工具、换会话都从这里接上
 - 本机 git 配了本地代理 `127.0.0.1:7897`；代理没开时 push 会失败，可用 `git -c http.proxy= -c https.proxy= push` 直连，不要改用户的 git 配置
 
