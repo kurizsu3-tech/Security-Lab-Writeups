@@ -1,0 +1,1541 @@
+##### InboundMsgAbbrev (md5 daa48806298ac40e013166e80b916584)
+Compiled from "InboundMsgAbbrev.java"
+final class weblogic.rjvm.InboundMsgAbbrev {
+  private static final boolean DEBUG = false;
+
+  private final weblogic.utils.collections.Stack abbrevs;
+
+  weblogic.rjvm.InboundMsgAbbrev();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #2                  // class weblogic/utils/collections/Stack
+       8: dup
+       9: invokespecial #3                  // Method weblogic/utils/collections/Stack."<init>":()V
+      12: putfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+      15: return
+
+  void read(weblogic.rjvm.MsgAbbrevInputStream, weblogic.rjvm.BubblingAbbrever) throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_1
+       1: invokevirtual #5                  // Method weblogic/rjvm/MsgAbbrevInputStream.readLength:()I
+       4: istore_3
+       5: iconst_0
+       6: istore        4
+       8: iload         4
+      10: iload_3
+      11: if_icmpge     78
+      14: aload_1
+      15: invokevirtual #5                  // Method weblogic/rjvm/MsgAbbrevInputStream.readLength:()I
+      18: istore        5
+      20: iload         5
+      22: aload_2
+      23: invokevirtual #6                  // Method weblogic/rjvm/BubblingAbbrever.getCapacity:()I
+      26: if_icmple     55
+      29: aload_0
+      30: aload_1
+      31: invokespecial #7                  // Method readObject:(Lweblogic/rjvm/MsgAbbrevInputStream;)Ljava/lang/Object;
+      34: astore        6
+      36: aload_2
+      37: aload         6
+      39: invokevirtual #8                  // Method weblogic/rjvm/BubblingAbbrever.getAbbrev:(Ljava/lang/Object;)I
+      42: pop
+      43: aload_0
+      44: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+      47: aload         6
+      49: invokevirtual #9                  // Method weblogic/utils/collections/Stack.push:(Ljava/lang/Object;)V
+      52: goto          72
+      55: aload_2
+      56: iload         5
+      58: invokevirtual #10                 // Method weblogic/rjvm/BubblingAbbrever.getValue:(I)Ljava/lang/Object;
+      61: astore        6
+      63: aload_0
+      64: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+      67: aload         6
+      69: invokevirtual #9                  // Method weblogic/utils/collections/Stack.push:(Ljava/lang/Object;)V
+      72: iinc          4, 1
+      75: goto          8
+      78: return
+
+  private java.lang.Object readObject(weblogic.rjvm.MsgAbbrevInputStream) throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_1
+       1: invokevirtual #11                 // Method weblogic/rjvm/MsgAbbrevInputStream.read:()I
+       4: istore_2
+       5: iload_2
+       6: lookupswitch  { // 2
+                     0: 37
+                     1: 32
+               default: 50
+          }
+      32: aload_1
+      33: invokevirtual #12                 // Method weblogic/rjvm/MsgAbbrevInputStream.readASCII:()Ljava/lang/String;
+      36: areturn
+      37: new           #13                 // class weblogic/rjvm/InboundMsgAbbrev$ServerChannelInputStream
+      40: dup
+      41: aload_1
+      42: aconst_null
+      43: invokespecial #14                 // Method weblogic/rjvm/InboundMsgAbbrev$ServerChannelInputStream."<init>":(Lweblogic/rjvm/MsgAbbrevInputStream;Lweblogic/rjvm/InboundMsgAbbrev$1;)V
+      46: invokevirtual #15                 // Method weblogic/rjvm/InboundMsgAbbrev$ServerChannelInputStream.readObject:()Ljava/lang/Object;
+      49: areturn
+      50: new           #16                 // class java/io/StreamCorruptedException
+      53: dup
+      54: new           #17                 // class java/lang/StringBuilder
+      57: dup
+      58: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+      61: ldc           #19                 // String Unknown typecode: \'
+      63: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      66: iload_2
+      67: invokevirtual #21                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      70: ldc           #22                 // String \'
+      72: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      75: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      78: invokespecial #24                 // Method java/io/StreamCorruptedException."<init>":(Ljava/lang/String;)V
+      81: athrow
+
+  void reset();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+       4: invokevirtual #25                 // Method weblogic/utils/collections/Stack.clear:()V
+       7: return
+
+  void writeTo(weblogic.rjvm.MsgAbbrevOutputStream) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+       4: invokevirtual #26                 // Method weblogic/utils/collections/Stack.size:()I
+       7: istore_2
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: iload_2
+      12: if_icmpge     32
+      15: aload_1
+      16: invokevirtual #27                 // Method weblogic/rjvm/MsgAbbrevOutputStream.getAbbrevs:()Lweblogic/rjvm/OutboundMsgAbbrev;
+      19: aload_0
+      20: invokevirtual #28                 // Method getAbbrev:()Ljava/lang/Object;
+      23: invokevirtual #29                 // Method weblogic/rjvm/OutboundMsgAbbrev.addAbbrev:(Ljava/lang/Object;)V
+      26: iinc          3, 1
+      29: goto          10
+      32: return
+
+  java.lang.Object getAbbrev();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+       4: invokevirtual #30                 // Method weblogic/utils/collections/Stack.pop:()Ljava/lang/Object;
+       7: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #17                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #18                 // Method java/lang/StringBuilder."<init>":()V
+       7: aload_0
+       8: invokespecial #31                 // Method java/lang/Object.toString:()Ljava/lang/String;
+      11: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      14: ldc           #32                 // String  - abbrevs: \'
+      16: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      19: aload_0
+      20: getfield      #4                  // Field abbrevs:Lweblogic/utils/collections/Stack;
+      23: invokevirtual #33                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      26: ldc           #22                 // String \'
+      28: invokevirtual #20                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      31: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      34: areturn
+}
+##### InboundMsgAbbrev$ServerChannelInputStream (md5 5cd3d4d90a61824f061c17c95f2d49fa)
+Compiled from "InboundMsgAbbrev.java"
+class weblogic.rjvm.InboundMsgAbbrev$ServerChannelInputStream extends java.io.ObjectInputStream implements weblogic.protocol.ServerChannelStream {
+  private final weblogic.protocol.ServerChannel serverChannel;
+
+  private weblogic.rjvm.InboundMsgAbbrev$ServerChannelInputStream(weblogic.rjvm.MsgAbbrevInputStream) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #2                  // Method java/io/ObjectInputStream."<init>":(Ljava/io/InputStream;)V
+       5: aload_0
+       6: aload_1
+       7: invokevirtual #3                  // Method weblogic/rjvm/MsgAbbrevInputStream.getServerChannel:()Lweblogic/protocol/ServerChannel;
+      10: putfield      #4                  // Field serverChannel:Lweblogic/protocol/ServerChannel;
+      13: return
+
+  public weblogic.protocol.ServerChannel getServerChannel();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field serverChannel:Lweblogic/protocol/ServerChannel;
+       4: areturn
+
+  protected java.lang.Class resolveClass(java.io.ObjectStreamClass) throws java.lang.ClassNotFoundException, java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #5                  // Method java/io/ObjectInputStream.resolveClass:(Ljava/io/ObjectStreamClass;)Ljava/lang/Class;
+       5: astore_2
+       6: aload_2
+       7: ifnonnull     20
+      10: new           #6                  // class java/lang/ClassNotFoundException
+      13: dup
+      14: ldc           #7                  // String super.resolveClass returns null.
+      16: invokespecial #8                  // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;)V
+      19: athrow
+      20: aload_2
+      21: invokestatic  #9                  // Method java/io/ObjectStreamClass.lookup:(Ljava/lang/Class;)Ljava/io/ObjectStreamClass;
+      24: astore_3
+      25: aload_3
+      26: ifnull        83
+      29: aload_3
+      30: invokevirtual #10                 // Method java/io/ObjectStreamClass.getSerialVersionUID:()J
+      33: aload_1
+      34: invokevirtual #10                 // Method java/io/ObjectStreamClass.getSerialVersionUID:()J
+      37: lcmp
+      38: ifeq          83
+      41: new           #6                  // class java/lang/ClassNotFoundException
+      44: dup
+      45: new           #11                 // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #13                 // String different serialVersionUID. local:
+      54: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_3
+      58: invokevirtual #10                 // Method java/io/ObjectStreamClass.getSerialVersionUID:()J
+      61: invokevirtual #15                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      64: ldc           #16                 // String  remote:
+      66: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      69: aload_1
+      70: invokevirtual #10                 // Method java/io/ObjectStreamClass.getSerialVersionUID:()J
+      73: invokevirtual #15                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+      76: invokevirtual #17                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      79: invokespecial #8                  // Method java/lang/ClassNotFoundException."<init>":(Ljava/lang/String;)V
+      82: athrow
+      83: aload_2
+      84: areturn
+
+  weblogic.rjvm.InboundMsgAbbrev$ServerChannelInputStream(weblogic.rjvm.MsgAbbrevInputStream, weblogic.rjvm.InboundMsgAbbrev$1) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method "<init>":(Lweblogic/rjvm/MsgAbbrevInputStream;)V
+       5: return
+}
+##### MsgAbbrevInputStream (rmiclient jar, md5 256fd189084330b171080daaca48ec5c)
+Compiled from "MsgAbbrevInputStream.java"
+public final class weblogic.rjvm.MsgAbbrevInputStream extends weblogic.utils.io.ChunkedObjectInputStream implements weblogic.rjvm.RemoteRequest,weblogic.common.WLObjectInput,weblogic.rmi.spi.InboundRequest,weblogic.common.internal.PeerInfoable,weblogic.rmi.spi.MsgInput,weblogic.rjvm.ClusterInfoable,weblogic.protocol.ServerChannelStream,weblogic.workarea.WorkContextInput {
+  private static final boolean DEBUG = false;
+
+  private static final java.lang.reflect.Method CLEAR_METHOD;
+
+  private static final java.lang.reflect.Field DATA_END_FLAG;
+
+  private static final java.lang.reflect.Field BLOCK_DATA_IS;
+
+  private static final java.lang.reflect.Field BLOCK_DATA_IS_END;
+
+  private static final java.lang.reflect.Field BLOCK_DATA_IS_POS;
+
+  private static final java.lang.reflect.Field BLOCK_DATA_IS_UNREAD;
+
+  private static final java.lang.reflect.Field PEEK_IS;
+
+  private static final java.lang.reflect.Field PEEK_IS_PEEKB;
+
+  private static final boolean OBJECT_INPUT_STREAM_ACCESSIBLE_USING_REFLECTION;
+
+  private static final java.lang.Object[] NULL_ARGS;
+
+  public static final java.util.HashMap PRIMITIVE_MAP;
+
+  private static final weblogic.diagnostics.debug.DebugLogger debugMessaging;
+
+  static final long OLD_EJBEXCEPTION_SVUID = -9219910240172116449l;
+
+  private static final weblogic.security.acl.internal.AuthenticatedSubject kernelID;
+
+  private weblogic.rjvm.ConnectionManager connectionManager;
+
+  private final weblogic.rjvm.InboundMsgAbbrev abbrevs;
+
+  private weblogic.rjvm.MsgAbbrevJVMConnection connection;
+
+  private weblogic.rmi.extensions.server.RuntimeMethodDescriptor methodDescriptor;
+
+  final weblogic.rjvm.JVMMessage header;
+
+  private int responseId;
+
+  private weblogic.security.acl.internal.AuthenticatedUser user;
+
+  final weblogic.rmi.provider.BasicServiceContextList contexts;
+
+  private java.lang.String codebase;
+
+  private int immutableNum;
+
+  private weblogic.rjvm.ClassTableEntry lastCTE;
+
+  private java.io.ObjectInputStream objectStream;
+
+  private boolean methodInited;
+
+  private static java.lang.reflect.Method getClearMethod();
+    Code:
+       0: ldc_w         #1                  // class java/io/ObjectInputStream
+       3: ldc           #2                  // String clear
+       5: iconst_0
+       6: anewarray     #3                  // class java/lang/Class
+       9: invokevirtual #4                  // Method java/lang/Class.getDeclaredMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      12: astore_0
+      13: aload_0
+      14: iconst_1
+      15: invokevirtual #5                  // Method java/lang/reflect/Method.setAccessible:(Z)V
+      18: aload_0
+      19: areturn
+      20: astore_0
+      21: ldc           #7                  // String \'clear()\' not initialized
+      23: aload_0
+      24: invokestatic  #8                  // Method weblogic/rjvm/RJVMLogger.logDebug2:(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/lang/String;
+      27: pop
+      28: aconst_null
+      29: areturn
+    Exception table:
+       from    to  target type
+           0    19    20   Class java/lang/Exception
+
+  private static java.lang.reflect.Field getField(java.lang.Class, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #9                  // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       5: astore_2
+       6: aload_2
+       7: iconst_1
+       8: invokevirtual #10                 // Method java/lang/reflect/Field.setAccessible:(Z)V
+      11: aload_2
+      12: areturn
+      13: astore_2
+      14: new           #11                 // class java/lang/StringBuilder
+      17: dup
+      18: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+      21: ldc           #13                 // String \'
+      23: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      26: aload_0
+      27: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+      30: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: ldc           #16                 // String .
+      35: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      38: aload_1
+      39: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      42: ldc           #17                 // String \' field not initialized
+      44: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: invokevirtual #18                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      50: aload_2
+      51: invokestatic  #8                  // Method weblogic/rjvm/RJVMLogger.logDebug2:(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/lang/String;
+      54: pop
+      55: aconst_null
+      56: areturn
+    Exception table:
+       from    to  target type
+           0    12    13   Class java/lang/Exception
+
+  private static java.lang.reflect.Field getField(java.lang.reflect.Field, java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_0
+       7: invokevirtual #19                 // Method java/lang/reflect/Field.getType:()Ljava/lang/Class;
+      10: aload_1
+      11: invokevirtual #9                  // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      14: astore_2
+      15: aload_2
+      16: iconst_1
+      17: invokevirtual #10                 // Method java/lang/reflect/Field.setAccessible:(Z)V
+      20: aload_2
+      21: areturn
+      22: astore_2
+      23: new           #11                 // class java/lang/StringBuilder
+      26: dup
+      27: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+      30: ldc           #13                 // String \'
+      32: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      35: aload_0
+      36: invokevirtual #20                 // Method java/lang/reflect/Field.getName:()Ljava/lang/String;
+      39: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      42: ldc           #16                 // String .
+      44: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: aload_1
+      48: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: ldc           #17                 // String \' field not initialized
+      53: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: invokevirtual #18                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      59: aload_2
+      60: invokestatic  #8                  // Method weblogic/rjvm/RJVMLogger.logDebug2:(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/lang/String;
+      63: pop
+      64: aconst_null
+      65: areturn
+    Exception table:
+       from    to  target type
+           6    21    22   Class java/lang/Exception
+
+  weblogic.rjvm.MsgAbbrevInputStream(weblogic.rjvm.ConnectionManager) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method weblogic/utils/io/ChunkedObjectInputStream."<init>":()V
+       4: aload_0
+       5: new           #22                 // class weblogic/rmi/provider/BasicServiceContextList
+       8: dup
+       9: invokespecial #23                 // Method weblogic/rmi/provider/BasicServiceContextList."<init>":()V
+      12: putfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      15: aload_0
+      16: iconst_0
+      17: putfield      #25                 // Field immutableNum:I
+      20: aload_0
+      21: iconst_0
+      22: putfield      #26                 // Field methodInited:Z
+      25: aload_0
+      26: new           #27                 // class weblogic/rjvm/MsgAbbrevInputStream$NestedObjectInputStream
+      29: dup
+      30: aload_0
+      31: aload_0
+      32: aconst_null
+      33: invokespecial #28                 // Method weblogic/rjvm/MsgAbbrevInputStream$NestedObjectInputStream."<init>":(Lweblogic/rjvm/MsgAbbrevInputStream;Ljava/io/InputStream;Lweblogic/rjvm/MsgAbbrevInputStream$1;)V
+      36: putfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      39: aload_0
+      40: invokestatic  #30                 // Method weblogic/rmi/utils/io/RemoteObjectReplacer.getReplacer:()Lweblogic/utils/io/Replacer;
+      43: invokevirtual #31                 // Method setReplacer:(Lweblogic/utils/io/Replacer;)V
+      46: aload_0
+      47: aload_1
+      48: putfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      51: aload_0
+      52: new           #33                 // class weblogic/rjvm/JVMMessage
+      55: dup
+      56: invokespecial #34                 // Method weblogic/rjvm/JVMMessage."<init>":()V
+      59: putfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      62: aload_0
+      63: new           #36                 // class weblogic/rjvm/InboundMsgAbbrev
+      66: dup
+      67: invokespecial #37                 // Method weblogic/rjvm/InboundMsgAbbrev."<init>":()V
+      70: putfield      #38                 // Field abbrevs:Lweblogic/rjvm/InboundMsgAbbrev;
+      73: return
+
+  void init(weblogic.utils.io.Chunk, weblogic.rjvm.MsgAbbrevJVMConnection) throws java.lang.ClassNotFoundException, java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_4
+       3: invokespecial #39                 // Method weblogic/utils/io/ChunkedObjectInputStream.init:(Lweblogic/utils/io/Chunk;I)V
+       6: aload_0
+       7: aload_2
+       8: putfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+      11: aload_0
+      12: iconst_m1
+      13: putfield      #41                 // Field responseId:I
+      16: aload_0
+      17: aconst_null
+      18: putfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+      21: aload_0
+      22: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      25: aload_0
+      26: aload_2
+      27: invokevirtual #43                 // Method weblogic/rjvm/MsgAbbrevJVMConnection.getRemoteHeaderLength:()I
+      30: invokevirtual #44                 // Method weblogic/rjvm/JVMMessage.readHeader:(Lweblogic/utils/io/ChunkedDataInputStream;I)V
+      33: aload_0
+      34: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      37: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      40: ifnull        60
+      43: aload_0
+      44: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      47: aload_0
+      48: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      51: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      54: invokevirtual #46                 // Method weblogic/rjvm/RJVMImpl.getID:()Lweblogic/rjvm/JVMID;
+      57: putfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      60: aload_0
+      61: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      64: invokestatic  #48                 // Method weblogic/rjvm/JVMID.localID:()Lweblogic/rjvm/JVMID;
+      67: putfield      #49                 // Field weblogic/rjvm/JVMMessage.dest:Lweblogic/rjvm/JVMID;
+      70: getstatic     #50                 // Field weblogic/kernel/KernelStatus.DEBUG:Z
+      73: ifeq          85
+      76: getstatic     #51                 // Field debugMessaging:Lweblogic/diagnostics/debug/DebugLogger;
+      79: invokevirtual #52                 // Method weblogic/diagnostics/debug/DebugLogger.isDebugEnabled:()Z
+      82: ifeq          85
+      85: aload_0
+      86: aload_0
+      87: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      90: getfield      #53                 // Field weblogic/rjvm/JVMMessage.abbrevOffset:I
+      93: invokevirtual #54                 // Method mark:(I)V
+      96: aload_0
+      97: aload_0
+      98: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+     101: getfield      #53                 // Field weblogic/rjvm/JVMMessage.abbrevOffset:I
+     104: aload_0
+     105: invokevirtual #55                 // Method pos:()I
+     108: isub
+     109: i2l
+     110: invokevirtual #56                 // Method skip:(J)J
+     113: pop2
+     114: aload_2
+     115: aload_0
+     116: invokevirtual #57                 // Method weblogic/rjvm/MsgAbbrevJVMConnection.readMsgAbbrevs:(Lweblogic/rjvm/MsgAbbrevInputStream;)V
+     119: aload_0
+     120: invokevirtual #58                 // Method reset:()V
+     123: invokestatic  #48                 // Method weblogic/rjvm/JVMID.localID:()Lweblogic/rjvm/JVMID;
+     126: aload_0
+     127: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+     130: getfield      #49                 // Field weblogic/rjvm/JVMMessage.dest:Lweblogic/rjvm/JVMID;
+     133: invokevirtual #59                 // Method weblogic/rjvm/JVMID.equals:(Ljava/lang/Object;)Z
+     136: ifeq          162
+     139: aload_0
+     140: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+     143: bipush        8
+     145: invokevirtual #60                 // Method weblogic/rjvm/JVMMessage.getFlag:(I)Z
+     148: ifne          158
+     151: aload_0
+     152: invokespecial #61                 // Method read81Contexts:()V
+     155: goto          162
+     158: aload_0
+     159: invokevirtual #62                 // Method readExtendedContexts:()V
+     162: return
+
+  void setConnectionManager(weblogic.rjvm.ConnectionManager);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       5: return
+
+  private final void read81Contexts() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+       4: iconst_2
+       5: invokevirtual #60                 // Method weblogic/rjvm/JVMMessage.getFlag:(I)Z
+       8: ifeq          23
+      11: aload_0
+      12: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      15: iconst_0
+      16: aload_0
+      17: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+      20: invokevirtual #64                 // Method weblogic/rmi/provider/BasicServiceContextList.setContextData:(ILjava/lang/Object;)V
+      23: aload_0
+      24: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      27: iconst_4
+      28: invokevirtual #60                 // Method weblogic/rjvm/JVMMessage.getFlag:(I)Z
+      31: ifeq          46
+      34: aload_0
+      35: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      38: iconst_4
+      39: aload_0
+      40: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+      43: invokevirtual #64                 // Method weblogic/rmi/provider/BasicServiceContextList.setContextData:(ILjava/lang/Object;)V
+      46: return
+
+  final void readExtendedContexts() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #65                 // Method read:()I
+       4: istore_1
+       5: iconst_0
+       6: istore_2
+       7: iload_2
+       8: iload_1
+       9: if_icmpge     66
+      12: aload_0
+      13: invokevirtual #66                 // Method readBoolean:()Z
+      16: istore_3
+      17: iload_3
+      18: ifeq          33
+      21: aload_0
+      22: invokevirtual #67                 // Method readImmutable:()Ljava/lang/Object;
+      25: checkcast     #68                 // class weblogic/rmi/spi/ServiceContext
+      28: astore        4
+      30: goto          42
+      33: aload_0
+      34: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+      37: checkcast     #68                 // class weblogic/rmi/spi/ServiceContext
+      40: astore        4
+      42: aload         4
+      44: ifnull        56
+      47: aload_0
+      48: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      51: aload         4
+      53: invokevirtual #69                 // Method weblogic/rmi/provider/BasicServiceContextList.setContext:(Lweblogic/rmi/spi/ServiceContext;)V
+      56: goto          60
+      59: astore_3
+      60: iinc          2, 1
+      63: goto          7
+      66: return
+    Exception table:
+       from    to  target type
+          12    56    59   Class java/lang/ClassNotFoundException
+
+  public weblogic.workarea.WorkContext readContext() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokevirtual #71                 // Method readASCII:()Ljava/lang/String;
+       4: aload_0
+       5: invokevirtual #72                 // Method getCodebase:()Ljava/lang/String;
+       8: invokestatic  #73                 // Method weblogic/rmi/utils/Utilities.loadClass:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Class;
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #74                 // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+      16: checkcast     #75                 // class weblogic/workarea/WorkContext
+      19: astore_2
+      20: aload_2
+      21: aload_0
+      22: invokeinterface #76,  2           // InterfaceMethod weblogic/workarea/WorkContext.readContext:(Lweblogic/workarea/WorkContextInput;)V
+      27: aload_2
+      28: areturn
+      29: astore_2
+      30: new           #78                 // class java/io/NotSerializableException
+      33: dup
+      34: ldc           #79                 // String WorkContext must have a public no-arg constructor
+      36: invokespecial #80                 // Method java/io/NotSerializableException."<init>":(Ljava/lang/String;)V
+      39: aload_2
+      40: invokevirtual #81                 // Method java/io/NotSerializableException.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      43: checkcast     #82                 // class java/io/IOException
+      46: athrow
+      47: astore_2
+      48: new           #78                 // class java/io/NotSerializableException
+      51: dup
+      52: ldc           #79                 // String WorkContext must have a public no-arg constructor
+      54: invokespecial #80                 // Method java/io/NotSerializableException."<init>":(Ljava/lang/String;)V
+      57: aload_2
+      58: invokevirtual #81                 // Method java/io/NotSerializableException.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      61: checkcast     #82                 // class java/io/IOException
+      64: athrow
+    Exception table:
+       from    to  target type
+          12    28    29   Class java/lang/InstantiationException
+          12    28    47   Class java/lang/IllegalAccessException
+
+  public weblogic.rjvm.ReplyStream getResponseStream() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokespecial #84                 // Method getMsgAbbrevOutputStream:()Lweblogic/rjvm/MsgAbbrevOutputStream;
+       4: areturn
+
+  private weblogic.rjvm.MsgAbbrevOutputStream getMsgAbbrevOutputStream() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       4: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+       7: ifnull        58
+      10: aload_0
+      11: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      14: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      17: invokevirtual #46                 // Method weblogic/rjvm/RJVMImpl.getID:()Lweblogic/rjvm/JVMID;
+      20: aload_0
+      21: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      24: getfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      27: invokevirtual #59                 // Method weblogic/rjvm/JVMID.equals:(Ljava/lang/Object;)Z
+      30: ifeq          58
+      33: aload_0
+      34: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      37: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      40: aload_0
+      41: invokevirtual #85                 // Method getServerChannel:()Lweblogic/protocol/ServerChannel;
+      44: aload_0
+      45: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      48: getfield      #86                 // Field weblogic/rjvm/JVMMessage.QOS:B
+      51: invokevirtual #87                 // Method weblogic/rjvm/RJVMImpl.getResponseStream:(Lweblogic/protocol/ServerChannel;B)Lweblogic/rjvm/MsgAbbrevOutputStream;
+      54: astore_1
+      55: goto          88
+      58: invokestatic  #88                 // Method weblogic/rjvm/RJVMManager.getRJVMManager:()Lweblogic/rjvm/RJVMManager;
+      61: aload_0
+      62: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      65: getfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      68: invokevirtual #89                 // Method weblogic/rjvm/RJVMManager.findOrCreateRemote:(Lweblogic/rjvm/JVMID;)Lweblogic/rjvm/RJVMImpl;
+      71: astore_2
+      72: aload_2
+      73: aload_0
+      74: invokevirtual #85                 // Method getServerChannel:()Lweblogic/protocol/ServerChannel;
+      77: aload_0
+      78: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      81: getfield      #86                 // Field weblogic/rjvm/JVMMessage.QOS:B
+      84: invokevirtual #87                 // Method weblogic/rjvm/RJVMImpl.getResponseStream:(Lweblogic/protocol/ServerChannel;B)Lweblogic/rjvm/MsgAbbrevOutputStream;
+      87: astore_1
+      88: aload_1
+      89: aload_0
+      90: getfield      #41                 // Field responseId:I
+      93: invokevirtual #90                 // Method weblogic/rjvm/MsgAbbrevOutputStream.setReplyID:(I)V
+      96: aload_1
+      97: aload_0
+      98: getfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+     101: invokevirtual #91                 // Method weblogic/rjvm/MsgAbbrevOutputStream.setUser:(Lweblogic/security/acl/internal/AuthenticatedUser;)V
+     104: aload_1
+     105: areturn
+
+  weblogic.rjvm.JVMMessage getMessageHeader();
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+       4: areturn
+
+  void setResponseId(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #41                 // Field responseId:I
+       5: return
+
+  public weblogic.rjvm.RJVM getOrigin();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       4: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+       7: ifnull        41
+      10: aload_0
+      11: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      14: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      17: invokevirtual #46                 // Method weblogic/rjvm/RJVMImpl.getID:()Lweblogic/rjvm/JVMID;
+      20: aload_0
+      21: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      24: getfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      27: invokevirtual #59                 // Method weblogic/rjvm/JVMID.equals:(Ljava/lang/Object;)Z
+      30: ifeq          41
+      33: aload_0
+      34: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      37: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      40: areturn
+      41: invokestatic  #88                 // Method weblogic/rjvm/RJVMManager.getRJVMManager:()Lweblogic/rjvm/RJVMManager;
+      44: aload_0
+      45: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+      48: getfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      51: invokevirtual #92                 // Method weblogic/rjvm/RJVMManager.findRemote:(Lweblogic/rjvm/JVMID;)Lweblogic/rjvm/RJVMImpl;
+      54: areturn
+
+  public weblogic.protocol.Protocol getProtocol();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: invokevirtual #93                 // Method weblogic/rjvm/MsgAbbrevJVMConnection.getProtocol:()Lweblogic/protocol/Protocol;
+       7: areturn
+
+  public weblogic.protocol.ServerChannel getServerChannel();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: invokevirtual #94                 // Method weblogic/rjvm/MsgAbbrevJVMConnection.getChannel:()Lweblogic/protocol/ServerChannel;
+       7: areturn
+
+  public weblogic.rjvm.MsgAbbrevJVMConnection getConnection();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: areturn
+
+  public weblogic.security.subject.AbstractSubject getSubject();
+    Code:
+       0: getstatic     #95                 // Field kernelID:Lweblogic/security/acl/internal/AuthenticatedSubject;
+       3: aload_0
+       4: getfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+       7: invokestatic  #96                 // Method weblogic/security/service/SecurityServiceManager.getSealedSubjectFromWire:(Lweblogic/security/acl/internal/AuthenticatedSubject;Lweblogic/security/acl/internal/AuthenticatedUser;)Lweblogic/security/acl/internal/AuthenticatedSubject;
+      10: areturn
+
+  weblogic.security.acl.internal.AuthenticatedUser getAuthenticatedUser();
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+       4: areturn
+
+  void setAuthenticatedUser(weblogic.security.acl.internal.AuthenticatedUser);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+       5: return
+
+  public java.lang.Object getTxContext();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+       4: iconst_0
+       5: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+       8: areturn
+
+  weblogic.rjvm.InboundMsgAbbrev getAbbrevs();
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field abbrevs:Lweblogic/rjvm/InboundMsgAbbrev;
+       4: areturn
+
+  public java.lang.String getCodebase();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       4: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+       7: ifnonnull     12
+      10: aconst_null
+      11: areturn
+      12: aload_0
+      13: getfield      #98                 // Field codebase:Ljava/lang/String;
+      16: ifnonnull     42
+      19: aload_0
+      20: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      23: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      26: astore_1
+      27: aload_0
+      28: aload_1
+      29: aload_0
+      30: invokevirtual #99                 // Method getConnection:()Lweblogic/rjvm/MsgAbbrevJVMConnection;
+      33: invokevirtual #93                 // Method weblogic/rjvm/MsgAbbrevJVMConnection.getProtocol:()Lweblogic/protocol/Protocol;
+      36: invokevirtual #100                // Method weblogic/rjvm/RJVMImpl.getCodebase:(Lweblogic/protocol/Protocol;)Ljava/lang/String;
+      39: putfield      #98                 // Field codebase:Ljava/lang/String;
+      42: aload_0
+      43: getfield      #98                 // Field codebase:Ljava/lang/String;
+      46: areturn
+
+  public weblogic.security.service.ContextHandler getContextHandler();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: invokevirtual #101                // Method weblogic/rjvm/MsgAbbrevJVMConnection.getContextHandler:()Lweblogic/security/service/ContextHandler;
+       7: areturn
+
+  public final java.lang.Object getContext(int);
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+       4: iload_1
+       5: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+       8: areturn
+
+  public final boolean hasContext(int);
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+       4: iload_1
+       5: invokevirtual #102                // Method weblogic/rmi/provider/BasicServiceContextList.getContext:(I)Lweblogic/rmi/spi/ServiceContext;
+       8: ifnull        15
+      11: iconst_1
+      12: goto          16
+      15: iconst_0
+      16: ireturn
+
+  public void retrieveThreadLocalContext() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+       4: bipush        16
+       6: invokevirtual #60                 // Method weblogic/rjvm/JVMMessage.getFlag:(I)Z
+       9: ifeq          16
+      12: aload_0
+      13: invokevirtual #62                 // Method readExtendedContexts:()V
+      16: return
+
+  protected java.io.ObjectStreamClass readClassDescriptor() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #67                 // Method readImmutable:()Ljava/lang/Object;
+       5: checkcast     #103                // class weblogic/rjvm/ClassTableEntry
+       8: putfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      11: aload_0
+      12: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      15: getfield      #105                // Field weblogic/rjvm/ClassTableEntry.descriptor:Ljava/io/ObjectStreamClass;
+      18: areturn
+
+  protected java.lang.Class resolveClass(java.io.ObjectStreamClass) throws java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+       4: dup
+       5: astore_2
+       6: monitorenter
+       7: invokestatic  #106                // Method weblogic/rjvm/RJVMEnvironment.getEnvironment:()Lweblogic/rjvm/RJVMEnvironment;
+      10: invokevirtual #107                // Method weblogic/rjvm/RJVMEnvironment.getContextClassLoader:()Ljava/lang/ClassLoader;
+      13: astore_3
+      14: aload_0
+      15: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      18: getfield      #108                // Field weblogic/rjvm/ClassTableEntry.clz:Ljava/lang/Class;
+      21: ifnull        35
+      24: aload_0
+      25: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      28: getfield      #109                // Field weblogic/rjvm/ClassTableEntry.ccl:Ljava/lang/ClassLoader;
+      31: aload_3
+      32: if_acmpeq     121
+      35: aload_0
+      36: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      39: getfield      #105                // Field weblogic/rjvm/ClassTableEntry.descriptor:Ljava/io/ObjectStreamClass;
+      42: invokevirtual #110                // Method java/io/ObjectStreamClass.getName:()Ljava/lang/String;
+      45: astore        4
+      47: aload_0
+      48: invokespecial #111                // Method isPreDiabloPeer:()Z
+      51: ifeq          61
+      54: aload         4
+      56: invokestatic  #112                // Method weblogic/management/interop/JMXInteropHelper.getJMXInteropClassName:(Ljava/lang/String;)Ljava/lang/String;
+      59: astore        4
+      61: aload_0
+      62: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      65: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+      68: aload         4
+      70: invokevirtual #114                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      73: checkcast     #3                  // class java/lang/Class
+      76: putfield      #108                // Field weblogic/rjvm/ClassTableEntry.clz:Ljava/lang/Class;
+      79: aload_0
+      80: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      83: getfield      #108                // Field weblogic/rjvm/ClassTableEntry.clz:Ljava/lang/Class;
+      86: ifnonnull     113
+      89: aload_0
+      90: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      93: aload         4
+      95: aload_0
+      96: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      99: getfield      #115                // Field weblogic/rjvm/ClassTableEntry.annotation:Ljava/lang/String;
+     102: aload_0
+     103: invokevirtual #72                 // Method getCodebase:()Ljava/lang/String;
+     106: aload_3
+     107: invokestatic  #116                // Method weblogic/rmi/utils/Utilities.loadClass:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+     110: putfield      #108                // Field weblogic/rjvm/ClassTableEntry.clz:Ljava/lang/Class;
+     113: aload_0
+     114: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+     117: aload_3
+     118: putfield      #109                // Field weblogic/rjvm/ClassTableEntry.ccl:Ljava/lang/ClassLoader;
+     121: aload_0
+     122: aload_0
+     123: getfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+     126: getfield      #108                // Field weblogic/rjvm/ClassTableEntry.clz:Ljava/lang/Class;
+     129: putfield      #117                // Field lastClass:Ljava/lang/Class;
+     132: aload_2
+     133: monitorexit
+     134: goto          144
+     137: astore        5
+     139: aload_2
+     140: monitorexit
+     141: aload         5
+     143: athrow
+     144: aload_0
+     145: getfield      #117                // Field lastClass:Ljava/lang/Class;
+     148: areturn
+    Exception table:
+       from    to  target type
+           7   134   137   any
+         137   141   137   any
+
+  protected final java.lang.Class loadClass(java.lang.String, java.lang.String) throws java.lang.ClassNotFoundException;
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #72                 // Method getCodebase:()Ljava/lang/String;
+       6: invokestatic  #118                // Method weblogic/rmi/utils/Utilities.loadClass:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Class;
+       9: areturn
+
+  protected java.lang.Class resolveProxyClass(java.lang.String[]) throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokevirtual #119                // Method getPeerInfo:()Lweblogic/common/internal/PeerInfo;
+       4: astore_2
+       5: aconst_null
+       6: astore_3
+       7: aload_2
+       8: invokevirtual #120                // Method weblogic/common/internal/PeerInfo.getMajor:()I
+      11: bipush        8
+      13: if_icmpgt     68
+      16: aload_2
+      17: invokevirtual #120                // Method weblogic/common/internal/PeerInfo.getMajor:()I
+      20: bipush        8
+      22: if_icmpne     33
+      25: aload_2
+      26: invokevirtual #121                // Method weblogic/common/internal/PeerInfo.getServicePack:()I
+      29: iconst_2
+      30: if_icmpge     68
+      33: aload_2
+      34: invokevirtual #120                // Method weblogic/common/internal/PeerInfo.getMajor:()I
+      37: bipush        7
+      39: if_icmpne     50
+      42: aload_2
+      43: invokevirtual #121                // Method weblogic/common/internal/PeerInfo.getServicePack:()I
+      46: iconst_5
+      47: if_icmpge     68
+      50: aload_2
+      51: invokevirtual #120                // Method weblogic/common/internal/PeerInfo.getMajor:()I
+      54: bipush        6
+      56: if_icmpne     73
+      59: aload_2
+      60: invokevirtual #121                // Method weblogic/common/internal/PeerInfo.getServicePack:()I
+      63: bipush        7
+      65: if_icmplt     73
+      68: aload_0
+      69: invokevirtual #122                // Method readUTF:()Ljava/lang/String;
+      72: astore_3
+      73: invokestatic  #106                // Method weblogic/rjvm/RJVMEnvironment.getEnvironment:()Lweblogic/rjvm/RJVMEnvironment;
+      76: aload_1
+      77: aload_3
+      78: aload_0
+      79: invokevirtual #72                 // Method getCodebase:()Ljava/lang/String;
+      82: invokevirtual #123                // Method weblogic/rjvm/RJVMEnvironment.resolveProxyClass:([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Class;
+      85: areturn
+
+  public void close();
+    Code:
+       0: aload_0
+       1: invokespecial #124                // Method weblogic/utils/io/ChunkedObjectInputStream.close:()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #26                 // Field methodInited:Z
+       9: aload_0
+      10: getfield      #38                 // Field abbrevs:Lweblogic/rjvm/InboundMsgAbbrev;
+      13: invokevirtual #125                // Method weblogic/rjvm/InboundMsgAbbrev.reset:()V
+      16: aload_0
+      17: aconst_null
+      18: putfield      #117                // Field lastClass:Ljava/lang/Class;
+      21: aload_0
+      22: aconst_null
+      23: putfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+      26: aload_0
+      27: iconst_m1
+      28: putfield      #41                 // Field responseId:I
+      31: aload_0
+      32: aconst_null
+      33: putfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+      36: aload_0
+      37: iconst_0
+      38: putfield      #25                 // Field immutableNum:I
+      41: aload_0
+      42: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      45: invokevirtual #126                // Method weblogic/rmi/provider/BasicServiceContextList.reset:()V
+      48: aload_0
+      49: invokevirtual #127                // Method initNestedStream:()V
+      52: goto          65
+      55: astore_1
+      56: new           #128                // class java/lang/AssertionError
+      59: dup
+      60: aload_1
+      61: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      64: athrow
+      65: aload_0
+      66: aconst_null
+      67: putfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      70: aload_0
+      71: aconst_null
+      72: putfield      #104                // Field lastCTE:Lweblogic/rjvm/ClassTableEntry;
+      75: aload_0
+      76: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      79: aload_0
+      80: invokevirtual #131                // Method weblogic/rjvm/ConnectionManager.releaseInputStream:(Lweblogic/rjvm/MsgAbbrevInputStream;)V
+      83: return
+    Exception table:
+       from    to  target type
+          48    52    55   Class java/io/IOException
+
+  public java.lang.String toString();
+    Code:
+       0: new           #11                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #132                // String weblogic.rjvm.MsgAbbrevInputStream -
+       9: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #41                 // Field responseId:I
+      16: invokevirtual #133                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      19: ldc           #134                // String  from: \'
+      21: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      24: aload_0
+      25: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+      28: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+      31: invokevirtual #135                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      34: ldc           #136                // String \', user: \'
+      36: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload_0
+      40: getfield      #42                 // Field user:Lweblogic/security/acl/internal/AuthenticatedUser;
+      43: invokevirtual #135                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      46: ldc           #137                // String \', tx: \'
+      48: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: aload_0
+      52: invokevirtual #138                // Method getTxContext:()Ljava/lang/Object;
+      55: invokevirtual #135                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      58: ldc           #13                 // String \'
+      60: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: invokevirtual #18                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      66: areturn
+
+  public weblogic.rmi.spi.MsgInput getMsgInput();
+    Code:
+       0: aload_0
+       1: areturn
+
+  public boolean isCollocated();
+    Code:
+       0: invokestatic  #48                 // Method weblogic/rjvm/JVMID.localID:()Lweblogic/rjvm/JVMID;
+       3: aload_0
+       4: getfield      #35                 // Field header:Lweblogic/rjvm/JVMMessage;
+       7: getfield      #47                 // Field weblogic/rjvm/JVMMessage.src:Lweblogic/rjvm/JVMID;
+      10: invokevirtual #59                 // Method weblogic/rjvm/JVMID.equals:(Ljava/lang/Object;)Z
+      13: ireturn
+
+  public weblogic.rmi.spi.EndPoint getEndPoint();
+    Code:
+       0: aload_0
+       1: invokevirtual #139                // Method getOrigin:()Lweblogic/rjvm/RJVM;
+       4: areturn
+
+  public weblogic.rmi.extensions.server.RuntimeMethodDescriptor getRuntimeMethodDescriptor(weblogic.rmi.internal.RuntimeDescriptor) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field methodInited:Z
+       4: ifne          60
+       7: aload_0
+       8: aload_0
+       9: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      12: bipush        6
+      14: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+      17: checkcast     #140                // class weblogic/rmi/extensions/server/RuntimeMethodDescriptor
+      20: putfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      23: aload_0
+      24: getfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      27: ifnonnull     41
+      30: aload_0
+      31: aload_0
+      32: invokevirtual #67                 // Method readImmutable:()Ljava/lang/Object;
+      35: checkcast     #140                // class weblogic/rmi/extensions/server/RuntimeMethodDescriptor
+      38: putfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      41: aload_0
+      42: aload_0
+      43: getfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      46: aload_1
+      47: invokeinterface #141,  2          // InterfaceMethod weblogic/rmi/extensions/server/RuntimeMethodDescriptor.getCanonical:(Lweblogic/rmi/internal/RuntimeDescriptor;)Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      52: putfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      55: aload_0
+      56: iconst_1
+      57: putfield      #26                 // Field methodInited:Z
+      60: aload_0
+      61: getfield      #130                // Field methodDescriptor:Lweblogic/rmi/extensions/server/RuntimeMethodDescriptor;
+      64: areturn
+
+  public java.lang.Object getReplicaInfo() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+       4: iconst_3
+       5: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+       8: ifnonnull     23
+      11: aload_0
+      12: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      15: iconst_3
+      16: aload_0
+      17: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+      20: invokevirtual #64                 // Method weblogic/rmi/provider/BasicServiceContextList.setContextData:(ILjava/lang/Object;)V
+      23: aload_0
+      24: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      27: iconst_3
+      28: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+      31: areturn
+      32: astore_1
+      33: new           #128                // class java/lang/AssertionError
+      36: dup
+      37: aload_1
+      38: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      41: athrow
+    Exception table:
+       from    to  target type
+           0    31    32   Class java/lang/ClassNotFoundException
+
+  public java.lang.Object getActivationID() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+       4: iconst_2
+       5: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+       8: ifnonnull     23
+      11: aload_0
+      12: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      15: iconst_2
+      16: aload_0
+      17: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+      20: invokevirtual #64                 // Method weblogic/rmi/provider/BasicServiceContextList.setContextData:(ILjava/lang/Object;)V
+      23: aload_0
+      24: getfield      #24                 // Field contexts:Lweblogic/rmi/provider/BasicServiceContextList;
+      27: iconst_2
+      28: invokevirtual #97                 // Method weblogic/rmi/provider/BasicServiceContextList.getContextData:(I)Ljava/lang/Object;
+      31: areturn
+      32: astore_1
+      33: new           #128                // class java/lang/AssertionError
+      36: dup
+      37: aload_1
+      38: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      41: athrow
+    Exception table:
+       from    to  target type
+           0    31    32   Class java/lang/ClassNotFoundException
+
+  public weblogic.common.internal.PeerInfo getPeerInfo();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       4: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+       7: invokevirtual #142                // Method weblogic/rjvm/RJVMImpl.getPeerInfo:()Lweblogic/common/internal/PeerInfo;
+      10: areturn
+
+  public weblogic.rjvm.ClusterInfo getClusterInfo();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: invokevirtual #143                // Method weblogic/rjvm/MsgAbbrevJVMConnection.getClusterInfo:()Lweblogic/rjvm/ClusterInfo;
+       7: areturn
+
+  public weblogic.rmi.spi.OutboundResponse getOutboundResponse() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokespecial #84                 // Method getMsgAbbrevOutputStream:()Lweblogic/rjvm/MsgAbbrevOutputStream;
+       4: areturn
+
+  public java.security.cert.X509Certificate[] getCertificateChain();
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field connection:Lweblogic/rjvm/MsgAbbrevJVMConnection;
+       4: invokevirtual #144                // Method weblogic/rjvm/MsgAbbrevJVMConnection.getJavaCertChain:()[Ljava/security/cert/X509Certificate;
+       7: areturn
+
+  public final java.lang.Object readObjectWL() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: areturn
+
+  public final java.lang.Object readObject() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokespecial #111                // Method isPreDiabloPeer:()Z
+       4: ifeq          12
+       7: aload_0
+       8: invokevirtual #145                // Method readObjectFromPreDiabloPeer:()Ljava/lang/Object;
+      11: areturn
+      12: aload_0
+      13: invokespecial #146                // Method weblogic/utils/io/ChunkedObjectInputStream.readObject:()Ljava/lang/Object;
+      16: areturn
+
+  private boolean isPreDiabloPeer();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field connectionManager:Lweblogic/rjvm/ConnectionManager;
+       4: getfield      #45                 // Field weblogic/rjvm/ConnectionManager.thisRJVM:Lweblogic/rjvm/RJVMImpl;
+       7: astore_1
+       8: aload_1
+       9: ifnull        19
+      12: aload_1
+      13: invokevirtual #147                // Method weblogic/rjvm/RJVMImpl.isPreDiablo:()Z
+      16: goto          20
+      19: iconst_1
+      20: ireturn
+
+  public final java.lang.String readString() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #148                // Method readByte:()B
+       4: istore_1
+       5: iload_1
+       6: bipush        112
+       8: if_icmpne     13
+      11: aconst_null
+      12: areturn
+      13: aload_0
+      14: invokevirtual #122                // Method readUTF:()Ljava/lang/String;
+      17: areturn
+
+  public final java.util.Date readDate() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: checkcast     #149                // class java/util/Date
+       7: areturn
+       8: astore_1
+       9: new           #128                // class java/lang/AssertionError
+      12: dup
+      13: ldc           #150                // String Couldn\'t find class
+      15: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      18: aload_1
+      19: invokevirtual #151                // Method java/lang/AssertionError.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      22: checkcast     #152                // class java/lang/Error
+      25: athrow
+    Exception table:
+       from    to  target type
+           0     7     8   Class java/lang/ClassNotFoundException
+
+  public final java.util.ArrayList readArrayList() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: checkcast     #153                // class java/util/ArrayList
+       7: areturn
+
+  public final java.util.Properties readProperties() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: checkcast     #154                // class java/util/Properties
+       7: areturn
+       8: astore_1
+       9: new           #128                // class java/lang/AssertionError
+      12: dup
+      13: ldc           #150                // String Couldn\'t find class
+      15: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      18: aload_1
+      19: invokevirtual #151                // Method java/lang/AssertionError.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      22: checkcast     #152                // class java/lang/Error
+      25: athrow
+    Exception table:
+       from    to  target type
+           0     7     8   Class java/lang/ClassNotFoundException
+
+  public final byte[] readBytes() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: checkcast     #155                // class "[B"
+       7: checkcast     #155                // class "[B"
+      10: areturn
+      11: astore_1
+      12: new           #128                // class java/lang/AssertionError
+      15: dup
+      16: ldc           #150                // String Couldn\'t find class
+      18: invokespecial #129                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      21: aload_1
+      22: invokevirtual #151                // Method java/lang/AssertionError.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      25: checkcast     #152                // class java/lang/Error
+      28: athrow
+    Exception table:
+       from    to  target type
+           0    10    11   Class java/lang/ClassNotFoundException
+
+  public final java.lang.Object[] readArrayOfObjects() throws java.io.IOException, java.lang.ClassNotFoundException;
+    Code:
+       0: aload_0
+       1: invokevirtual #63                 // Method readObject:()Ljava/lang/Object;
+       4: checkcast     #156                // class "[Ljava/lang/Object;"
+       7: checkcast     #156                // class "[Ljava/lang/Object;"
+      10: areturn
+
+  public java.lang.Object readImmutable() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #157                // Method readLength:()I
+       4: istore_1
+       5: aload_0
+       6: getfield      #38                 // Field abbrevs:Lweblogic/rjvm/InboundMsgAbbrev;
+       9: invokevirtual #158                // Method weblogic/rjvm/InboundMsgAbbrev.getAbbrev:()Ljava/lang/Object;
+      12: astore_2
+      13: aload_0
+      14: dup
+      15: getfield      #25                 // Field immutableNum:I
+      18: dup_x1
+      19: iconst_1
+      20: iadd
+      21: putfield      #25                 // Field immutableNum:I
+      24: iload_1
+      25: if_icmpge     39
+      28: aload_0
+      29: getfield      #38                 // Field abbrevs:Lweblogic/rjvm/InboundMsgAbbrev;
+      32: invokevirtual #158                // Method weblogic/rjvm/InboundMsgAbbrev.getAbbrev:()Ljava/lang/Object;
+      35: astore_2
+      36: goto          13
+      39: aload_2
+      40: areturn
+
+  public java.lang.String readAbbrevString() throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: invokevirtual #67                 // Method readImmutable:()Ljava/lang/Object;
+       4: checkcast     #159                // class java/lang/String
+       7: areturn
+
+  protected final void initNestedStream() throws java.io.IOException;
+    Code:
+       0: getstatic     #160                // Field OBJECT_INPUT_STREAM_ACCESSIBLE_USING_REFLECTION:Z
+       3: ifne          23
+       6: aload_0
+       7: new           #27                 // class weblogic/rjvm/MsgAbbrevInputStream$NestedObjectInputStream
+      10: dup
+      11: aload_0
+      12: aload_0
+      13: aconst_null
+      14: invokespecial #28                 // Method weblogic/rjvm/MsgAbbrevInputStream$NestedObjectInputStream."<init>":(Lweblogic/rjvm/MsgAbbrevInputStream;Ljava/io/InputStream;Lweblogic/rjvm/MsgAbbrevInputStream$1;)V
+      17: putfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      20: goto          115
+      23: getstatic     #161                // Field CLEAR_METHOD:Ljava/lang/reflect/Method;
+      26: aload_0
+      27: getfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      30: getstatic     #162                // Field NULL_ARGS:[Ljava/lang/Object;
+      33: invokevirtual #163                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      36: pop
+      37: getstatic     #164                // Field DATA_END_FLAG:Ljava/lang/reflect/Field;
+      40: aload_0
+      41: getfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      44: iconst_0
+      45: invokevirtual #165                // Method java/lang/reflect/Field.setBoolean:(Ljava/lang/Object;Z)V
+      48: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      51: aload_0
+      52: getfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      55: invokevirtual #167                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      58: astore_1
+      59: getstatic     #168                // Field PEEK_IS:Ljava/lang/reflect/Field;
+      62: aload_1
+      63: invokevirtual #167                // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      66: astore_2
+      67: getstatic     #169                // Field BLOCK_DATA_IS_END:Ljava/lang/reflect/Field;
+      70: aload_1
+      71: iconst_0
+      72: invokevirtual #170                // Method java/lang/reflect/Field.setInt:(Ljava/lang/Object;I)V
+      75: getstatic     #171                // Field BLOCK_DATA_IS_POS:Ljava/lang/reflect/Field;
+      78: aload_1
+      79: iconst_0
+      80: invokevirtual #170                // Method java/lang/reflect/Field.setInt:(Ljava/lang/Object;I)V
+      83: getstatic     #172                // Field BLOCK_DATA_IS_UNREAD:Ljava/lang/reflect/Field;
+      86: aload_1
+      87: iconst_0
+      88: invokevirtual #170                // Method java/lang/reflect/Field.setInt:(Ljava/lang/Object;I)V
+      91: getstatic     #173                // Field PEEK_IS_PEEKB:Ljava/lang/reflect/Field;
+      94: aload_2
+      95: iconst_m1
+      96: invokevirtual #170                // Method java/lang/reflect/Field.setInt:(Ljava/lang/Object;I)V
+      99: goto          115
+     102: astore_1
+     103: new           #82                 // class java/io/IOException
+     106: dup
+     107: aload_1
+     108: invokevirtual #174                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+     111: invokespecial #175                // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+     114: athrow
+     115: return
+    Exception table:
+       from    to  target type
+          23    99   102   Class java/lang/Exception
+
+  public java.io.ObjectInputStream getInputStream();
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: invokestatic  #176                // Method weblogic/utils/Debug.assertion:(Z)V
+      15: aload_0
+      16: getfield      #29                 // Field objectStream:Ljava/io/ObjectInputStream;
+      19: areturn
+
+  static {};
+    Code:
+       0: invokestatic  #177                // Method getClearMethod:()Ljava/lang/reflect/Method;
+       3: putstatic     #161                // Field CLEAR_METHOD:Ljava/lang/reflect/Method;
+       6: ldc_w         #1                  // class java/io/ObjectInputStream
+       9: ldc           #178                // String defaultDataEnd
+      11: invokestatic  #179                // Method getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      14: putstatic     #164                // Field DATA_END_FLAG:Ljava/lang/reflect/Field;
+      17: ldc_w         #1                  // class java/io/ObjectInputStream
+      20: ldc           #180                // String bin
+      22: invokestatic  #179                // Method getField:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      25: putstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      28: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      31: ldc           #181                // String end
+      33: invokestatic  #182                // Method getField:(Ljava/lang/reflect/Field;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      36: putstatic     #169                // Field BLOCK_DATA_IS_END:Ljava/lang/reflect/Field;
+      39: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      42: ldc           #183                // String pos
+      44: invokestatic  #182                // Method getField:(Ljava/lang/reflect/Field;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      47: putstatic     #171                // Field BLOCK_DATA_IS_POS:Ljava/lang/reflect/Field;
+      50: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      53: ldc           #184                // String unread
+      55: invokestatic  #182                // Method getField:(Ljava/lang/reflect/Field;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      58: putstatic     #172                // Field BLOCK_DATA_IS_UNREAD:Ljava/lang/reflect/Field;
+      61: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      64: ldc           #185                // String in
+      66: invokestatic  #182                // Method getField:(Ljava/lang/reflect/Field;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      69: putstatic     #168                // Field PEEK_IS:Ljava/lang/reflect/Field;
+      72: getstatic     #168                // Field PEEK_IS:Ljava/lang/reflect/Field;
+      75: ldc           #186                // String peekb
+      77: invokestatic  #182                // Method getField:(Ljava/lang/reflect/Field;Ljava/lang/String;)Ljava/lang/reflect/Field;
+      80: putstatic     #173                // Field PEEK_IS_PEEKB:Ljava/lang/reflect/Field;
+      83: getstatic     #161                // Field CLEAR_METHOD:Ljava/lang/reflect/Method;
+      86: ifnull        129
+      89: getstatic     #164                // Field DATA_END_FLAG:Ljava/lang/reflect/Field;
+      92: ifnull        129
+      95: getstatic     #166                // Field BLOCK_DATA_IS:Ljava/lang/reflect/Field;
+      98: ifnull        129
+     101: getstatic     #169                // Field BLOCK_DATA_IS_END:Ljava/lang/reflect/Field;
+     104: ifnull        129
+     107: getstatic     #171                // Field BLOCK_DATA_IS_POS:Ljava/lang/reflect/Field;
+     110: ifnull        129
+     113: getstatic     #168                // Field PEEK_IS:Ljava/lang/reflect/Field;
+     116: ifnull        129
+     119: getstatic     #173                // Field PEEK_IS_PEEKB:Ljava/lang/reflect/Field;
+     122: ifnull        129
+     125: iconst_1
+     126: goto          130
+     129: iconst_0
+     130: putstatic     #160                // Field OBJECT_INPUT_STREAM_ACCESSIBLE_USING_REFLECTION:Z
+     133: iconst_0
+     134: anewarray     #187                // class java/lang/Object
+     137: putstatic     #162                // Field NULL_ARGS:[Ljava/lang/Object;
+     140: new           #188                // class java/util/HashMap
+     143: dup
+     144: bipush        31
+     146: invokespecial #189                // Method java/util/HashMap."<init>":(I)V
+     149: putstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     152: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     155: getstatic     #190                // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+     158: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     161: getstatic     #190                // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+     164: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     167: pop
+     168: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     171: getstatic     #192                // Field java/lang/Byte.TYPE:Ljava/lang/Class;
+     174: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     177: getstatic     #192                // Field java/lang/Byte.TYPE:Ljava/lang/Class;
+     180: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     183: pop
+     184: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     187: getstatic     #193                // Field java/lang/Long.TYPE:Ljava/lang/Class;
+     190: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     193: getstatic     #193                // Field java/lang/Long.TYPE:Ljava/lang/Class;
+     196: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     199: pop
+     200: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     203: getstatic     #194                // Field java/lang/Float.TYPE:Ljava/lang/Class;
+     206: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     209: getstatic     #194                // Field java/lang/Float.TYPE:Ljava/lang/Class;
+     212: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     215: pop
+     216: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     219: getstatic     #195                // Field java/lang/Double.TYPE:Ljava/lang/Class;
+     222: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     225: getstatic     #195                // Field java/lang/Double.TYPE:Ljava/lang/Class;
+     228: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     231: pop
+     232: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     235: getstatic     #196                // Field java/lang/Short.TYPE:Ljava/lang/Class;
+     238: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     241: getstatic     #196                // Field java/lang/Short.TYPE:Ljava/lang/Class;
+     244: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     247: pop
+     248: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     251: getstatic     #197                // Field java/lang/Character.TYPE:Ljava/lang/Class;
+     254: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     257: getstatic     #197                // Field java/lang/Character.TYPE:Ljava/lang/Class;
+     260: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     263: pop
+     264: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     267: getstatic     #198                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     270: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     273: getstatic     #198                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     276: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     279: pop
+     280: getstatic     #113                // Field PRIMITIVE_MAP:Ljava/util/HashMap;
+     283: getstatic     #199                // Field java/lang/Void.TYPE:Ljava/lang/Class;
+     286: invokevirtual #15                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     289: getstatic     #199                // Field java/lang/Void.TYPE:Ljava/lang/Class;
+     292: invokevirtual #191                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     295: pop
+     296: ldc           #200                // String DebugMessaging
+     298: invokestatic  #201                // Method weblogic/diagnostics/debug/DebugLogger.getDebugLogger:(Ljava/lang/String;)Lweblogic/diagnostics/debug/DebugLogger;
+     301: putstatic     #51                 // Field debugMessaging:Lweblogic/diagnostics/debug/DebugLogger;
+     304: invokestatic  #202                // Method weblogic/security/service/PrivilegedActions.getKernelIdentityAction:()Ljava/security/PrivilegedAction;
+     307: invokestatic  #203                // Method java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;
+     310: checkcast     #204                // class weblogic/security/acl/internal/AuthenticatedSubject
+     313: putstatic     #95                 // Field kernelID:Lweblogic/security/acl/internal/AuthenticatedSubject;
+     316: return
+}

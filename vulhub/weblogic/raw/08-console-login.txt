@@ -1,0 +1,41 @@
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Date: Wed, 30 Dec 2026 11:08:41 GMT
+Pragma: no-cache
+Content-Length: 3162
+Content-Type: text/html; charset=UTF-8
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: ADMINCONSOLESESSION=Sp8Vr0mZ02nn51SCVJGHjg9V1ZDgYb1vNprK954QJ1LzQ8SJHv6J!1738280635; path=/; HttpOnly
+Content-Language: en-US
+X-Powered-By: Servlet/2.5 JSP/2.1
+
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
+<title>Oracle WebLogic Server Administration Console</title>
+<link rel="stylesheet" type="text/css" href="/console/framework/skins/wlsconsole/css/general.css" >
+<link rel="stylesheet" type="text/css" href="/console/framework/skins/wlsconsole/css/window.css" >
+<link rel="stylesheet" type="text/css" href="/console/css/login.css" >
+
+<script type="text/javascript">
+  // Disable frame hijacking  
+  if (top != self) top.location.href = location.href;
+</script>
+
+<style type="text/css">
+html {
+    background-color: #185E87;
+}
+</style>
+</head>
+<body onload="document.loginData.j_username.focus();">
+  <div id="top">

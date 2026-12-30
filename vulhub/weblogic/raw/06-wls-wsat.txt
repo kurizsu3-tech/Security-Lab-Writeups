@@ -1,0 +1,32 @@
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 10:25:34 GMT
+Content-Length: 841
+Content-Type: text/html; charset=utf-8
+X-Powered-By: Servlet/2.5 JSP/2.1
+
+<html>
+<head><title>
+Web Services
+</title></head>
+<body>
+<h1>Web Services</h1>
+<table width='100%' border='1'>
+<tr>
+<td>
+Endpoint
+</td>
+<td>
+Information
+</td>
+</tr>
+<tr>
+<td>
+<table border="0"><tr><td>Service Name:</td><td>{http://schemas.xmlsoap.org/ws/2004/10/wsat}WSAT10Service</td></tr><tr><td>Port Name:</td><td>{http://schemas.xmlsoap.org/ws/2004/10/wsat}CoordinatorPortTypePort</td></tr></table>
+</td>
+<td>
+<table border="0"><tr><td>Address:</td><td>http://192.168.56.1:7001/wls-wsat/CoordinatorPortType</td></tr><tr><td>WSDL:</td><td><a href="http://192.168.56.1:7001/wls-wsat/CoordinatorPortType?wsdl">http://192.168.56.1:7001/wls-wsat/CoordinatorPortType?wsdl</a></td></tr><tr><td>Implementation class:</td><td>weblogic.wsee.wstx.wsat.v10.endpoint.CoordinatorPortTypePortImpl</td></tr></table>
+</td>
+</tr>
+</table>
+</body>
+</html>

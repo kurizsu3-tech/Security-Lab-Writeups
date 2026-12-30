@@ -1,0 +1,45 @@
+# 取证时间 2026-12-30 11:13:48 UTC，经 docker exec / docker logs，只读
+
+## ls -la /tmp/
+total 32
+drwxrwxrwt 1 root root 4096 Dec 30 10:39 .
+drwxr-xr-x 1 root root 4096 Dec 30 09:57 ..
+drwxr-xr-x 3 root root 4096 May 16  2016 bea1061393648233859820.tmp
+-rw-r--r-- 1 root root  376 May 16  2016 cookie.txt
+-rw-r----- 1 root root    0 Dec 30 10:51 d19-success
+drwxr-xr-x 1 root root 4096 Dec 30 05:14 hsperfdata_root
+drwxr-xr-x 2 root root 4096 May 16  2016 packages
+drwxr-x--- 3 root root 4096 May 16  2016 wlstTemproot
+
+## stat /tmp/d19-success
+  File: '/tmp/d19-success'
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 57h/87d	Inode: 254367      Links: 1
+Access: (0640/-rw-r-----)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-30 10:51:05.912926403 +0000
+Modify: 2026-12-30 10:51:05.912926403 +0000
+Change: 2026-12-30 10:51:05.912926403 +0000
+ Birth: -
+
+## 容器内 id / date / uname
+uid=0(root) gid=0(root) groups=0(root)
+Wed Dec 30 11:13:49 UTC 2026
+Linux 5f7726a3a9a4 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+## 1 号进程 /proc/1/status 前六行
+Name:	startWebLogic.s
+Umask:	0037
+State:	S (sleeping)
+Tgid:	1
+Ngid:	0
+Pid:	1
+---cmdline---
+/bin/sh /root/Oracle/Middleware/user_projects/domains/base_domain/bin/startWebLogic.sh 
+
+## Java 版本
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+
+## /tmp/d19-success 内容（0 字节，预期为空）
+[cat rc=0]

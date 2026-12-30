@@ -1,0 +1,280 @@
+.
+.
+JAVA Memory arguments: -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m
+.
+WLS Start Mode=Development
+.
+CLASSPATH=/root/Oracle/Middleware/patch_wls1036/profiles/default/sys_manifest_classpath/weblogic_patch.jar:/root/jdk/jdk1.6.0_45/lib/tools.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic_sp.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.jar:/root/Oracle/Middleware/modules/features/weblogic.server.modules_10.3.6.0.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/webservices.jar:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/lib/ant-all.jar:/root/Oracle/Middleware/modules/net.sf.antcontrib_1.1.0.0_1-0b2/lib/ant-contrib.jar:/root/Oracle/Middleware/wlserver_10.3/common/derby/lib/derbyclient.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/xqrl.jar
+.
+PATH=/root/Oracle/Middleware/wlserver_10.3/server/bin:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/bin:/root/jdk/jdk1.6.0_45/jre/bin:/root/jdk/jdk1.6.0_45/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/Oracle/Middleware/oracle_common/common/bin:/root/Oracle/Middleware/wlserver_10.3/common/bin:/root/Oracle/Middleware/user_projects/domains/base_domain/bin
+.
+***************************************************
+*  To start WebLogic Server, use a username and   *
+*  password assigned to an admin-level user.  For *
+*  server administration, use the WebLogic Server *
+*  console at http://hostname:port/console        *
+***************************************************
+starting weblogic with Java version:
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+Starting WLS with line:
+/root/jdk/jdk1.6.0_45/bin/java -client   -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m -Dweblogic.Name=AdminServer -Djava.security.policy=/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.policy  -Xverify:none  -da -Dplatform.home=/root/Oracle/Middleware/wlserver_10.3 -Dwls.home=/root/Oracle/Middleware/wlserver_10.3/server -Dweblogic.home=/root/Oracle/Middleware/wlserver_10.3/server   -Dweblogic.management.discover=true  -Dwlw.iterativeDev= -Dwlw.testConsole= -Dwlw.logErrorsToConsole= -Dweblogic.ext.dirs=/root/Oracle/Middleware/patch_wls1036/profiles/default/sysext_manifest_classpath  weblogic.Server
+<Dec 29, 2026 5:40:34 AM UTC> <Info> <Security> <BEA-090905> <Disabling CryptoJ JCE Provider self-integrity check for better startup performance. To enable this check, specify -Dweblogic.security.allowCryptoJDefaultJCEVerification=true> 
+<Dec 29, 2026 5:40:34 AM UTC> <Info> <Security> <BEA-090906> <Changing the default Random Number Generator in RSA CryptoJ from ECDRBG to FIPS186PRNG. To disable this change, specify -Dweblogic.security.allowCryptoJDefaultPRNG=true> 
+<Dec 29, 2026 5:40:34 AM UTC> <Info> <WebLogicServer> <BEA-000377> <Starting WebLogic Server with Java HotSpot(TM) 64-Bit Server VM Version 20.45-b01 from Sun Microsystems Inc.> 
+<Dec 29, 2026 5:40:34 AM UTC> <Info> <Management> <BEA-141107> <Version: WebLogic Server 10.3.6.0  Tue Nov 15 08:52:36 PST 2011 1441050 > 
+<Dec 29, 2026 5:40:34 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 5:40:34 AM UTC> <Info> <WorkManager> <BEA-002900> <Initializing self-tuning thread pool> 
+<Dec 29, 2026 5:40:34 AM UTC> <Notice> <Log Management> <BEA-170019> <The server log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log is opened. All server side log events will be written to this file.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <Security> <BEA-090082> <Security initializing using security realm myrealm.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STANDBY> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <Log Management> <BEA-170027> <The Server has established connection with the Domain level Diagnostic Service successfully.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to ADMIN> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RESUMING> 
+<Dec 29, 2026 5:40:35 AM UTC> <Warning> <Server> <BEA-002611> <Hostname "localhost", maps to multiple IP addresses: 127.0.0.1, 0:0:0:0:0:0:0:1> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default" is now listening on 172.19.0.2:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[1]" is now listening on 127.0.0.1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[2]" is now listening on 0:0:0:0:0:0:0:1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000331> <Started WebLogic Admin Server "AdminServer" for domain "base_domain" running in Development Mode> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RUNNING> 
+<Dec 29, 2026 5:40:35 AM UTC> <Notice> <WebLogicServer> <BEA-000360> <Server started in RUNNING mode> 
+.
+.
+JAVA Memory arguments: -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m
+.
+WLS Start Mode=Development
+.
+CLASSPATH=/root/Oracle/Middleware/patch_wls1036/profiles/default/sys_manifest_classpath/weblogic_patch.jar:/root/jdk/jdk1.6.0_45/lib/tools.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic_sp.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.jar:/root/Oracle/Middleware/modules/features/weblogic.server.modules_10.3.6.0.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/webservices.jar:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/lib/ant-all.jar:/root/Oracle/Middleware/modules/net.sf.antcontrib_1.1.0.0_1-0b2/lib/ant-contrib.jar:/root/Oracle/Middleware/wlserver_10.3/common/derby/lib/derbyclient.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/xqrl.jar
+.
+PATH=/root/Oracle/Middleware/wlserver_10.3/server/bin:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/bin:/root/jdk/jdk1.6.0_45/jre/bin:/root/jdk/jdk1.6.0_45/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/Oracle/Middleware/oracle_common/common/bin:/root/Oracle/Middleware/wlserver_10.3/common/bin:/root/Oracle/Middleware/user_projects/domains/base_domain/bin
+.
+***************************************************
+*  To start WebLogic Server, use a username and   *
+*  password assigned to an admin-level user.  For *
+*  server administration, use the WebLogic Server *
+*  console at http://hostname:port/console        *
+***************************************************
+starting weblogic with Java version:
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+Starting WLS with line:
+/root/jdk/jdk1.6.0_45/bin/java -client   -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m -Dweblogic.Name=AdminServer -Djava.security.policy=/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.policy  -Xverify:none  -da -Dplatform.home=/root/Oracle/Middleware/wlserver_10.3 -Dwls.home=/root/Oracle/Middleware/wlserver_10.3/server -Dweblogic.home=/root/Oracle/Middleware/wlserver_10.3/server   -Dweblogic.management.discover=true  -Dwlw.iterativeDev= -Dwlw.testConsole= -Dwlw.logErrorsToConsole= -Dweblogic.ext.dirs=/root/Oracle/Middleware/patch_wls1036/profiles/default/sysext_manifest_classpath  weblogic.Server
+<Dec 29, 2026 6:31:58 AM UTC> <Info> <Security> <BEA-090905> <Disabling CryptoJ JCE Provider self-integrity check for better startup performance. To enable this check, specify -Dweblogic.security.allowCryptoJDefaultJCEVerification=true> 
+<Dec 29, 2026 6:31:58 AM UTC> <Info> <Security> <BEA-090906> <Changing the default Random Number Generator in RSA CryptoJ from ECDRBG to FIPS186PRNG. To disable this change, specify -Dweblogic.security.allowCryptoJDefaultPRNG=true> 
+<Dec 29, 2026 6:31:58 AM UTC> <Info> <WebLogicServer> <BEA-000377> <Starting WebLogic Server with Java HotSpot(TM) 64-Bit Server VM Version 20.45-b01 from Sun Microsystems Inc.> 
+<Dec 29, 2026 6:31:58 AM UTC> <Info> <Management> <BEA-141107> <Version: WebLogic Server 10.3.6.0  Tue Nov 15 08:52:36 PST 2011 1441050 > 
+<Dec 29, 2026 6:31:58 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 6:31:58 AM UTC> <Info> <WorkManager> <BEA-002900> <Initializing self-tuning thread pool> 
+<Dec 29, 2026 6:31:58 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 6:31:58 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log00001. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log.> 
+<Dec 29, 2026 6:31:58 AM UTC> <Notice> <Log Management> <BEA-170019> <The server log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log is opened. All server side log events will be written to this file.> 
+<Dec 29, 2026 6:31:59 AM UTC> <Notice> <Security> <BEA-090082> <Security initializing using security realm myrealm.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STANDBY> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log00001. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <Log Management> <BEA-170027> <The Server has established connection with the Domain level Diagnostic Service successfully.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to ADMIN> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RESUMING> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default" is now listening on 172.19.0.2:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[1]" is now listening on 127.0.0.1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[2]" is now listening on 0:0:0:0:0:0:0:1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 6:32:00 AM UTC> <Warning> <Server> <BEA-002611> <Hostname "localhost", maps to multiple IP addresses: 127.0.0.1, 0:0:0:0:0:0:0:1> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000331> <Started WebLogic Admin Server "AdminServer" for domain "base_domain" running in Development Mode> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RUNNING> 
+<Dec 29, 2026 6:32:00 AM UTC> <Notice> <WebLogicServer> <BEA-000360> <Server started in RUNNING mode> 
+.
+.
+JAVA Memory arguments: -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m
+.
+WLS Start Mode=Development
+.
+CLASSPATH=/root/Oracle/Middleware/patch_wls1036/profiles/default/sys_manifest_classpath/weblogic_patch.jar:/root/jdk/jdk1.6.0_45/lib/tools.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic_sp.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.jar:/root/Oracle/Middleware/modules/features/weblogic.server.modules_10.3.6.0.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/webservices.jar:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/lib/ant-all.jar:/root/Oracle/Middleware/modules/net.sf.antcontrib_1.1.0.0_1-0b2/lib/ant-contrib.jar:/root/Oracle/Middleware/wlserver_10.3/common/derby/lib/derbyclient.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/xqrl.jar
+.
+PATH=/root/Oracle/Middleware/wlserver_10.3/server/bin:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/bin:/root/jdk/jdk1.6.0_45/jre/bin:/root/jdk/jdk1.6.0_45/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/Oracle/Middleware/oracle_common/common/bin:/root/Oracle/Middleware/wlserver_10.3/common/bin:/root/Oracle/Middleware/user_projects/domains/base_domain/bin
+.
+***************************************************
+*  To start WebLogic Server, use a username and   *
+*  password assigned to an admin-level user.  For *
+*  server administration, use the WebLogic Server *
+*  console at http://hostname:port/console        *
+***************************************************
+starting weblogic with Java version:
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+Starting WLS with line:
+/root/jdk/jdk1.6.0_45/bin/java -client   -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m -Dweblogic.Name=AdminServer -Djava.security.policy=/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.policy  -Xverify:none  -da -Dplatform.home=/root/Oracle/Middleware/wlserver_10.3 -Dwls.home=/root/Oracle/Middleware/wlserver_10.3/server -Dweblogic.home=/root/Oracle/Middleware/wlserver_10.3/server   -Dweblogic.management.discover=true  -Dwlw.iterativeDev= -Dwlw.testConsole= -Dwlw.logErrorsToConsole= -Dweblogic.ext.dirs=/root/Oracle/Middleware/patch_wls1036/profiles/default/sysext_manifest_classpath  weblogic.Server
+<Dec 29, 2026 7:42:27 AM UTC> <Info> <Security> <BEA-090905> <Disabling CryptoJ JCE Provider self-integrity check for better startup performance. To enable this check, specify -Dweblogic.security.allowCryptoJDefaultJCEVerification=true> 
+<Dec 29, 2026 7:42:27 AM UTC> <Info> <Security> <BEA-090906> <Changing the default Random Number Generator in RSA CryptoJ from ECDRBG to FIPS186PRNG. To disable this change, specify -Dweblogic.security.allowCryptoJDefaultPRNG=true> 
+<Dec 29, 2026 7:42:27 AM UTC> <Info> <WebLogicServer> <BEA-000377> <Starting WebLogic Server with Java HotSpot(TM) 64-Bit Server VM Version 20.45-b01 from Sun Microsystems Inc.> 
+<Dec 29, 2026 7:42:27 AM UTC> <Info> <Management> <BEA-141107> <Version: WebLogic Server 10.3.6.0  Tue Nov 15 08:52:36 PST 2011 1441050 > 
+<Dec 29, 2026 7:42:28 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 7:42:28 AM UTC> <Info> <WorkManager> <BEA-002900> <Initializing self-tuning thread pool> 
+<Dec 29, 2026 7:42:28 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 7:42:28 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log00002. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log.> 
+<Dec 29, 2026 7:42:28 AM UTC> <Notice> <Log Management> <BEA-170019> <The server log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log is opened. All server side log events will be written to this file.> 
+<Dec 29, 2026 7:42:28 AM UTC> <Notice> <Security> <BEA-090082> <Security initializing using security realm myrealm.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STANDBY> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log00002. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <Log Management> <BEA-170027> <The Server has established connection with the Domain level Diagnostic Service successfully.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to ADMIN> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RESUMING> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default" is now listening on 172.19.0.2:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[1]" is now listening on 127.0.0.1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[2]" is now listening on 0:0:0:0:0:0:0:1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:42:29 AM UTC> <Warning> <Server> <BEA-002611> <Hostname "localhost", maps to multiple IP addresses: 127.0.0.1, 0:0:0:0:0:0:0:1> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000331> <Started WebLogic Admin Server "AdminServer" for domain "base_domain" running in Development Mode> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RUNNING> 
+<Dec 29, 2026 7:42:29 AM UTC> <Notice> <WebLogicServer> <BEA-000360> <Server started in RUNNING mode> 
+.
+.
+JAVA Memory arguments: -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m
+.
+WLS Start Mode=Development
+.
+CLASSPATH=/root/Oracle/Middleware/patch_wls1036/profiles/default/sys_manifest_classpath/weblogic_patch.jar:/root/jdk/jdk1.6.0_45/lib/tools.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic_sp.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.jar:/root/Oracle/Middleware/modules/features/weblogic.server.modules_10.3.6.0.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/webservices.jar:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/lib/ant-all.jar:/root/Oracle/Middleware/modules/net.sf.antcontrib_1.1.0.0_1-0b2/lib/ant-contrib.jar:/root/Oracle/Middleware/wlserver_10.3/common/derby/lib/derbyclient.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/xqrl.jar
+.
+PATH=/root/Oracle/Middleware/wlserver_10.3/server/bin:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/bin:/root/jdk/jdk1.6.0_45/jre/bin:/root/jdk/jdk1.6.0_45/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/Oracle/Middleware/oracle_common/common/bin:/root/Oracle/Middleware/wlserver_10.3/common/bin:/root/Oracle/Middleware/user_projects/domains/base_domain/bin
+.
+***************************************************
+*  To start WebLogic Server, use a username and   *
+*  password assigned to an admin-level user.  For *
+*  server administration, use the WebLogic Server *
+*  console at http://hostname:port/console        *
+***************************************************
+starting weblogic with Java version:
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+Starting WLS with line:
+/root/jdk/jdk1.6.0_45/bin/java -client   -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m -Dweblogic.Name=AdminServer -Djava.security.policy=/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.policy  -Xverify:none  -da -Dplatform.home=/root/Oracle/Middleware/wlserver_10.3 -Dwls.home=/root/Oracle/Middleware/wlserver_10.3/server -Dweblogic.home=/root/Oracle/Middleware/wlserver_10.3/server   -Dweblogic.management.discover=true  -Dwlw.iterativeDev= -Dwlw.testConsole= -Dwlw.logErrorsToConsole= -Dweblogic.ext.dirs=/root/Oracle/Middleware/patch_wls1036/profiles/default/sysext_manifest_classpath  weblogic.Server
+<Dec 29, 2026 7:48:10 AM UTC> <Info> <Security> <BEA-090905> <Disabling CryptoJ JCE Provider self-integrity check for better startup performance. To enable this check, specify -Dweblogic.security.allowCryptoJDefaultJCEVerification=true> 
+<Dec 29, 2026 7:48:10 AM UTC> <Info> <Security> <BEA-090906> <Changing the default Random Number Generator in RSA CryptoJ from ECDRBG to FIPS186PRNG. To disable this change, specify -Dweblogic.security.allowCryptoJDefaultPRNG=true> 
+<Dec 29, 2026 7:48:10 AM UTC> <Info> <WebLogicServer> <BEA-000377> <Starting WebLogic Server with Java HotSpot(TM) 64-Bit Server VM Version 20.45-b01 from Sun Microsystems Inc.> 
+<Dec 29, 2026 7:48:10 AM UTC> <Info> <Management> <BEA-141107> <Version: WebLogic Server 10.3.6.0  Tue Nov 15 08:52:36 PST 2011 1441050 > 
+<Dec 29, 2026 7:48:11 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 7:48:11 AM UTC> <Info> <WorkManager> <BEA-002900> <Initializing self-tuning thread pool> 
+<Dec 29, 2026 7:48:11 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 7:48:11 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log00003. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log.> 
+<Dec 29, 2026 7:48:11 AM UTC> <Notice> <Log Management> <BEA-170019> <The server log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log is opened. All server side log events will be written to this file.> 
+<Dec 29, 2026 7:48:11 AM UTC> <Notice> <Security> <BEA-090082> <Security initializing using security realm myrealm.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STANDBY> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log00003. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <Log Management> <BEA-170027> <The Server has established connection with the Domain level Diagnostic Service successfully.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to ADMIN> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RESUMING> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default" is now listening on 172.19.0.2:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[1]" is now listening on 127.0.0.1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Warning> <Server> <BEA-002611> <Hostname "localhost", maps to multiple IP addresses: 127.0.0.1, 0:0:0:0:0:0:0:1> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[2]" is now listening on 0:0:0:0:0:0:0:1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000331> <Started WebLogic Admin Server "AdminServer" for domain "base_domain" running in Development Mode> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RUNNING> 
+<Dec 29, 2026 7:48:12 AM UTC> <Notice> <WebLogicServer> <BEA-000360> <Server started in RUNNING mode> 
+.
+.
+JAVA Memory arguments: -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m
+.
+WLS Start Mode=Development
+.
+CLASSPATH=/root/Oracle/Middleware/patch_wls1036/profiles/default/sys_manifest_classpath/weblogic_patch.jar:/root/jdk/jdk1.6.0_45/lib/tools.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic_sp.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.jar:/root/Oracle/Middleware/modules/features/weblogic.server.modules_10.3.6.0.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/webservices.jar:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/lib/ant-all.jar:/root/Oracle/Middleware/modules/net.sf.antcontrib_1.1.0.0_1-0b2/lib/ant-contrib.jar:/root/Oracle/Middleware/wlserver_10.3/common/derby/lib/derbyclient.jar:/root/Oracle/Middleware/wlserver_10.3/server/lib/xqrl.jar
+.
+PATH=/root/Oracle/Middleware/wlserver_10.3/server/bin:/root/Oracle/Middleware/modules/org.apache.ant_1.7.1/bin:/root/jdk/jdk1.6.0_45/jre/bin:/root/jdk/jdk1.6.0_45/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/Oracle/Middleware/oracle_common/common/bin:/root/Oracle/Middleware/wlserver_10.3/common/bin:/root/Oracle/Middleware/user_projects/domains/base_domain/bin
+.
+***************************************************
+*  To start WebLogic Server, use a username and   *
+*  password assigned to an admin-level user.  For *
+*  server administration, use the WebLogic Server *
+*  console at http://hostname:port/console        *
+***************************************************
+starting weblogic with Java version:
+java version "1.6.0_45"
+Java(TM) SE Runtime Environment (build 1.6.0_45-b06)
+Java HotSpot(TM) 64-Bit Server VM (build 20.45-b01, mixed mode)
+Starting WLS with line:
+/root/jdk/jdk1.6.0_45/bin/java -client   -Xms256m -Xmx512m -XX:CompileThreshold=8000 -XX:PermSize=128m  -XX:MaxPermSize=256m -Dweblogic.Name=AdminServer -Djava.security.policy=/root/Oracle/Middleware/wlserver_10.3/server/lib/weblogic.policy  -Xverify:none  -da -Dplatform.home=/root/Oracle/Middleware/wlserver_10.3 -Dwls.home=/root/Oracle/Middleware/wlserver_10.3/server -Dweblogic.home=/root/Oracle/Middleware/wlserver_10.3/server   -Dweblogic.management.discover=true  -Dwlw.iterativeDev= -Dwlw.testConsole= -Dwlw.logErrorsToConsole= -Dweblogic.ext.dirs=/root/Oracle/Middleware/patch_wls1036/profiles/default/sysext_manifest_classpath  weblogic.Server
+<Dec 30, 2026 5:14:27 AM UTC> <Info> <Security> <BEA-090905> <Disabling CryptoJ JCE Provider self-integrity check for better startup performance. To enable this check, specify -Dweblogic.security.allowCryptoJDefaultJCEVerification=true> 
+<Dec 30, 2026 5:14:27 AM UTC> <Info> <Security> <BEA-090906> <Changing the default Random Number Generator in RSA CryptoJ from ECDRBG to FIPS186PRNG. To disable this change, specify -Dweblogic.security.allowCryptoJDefaultPRNG=true> 
+<Dec 30, 2026 5:14:27 AM UTC> <Info> <WebLogicServer> <BEA-000377> <Starting WebLogic Server with Java HotSpot(TM) 64-Bit Server VM Version 20.45-b01 from Sun Microsystems Inc.> 
+<Dec 30, 2026 5:14:27 AM UTC> <Info> <Management> <BEA-141107> <Version: WebLogic Server 10.3.6.0  Tue Nov 15 08:52:36 PST 2011 1441050 > 
+<Dec 30, 2026 5:14:28 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 30, 2026 5:14:28 AM UTC> <Info> <WorkManager> <BEA-002900> <Initializing self-tuning thread pool> 
+<Dec 30, 2026 5:14:28 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 30, 2026 5:14:28 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log00004. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log.> 
+<Dec 30, 2026 5:14:28 AM UTC> <Notice> <Log Management> <BEA-170019> <The server log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/AdminServer.log is opened. All server side log events will be written to this file.> 
+<Dec 30, 2026 5:14:28 AM UTC> <Notice> <Security> <BEA-090082> <Security initializing using security realm myrealm.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STANDBY> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to STARTING> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <LoggingService> <BEA-320400> <The log file /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log will be rotated. Reopen the log file if tailing has stopped. This can happen on some platforms like Windows.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <LoggingService> <BEA-320401> <The log file has been rotated to /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log00004. Log messages will continue to be logged in /root/Oracle/Middleware/user_projects/domains/base_domain/servers/AdminServer/logs/base_domain.log.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <Log Management> <BEA-170027> <The Server has established connection with the Domain level Diagnostic Service successfully.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to ADMIN> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RESUMING> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default" is now listening on 172.19.0.2:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[1]" is now listening on 127.0.0.1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <Server> <BEA-002613> <Channel "Default[2]" is now listening on 0:0:0:0:0:0:0:1:7001 for protocols iiop, t3, ldap, snmp, http.> 
+<Dec 30, 2026 5:14:29 AM UTC> <Warning> <Server> <BEA-002611> <Hostname "localhost", maps to multiple IP addresses: 127.0.0.1, 0:0:0:0:0:0:0:1> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000331> <Started WebLogic Admin Server "AdminServer" for domain "base_domain" running in Development Mode> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000365> <Server state changed to RUNNING> 
+<Dec 30, 2026 5:14:29 AM UTC> <Notice> <WebLogicServer> <BEA-000360> <Server started in RUNNING mode> 
+<Dec 30, 2026 9:38:20 AM UTC> <Warning> <RMI> <BEA-080003> <RuntimeException thrown by rmi server: weblogic.common.internal.RMIBootServiceImpl.authenticate(Lweblogic.security.acl.UserInfo;)
+ java.lang.ClassCastException: com.sun.proxy.$Proxy57 cannot be cast to weblogic.rjvm.ClassTableEntry.
+java.lang.ClassCastException: com.sun.proxy.$Proxy57 cannot be cast to weblogic.rjvm.ClassTableEntry
+	at weblogic.rjvm.MsgAbbrevInputStream.readClassDescriptor(MsgAbbrevInputStream.java:405)
+	at weblogic.utils.io.ChunkedObjectInputStream$NestedObjectInputStream.readClassDescriptor(ChunkedObjectInputStream.java:278)
+	at java.io.ObjectInputStream.readNonProxyDesc(ObjectInputStream.java:1578)
+	at java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1494)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:1748)
+	Truncated. see log file for complete stacktrace
+> 
+<Dec 30, 2026 9:38:21 AM UTC> <Warning> <RMI> <BEA-080003> <RuntimeException thrown by rmi server: weblogic.common.internal.RMIBootServiceImpl.authenticate(Lweblogic.security.acl.UserInfo;)
+ java.lang.ClassCastException: com.sun.proxy.$Proxy57 cannot be cast to weblogic.rjvm.ClassTableEntry.
+java.lang.ClassCastException: com.sun.proxy.$Proxy57 cannot be cast to weblogic.rjvm.ClassTableEntry
+	at weblogic.rjvm.MsgAbbrevInputStream.readClassDescriptor(MsgAbbrevInputStream.java:405)
+	at weblogic.utils.io.ChunkedObjectInputStream$NestedObjectInputStream.readClassDescriptor(ChunkedObjectInputStream.java:278)
+	at java.io.ObjectInputStream.readNonProxyDesc(ObjectInputStream.java:1578)
+	at java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1494)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:1748)
+	Truncated. see log file for complete stacktrace
+> 
+<Dec 30, 2026 9:38:21 AM UTC> <Warning> <RMI> <BEA-080006> <Failed to associate the transaction context with the response while marshalling an exception to the client:
+ java.rmi.ConnectException: This RJVM has already been shutdown 1503149755270330151C:242.214.1.254R:-6952285771778131991S::base_domain:AdminServer.
+java.rmi.ConnectException: This RJVM has already been shutdown 1503149755270330151C:242.214.1.254R:-6952285771778131991S::base_domain:AdminServer
+	at weblogic.rjvm.RJVMImpl.getOutputStream(RJVMImpl.java:346)
+	at weblogic.rjvm.RJVMImpl.getResponseStream(RJVMImpl.java:717)
+	at weblogic.rjvm.MsgAbbrevInputStream.getMsgAbbrevOutputStream(MsgAbbrevInputStream.java:311)
+	at weblogic.rjvm.MsgAbbrevInputStream.getOutboundResponse(MsgAbbrevInputStream.java:568)
+	at weblogic.rmi.internal.BasicServerRef.postInvoke(BasicServerRef.java:718)
+	Truncated. see log file for complete stacktrace
+> 
+<Dec 30, 2026 9:50:56 AM UTC> <Error> <RJVM> <BEA-000503> <Incoming message header or abbreviation processing failed
+ java.lang.IllegalStateException: unread block data
+java.lang.IllegalStateException: unread block data
+	at java.io.ObjectInputStream$BlockDataInputStream.setBlockDataMode(ObjectInputStream.java:2399)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1359)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:1969)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:1893)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:1775)
+	Truncated. see log file for complete stacktrace
+> 
+<Dec 30, 2026 9:54:35 AM UTC> <Error> <RJVM> <BEA-000503> <Incoming message header or abbreviation processing failed
+ java.lang.IllegalStateException: unread block data
+java.lang.IllegalStateException: unread block data
+	at java.io.ObjectInputStream$BlockDataInputStream.setBlockDataMode(ObjectInputStream.java:2399)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1359)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:1969)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:1893)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:1775)
+	Truncated. see log file for complete stacktrace
+> 
+java.lang.NoSuchMethodException: <unbound>=XMLDecoder.start();
+Continuing ...
+java.io.IOException: Cannot run program "touch /tmp/d19-success": java.io.IOException: error=2, No such file or directory
+Continuing ...
