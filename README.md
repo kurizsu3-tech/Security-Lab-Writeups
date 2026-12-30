@@ -2,54 +2,77 @@
 
 面向 **渗透测试 / 安全服务** 方向的 Web 漏洞手动复现记录。
 
-在本地 DVWA、Pikachu 靶场和 PortSwigger Web Security Academy 上逐个复现漏洞，每篇都按 **源码定位 → 手工复现 → 绕过对比 → 成因分析 → 修复建议** 五步写，不贴完 payload 就结束。
+在本地 DVWA、Pikachu 靶场、PortSwigger Web Security Academy 和 Vulhub 的中间件靶场上逐个复现漏洞。Web 漏洞每篇按 **源码定位 → 手工复现 → 绕过对比 → 成因分析 → 修复建议** 五步写，中间件每篇按 **环境 → 指纹 → 利用 → 修复 → 检测** 五段写，都不贴完 payload 就结束。
 
-- **25 篇靶场文档**：DVWA 14 篇、Pikachu 2 篇、PortSwigger 25 个 Lab 的 9 篇复盘
+- **30 篇复现文档**：DVWA 14 篇、Pikachu 2 篇、PortSwigger 25 个 Lab 的 9 篇复盘、中间件 RCE 5 篇（Log4j2 / Shiro / Fastjson / Struts2 / Weblogic）
 - **全程手工**：Burp Suite 拦截改包，payload 自己构造，不用 sqlmap 一键出结果
 - **对照 Low / Medium**：同一漏洞的两个难度并排放，说明"过滤做了什么、为什么能被绕过"
 - **给出修复代码**：每篇结尾落到参数化查询、白名单、`escapeshellarg()` 这类具体写法
-- **外加两个方法论目录**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与报告模板
+- **证据可回查**：中间件五篇的请求 / 响应原文、容器日志、白盒源码按字节归档在各自的 `raw/`，README 里的结论能翻到出处
+- **另有三条线**：`ops/` 应急响应排查 SOP、`code-audit/` 白盒审计流程与修复对照、`scan/` + `reports/` + `baseline/` 的扫描、手验、报告与基线核查
 
-> 最近更新：2026-12-21 · 新增 `baseline/check.sh`（Linux 基线核查脚本 v1，15 项，彩色表 + JSON 导出；在 Kali、dvwa 两台机器上跑通）和 `baseline/raw/D13/`（两台机器的原始输出）；12-19 新增 `baseline/` 三份基线核查表（Linux 25 + Windows 10 + 中间件 15，共 50 项；陪练起草，未审）；12-16 新增 `reports/扫描报告-v1.md`（靶场扫描报告 v1，10 条详情 + 误报剔除；陪练起草，未审）和 `scan/D10/`（报告引用的原始证据）；12-14 新增 `scan/D08/`（DVWA / DC-1 / Pikachu 三份扫描原始结果 + 归档索引）；12-12 新增 `code-audit/fix-diff.md`（11 类漏洞的 Low vs Impossible 修复代码对照）、PortSwigger 7 篇补「卡点与失败记录」、DVWA 5 篇补具体改法代码、`scripts/` 两个可跑脚本
+> 本页只写「这里有什么」。做到哪一天、还欠什么，统一在 [PROGRESS.md](PROGRESS.md) 和 [`log/`](log/) 里维护。
 
 ## 能力快照
 
-- **能独立做**：DVWA / Pikachu / PortSwigger 上的 SQL 注入（含布尔、时间、带外盲注）、XSS（反射 / 存储 / DOM）、CSRF（含 token 绑定缺陷）、文件包含、文件上传、命令注入、SSRF、PHP 反序列化——全部手工复现，不靠 sqlmap 一键出结果。
-- **能写**：布尔盲注二分提取脚本（32 字符 242 请求）、纯 Python murmur3 的指纹脚本（免第三方库）；能按 Low / Impossible 对照写出具体修复代码。
-- **能讲**：每篇都有「卡点与失败记录」，能说清当时卡在哪、报错长什么样、最后怎么出来的。
+- **能独立做**：DVWA / Pikachu / PortSwigger 上的 SQL 注入（含布尔、时间、带外盲注）、XSS（反射 / 存储 / DOM）、CSRF（含 token 绑定缺陷）、文件包含、文件上传、命令注入、SSRF、PHP 反序列化——全部手工复现，不靠 sqlmap 一键出结果；中间件 RCE 五个（Log4j2 JNDI 注入、Shiro-550、Fastjson autoType、Struts2 S2-045、Weblogic XMLDecoder），payload 全部亲手发出；扫描器告警的手工验证（D09 手验 5 条，全为真）。
+- **能写**：布尔盲注二分提取脚本（32 字符 242 请求）、纯 Python murmur3 的指纹脚本（免第三方库）、Linux 基线核查脚本 `check.sh`（骨架和前 3 项亲手写，其余 12 项由陪练补）；能按 Low / Impossible 对照写出具体修复代码。
+- **能讲**：每篇都有「卡点与失败记录」，能说清当时卡在哪、报错长什么样、最后怎么出来的；反序列化和沙箱绕过的原理问答整理在 `notes/`，答错的题连同「当时错在哪」一起留着。
 
 ## 内容概览
 
-| 目录 | 主题 | 文档 | 关卡 / 说明 |
-|------|------|------|------|
-| [DVWA](dvwa/) | SQL 注入 / XSS / CSRF / 文件包含 / 文件上传 / 命令注入 / 暴力破解 | 14 | 16 |
-| [Pikachu](pikachu/) | SSRF / PHP 反序列化 / 文件包含 | 2 | — |
-| [PortSwigger](portswigger/) | CSRF 8 个 + SQL 注入 17 个 Lab 的通关复盘 | 9 | 25 |
-| [ops](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 | 命令清单可直接照做 |
-| [code-audit](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复代码对比 | 2 | 11 类漏洞 before/after |
-| [reports](reports/) | 靶场扫描报告：范围 / 方法 / 统计 / 详情 / 修复 | 1 | 10 条详情 + 误报剔除表 |
-| [baseline](baseline/) | 基线核查：Linux / Windows / 中间件 50 项核查表 + `check.sh` v1 | 3 份表 + 1 个脚本 | 15 项 Linux 检查在 Kali、dvwa 上跑通，两台各 PASS 5 / FAIL 10 |
+| 类别 | 目录 | 内容 | 规模 |
+|---|---|---|---|
+| 靶场复现 | [dvwa/](dvwa/) | SQL 注入 / XSS / CSRF / 文件包含 / 文件上传 / 命令注入 / 暴力破解 | 14 篇，16 关 |
+| 靶场复现 | [pikachu/](pikachu/) | SSRF / PHP 反序列化 / 文件包含 | 2 篇 |
+| 靶场复现 | [portswigger/](portswigger/) | CSRF 8 个 + SQL 注入 17 个 Lab 的通关复盘 | 9 篇，25 个 Lab |
+| 靶场复现 | [vulhub/](vulhub/) | 中间件 RCE：Log4j2 / Shiro / Fastjson / Struts2 / Weblogic | 5 篇，各带 `raw/` 证据 |
+| 报告与证据 | [scan/](scan/) | 扫描原始结果归档（D08 / D09 / D10）+ 误报分析 | 3 个证据目录 + 1 篇 |
+| 报告与证据 | [reports/](reports/) | 靶场扫描报告：范围 / 方法 / 统计 / 详情 / 修复 | 1 篇，10 条详情 + 误报剔除表 |
+| 报告与证据 | [baseline/](baseline/) | 基线核查：Linux / Windows / 中间件 50 项核查表 + `check.sh` v1 | 3 份表 + 1 个脚本 |
+| 方法论 | [ops/](ops/) | 应急响应：发现 → 隔离 → 取证 → 清除 → 加固 | 1 篇，命令清单可直接照做 |
+| 方法论 | [code-audit/](code-audit/) | PHP 白盒审计：sink → source 流程、报告模板、修复代码对比 | 2 篇，11 类漏洞 before / after |
+| 过程记录 | [log/](log/) | 每日记录：产出 / 卡点 / 明天第一件事 | 每天一篇 |
+| 过程记录 | [notes/](notes/) | 技术笔记：环境踩坑、原理问答 | 6 篇 |
+| 过程记录 | [matrix/](matrix/) | 25 篇库盘点与取舍（D2） | 1 篇 |
+| 计划与工具 | [plan/](plan/) | 8 周执行表、AI 教练规则、每日开工提示词、skill 原版 | 3 份文档 |
+| 计划与工具 | [env/](env/) | 靶场环境清单与踩坑 | 1 篇 |
+| 计划与工具 | [scripts/](scripts/) | 可直接运行的小工具，纯标准库 | 4 个 |
 
 ## 目录结构
 
 ```text
 .
-├── dvwa/                    # DVWA 靶场，按漏洞类型命名
-├── pikachu/                 # Pikachu 靶场
-├── portswigger/             # PortSwigger Academy 7 天通关复盘 + 速查表
+├── README.md                # 本页：仓库总览
+├── PROGRESS.md              # 8 周进度表 + 周历 + 每日 log 索引（进度的唯一真源）
+├── AGENTS.md                # 给 AI 编码工具的入口与规则
+├── LICENSE
+│
+├── dvwa/                    # DVWA 靶场，按漏洞类型命名（14 篇）
+├── pikachu/                 # Pikachu 靶场（2 篇）
+├── portswigger/             # PortSwigger Academy 7 天通关复盘 + 速查表（9 篇）
+├── vulhub/                  # 中间件漏洞复现（5 篇），每篇一个目录：README + raw/ 证据
+├── images/                  # dvwa / pikachu 文档里引用的截图
+│
+├── scan/                    # 扫描原始结果归档：D08 / D09 / D10 各一个目录 + 误报分析
+├── reports/                 # 扫描报告（证据来自 scan/）
+├── baseline/                # 基线核查：50 项核查表 + check.sh + raw/ 证据
+│
 ├── ops/                     # 应急响应排查 SOP（Linux 主机）
-├── code-audit/              # 代码审计流程 + 修复代码对比表
-├── scripts/                 # 可直接运行的小工具（盲注提取、指纹识别）
+├── code-audit/              # 代码审计流程 + 修复代码对照表
+├── scripts/                 # 可直接运行的小工具（4 个）
 ├── matrix/                  # 25 篇库盘点与取舍
-├── env/                     # 靶场环境清单与踩坑
-├── plan/                    # 8 周执行表、每日开工提示词、AI 教练规则、skill 原文
-├── scan/                    # 扫描原始结果归档（D08 起：DVWA / DC-1 / Pikachu）
-├── baseline/                # 基线核查：50 项核查表、check.sh v1、原始证据（D11 起）
-├── reports/ log/            # 扫描报告、每日记录
-└── README.md
+│
+├── log/                     # 每日记录：产出 / 卡点 / 明天第一件事
+├── notes/                   # 技术笔记：环境踩坑 + 原理问答
+├── plan/                    # 8 周执行表、AI 教练规则、每日提示词、skill 原版
+├── env/                     # 靶场环境清单与踩坑（网段、账号、端口）
+│
+├── .agents/skills/          # 陪练 skill（生效版，ZCode / MiniMax Code 自动加载）
+└── .zcode/agents/           # ZCode 的 subagent 配置
 ```
 
-文件命名统一为 `漏洞-难度.md`（如 `sqli-blind-low.md`），按文件名排序即按漏洞类型分组，同类漏洞的 Low / Medium 会挨在一起。
+`dvwa/`、`pikachu/` 的文件按 `漏洞-难度.md` 命名（如 `sqli-blind-low.md`），按文件名排序即按漏洞类型分组，同类漏洞的 Low / Medium 会挨在一起。
 
 ## DVWA
 
@@ -93,6 +116,33 @@
 
 另外还有一份跨 DBMS 的语法速查表（MySQL / MSSQL / Oracle / PostgreSQL 的注释、版本、拼接、延迟、报错注入写法对照）：[cheatsheet.md](portswigger/cheatsheet.md)。总目录见 [portswigger/README.md](portswigger/README.md)。
 
+## 中间件漏洞复现（vulhub/）
+
+靶场来自 [Vulhub](https://github.com/vulhub/vulhub)，在本机 Docker 里起。目录叫 `vulhub/` 是因为靶场来源——里面只有本仓库自己写的复现文档，Vulhub 工具本体不在仓库里。
+
+每篇固定五段——**环境 → 指纹 → 利用 → 修复 → 检测**——后面跟复现时间线；原始证据（请求 / 响应原文、容器日志、白盒源码、`javap` 输出）按字节原样存进各自的 `raw/`，索引在 `raw/evidence.md`。
+
+| 天 | 组件 · CVE | 文档 | 关键点 | 结果 |
+|---|---|---|---|---|
+| D15 | Log4j2 · CVE-2021-44228 | [log4j2/README.md](vulhub/log4j2/README.md) | `${jndi:` 注入，LDAP + HTTP 双服务下发 class；修复用 `formatMsgNoLookups` 实测 | RCE 打通（`/tmp/success` 落地） |
+| D16 | Shiro-550 · CVE-2016-4437 | [shiro/README.md](vulhub/shiro/README.md) | 默认密钥 + CommonsBeanutils1 链；密钥对照实验：默认 key 落地、错 key 无落地且带 `deleteMe` | RCE（root） |
+| D17 | Fastjson 1.2.24 · CVE-2017-18349 | [fastjson/README.md](vulhub/fastjson/README.md) | 根位置的 `@type` 被 `expectClass` 拦死，换到字段位置打通；JNDI 下半场复用 D15 的工具 | RCE（root） |
+| D18 | Struts2 S2-045 · CVE-2017-5638 | [s2-045/README.md](vulhub/s2-045/README.md) | `Content-Type` 里的 `%{}` 被求值；2.3.30 的访问检查规则逐条白盒核实，清名单换门卫后拿到回显 | RCE（root，回显 + 落地） |
+| D19 | Weblogic · CVE-2017-10271 | [weblogic/README.md](vulhub/weblogic/README.md) | `wls-wsat` 的 XMLDecoder，四发对照；指纹三层。同机的 CVE-2018-2628（T3）没打通，死因已白盒查清 | RCE（root）；T3 待续 |
+
+> 五篇 README 由 AI 陪练按当天的原始证据起草，payload 都是本人亲手发的；审读状态见各篇开头（D19 的还没读）。
+
+## 扫描、报告与基线
+
+第二周的两条线：一条是**扫描器的输出 → 手工验证 → 报告**，一条是**基线核查**。
+
+- **证据归档** [`scan/`](scan/)：[D08/](scan/D08/README.md) 是 DVWA / DC-1 / Pikachu 三份扫描的原始结果，[D09/](scan/D09/README.md) 是手工验证的证据，[D10/](scan/D10/README.md) 是报告引用的「请求 + 响应」原文和白盒核对输出。`raw/` 里的文件按字节原样保存、不改动，每个目录的 README 只做索引
+- **误报分析** [scan/误报分析.md](scan/误报分析.md)：D08 的告警手验 5 条全为真（`.DS_Store`、`install.php` 坐实），归纳扫描器为什么误报、怎么判断
+- **扫描报告** [reports/扫描报告-v1.md](reports/扫描报告-v1.md)：范围 / 方法 / 统计 / 10 条详情 / 误报剔除表
+- **基线核查** [`baseline/`](baseline/)：[os.md](baseline/os.md)（Linux 25 + Windows 10）、[middleware.md](baseline/middleware.md)（Nginx / MySQL / Redis / Tomcat 15）、[CHECKLIST.md](baseline/CHECKLIST.md)（50 项总表）；[check.sh](baseline/check.sh) 查 Linux 15 项，出彩色表、可导出 JSON，在 Kali、dvwa 两台机器上跑通（两台各 PASS 5 / FAIL 10）
+
+> 起草情况：扫描报告、基线三份表、`scan/D10/` 由 AI 陪练起草，本人还没审读（基线只读了 Linux 那张表）；`check.sh` 的骨架和前 3 项本人写，其余 12 项陪练补、还没逐行读。`scan/误报分析.md` 是本人手验时写的，12-16 由陪练审稿更正过一轮。
+
 ## 应急响应（ops）
 
 [linux-incident-response.md](ops/linux-incident-response.md)：按 **发现 → 隔离 → 取证 → 清除 → 加固** 排的排查手册，附可直接照抄的命令清单。
@@ -122,7 +172,7 @@
 
 ## 单篇文档的写法
 
-每个漏洞固定五段，方便当 checklist 复用：
+Web 漏洞每个固定五段，方便当 checklist 复用：
 
 1. **漏洞概述** —— 这个漏洞是什么，触发条件是什么
 2. **源码分析** —— 贴出后端关键代码，指出哪一行把用户输入当成了代码/命令
@@ -130,21 +180,30 @@
 4. **绕过与对比** —— Low 与 Medium 的过滤差异，以及绕过为什么成立
 5. **成因与修复** —— 落到具体代码的修复方案，不是"加强过滤"这种空话
 
+中间件五篇换一套：环境 / 指纹 / 利用 / 修复 / 检测，证据进 `raw/`，判断错的地方单独写更正记录。
+
+## 过程记录
+
+- [`log/`](log/) —— 每天一篇 `Dxx.md`，三段：产出 / 卡点 / 明天第一件事
+- [`notes/`](notes/) —— 技术笔记，按 `日期-主题.md` 命名：环境踩坑两篇（环境总装、Kali 断网排查），原理问答四篇（Shiro-550、Fastjson autoType、Struts2 S2-045、Weblogic）
+- [`matrix/triage.md`](matrix/triage.md) —— 开工前对 25 篇的盘点与取舍，逐篇过三问：源码为什么成立、能不能不看文档拿出 payload、能不能写出具体修复
+- [`plan/`](plan/) —— 8 周每日执行表、AI 教练规则、每日开工提示词
+
 ## 环境
 
-- **靶场**：DVWA（PHP + MySQL）、Pikachu
+- **虚拟机**：VirtualBox 7.2.22——Kali 2026.3（攻击机，`192.168.56.103`）、dvwa（Debian 13，`.101`）、DC-1（VulnHub 黑盒，`.102`），全部在 Host-Only 网段 `192.168.56.0/24`，不接物理网卡
+- **容器**：Docker Desktop——Pikachu（8082）、Shiro（8081）和 Vulhub 的中间件靶场
 - **代理与抓包**：Burp Suite Community Edition + Chrome + FoxyProxy
-- **系统**：Kali Linux / Windows + 本地虚拟机
-- **辅助**：sqlmap（仅用于验证手工结论）、Python（盲注与爆破脚本）
+- **辅助**：sqlmap（仅用于验证手工结论）、Python（盲注与爆破脚本，标准库即可）
+
+账号、端口转发和踩过的坑见 [env/README.md](env/README.md)。
 
 ## 进度
 
-- [ ] 一篇完整的渗透测试报告样例（发现 → 验证 → 影响 → 修复 → 复测）
-- [x] 应急响应排查 SOP：Linux 主机从发现到加固的命令清单
-- [ ] 代码审计：开源 PHP 项目白盒报告 1 篇（模板已就位）
-- [x] 修复代码对比：11 类漏洞的 Low vs Impossible 对照（[code-audit/fix-diff.md](code-audit/fix-diff.md)）
-- [ ] DVWA High 与 Impossible 级别对照（重点补 SQL 注入与 XSS 的防御代码）
-- [ ] 内网渗透：VulnHub 靶机、域内信息收集与横向
+这个仓库同时是一份 **8 周学习计划**（2026-12-07 ~ 2027-01-31）的执行记录，计划列了 8 个交付物：库修补、扫描 + 基线、中间件 6 个、内网闭环、应急 2 篇、完整渗透报告、代码审计报告、SRC。已完成哪几项、哪天欠了什么，只在下面两处维护，本页不重复：
+
+- [PROGRESS.md](PROGRESS.md) —— 进度表、周历、交付物勾选、每日 log 索引（进度的唯一真源）
+- [plan/8周每日执行表.md](plan/8周每日执行表.md) —— 8 周每天的四块任务
 
 ## 免责声明
 
